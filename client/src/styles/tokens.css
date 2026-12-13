@@ -1,0 +1,85 @@
+:root {
+  /* Core Brand Palette */
+  --kdwa-petrol-teal: #123f43;
+  --kdwa-petrol-mid: #224d51;
+  --kdwa-terracotta: #c66a4a;
+  --kdwa-terracotta-deep: #984629;
+  --kdwa-turmeric-yellow: #e3b95b;
+  --kdwa-turmeric-tint: #ecc162;
+  --kdwa-mineral-ivory: #f1eee6;
+  --kdwa-deep-charcoal: #263536;
+  --kdwa-dark-bg: #101f22;
+  --kdwa-muted-slate: #6a7a7b;
+
+  /* Semantic Light Surface & Text Tokens */
+  --kdwa-surface: #f1eee6;
+  --kdwa-surface-elevated: #ffffff;
+  --kdwa-surface-container: #e6e2d8;
+  --kdwa-surface-variant: #dce4e4;
+  --kdwa-on-surface: #123f43;
+  --kdwa-on-surface-muted: #404849;
+  --kdwa-primary: #123f43;
+  --kdwa-on-primary: #ffffff;
+  --kdwa-secondary: #c66a4a;
+  --kdwa-on-secondary: #0f1e1f;
+  --kdwa-accent: #785900;
+  --kdwa-border: #c0c8c9;
+  --kdwa-focus-ring: #e3b95b;
+
+  /* Typography */
+  --kdwa-font-display: 'DM Serif Display', Georgia, serif;
+  --kdwa-font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --kdwa-ease-state: cubic-bezier(0.2, 0, 0, 1);
+  --kdwa-ease-surface: cubic-bezier(0.16, 1, 0.3, 1);
+  --kdwa-duration-state: 150ms;
+  --kdwa-duration-surface: 280ms;
+}
+
+.dark {
+  --kdwa-surface: #101f22;
+  --kdwa-surface-elevated: #123f43;
+  --kdwa-surface-container: #263536;
+  --kdwa-surface-variant: #224d51;
+  --kdwa-on-surface: #f1eee6;
+  --kdwa-on-surface-muted: #c0c8c9;
+  --kdwa-primary: #e3b95b;
+  --kdwa-on-primary: #101f22;
+  --kdwa-secondary: #c66a4a;
+  --kdwa-on-secondary: #0f1e1f;
+  --kdwa-accent: #ecc162;
+  --kdwa-border: #3a494a;
+  --kdwa-focus-ring: #e3b95b;
+}
+
+@theme {
+  --color-petrol-teal: #123f43;
+  --color-petrol-mid: #224d51;
+  --color-terracotta: #c66a4a;
+  --color-terracotta-deep: #984629;
+  --color-turmeric-yellow: #e3b95b;
+  --color-turmeric-tint: #ecc162;
+  --color-mineral-ivory: #f1eee6;
+  --color-deep-charcoal: #263536;
+  --color-dark-background: #101f22;
+  --color-muted-slate: #6a7a7b;
+
+  --color-surface: var(--kdwa-surface);
+  --color-surface-elevated: var(--kdwa-surface-elevated);
+  --color-surface-container: var(--kdwa-surface-container);
+  --color-surface-variant: var(--kdwa-surface-variant);
+  --color-on-surface: var(--kdwa-on-surface);
+  --color-on-surface-muted: var(--kdwa-on-surface-muted);
+  --color-primary: var(--kdwa-primary);
+  --color-on-primary: var(--kdwa-on-primary);
+  --color-secondary: var(--kdwa-secondary);
+  --color-on-secondary: var(--kdwa-on-secondary);
+  --color-accent: var(--kdwa-accent);
+  --color-border-subtle: var(--kdwa-border);
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-headline: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
