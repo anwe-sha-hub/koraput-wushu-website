@@ -1,7 +1,7 @@
 export function formatDisplayDate(value) {
-  if (!value) return 'To be confirmed';
+  if (!value) return '';
   const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return 'To be confirmed';
+  if (Number.isNaN(parsed.getTime())) return '';
   return new Intl.DateTimeFormat('en-IN', {
     day: 'numeric',
     month: 'short',
@@ -11,11 +11,11 @@ export function formatDisplayDate(value) {
 
 export function formatDateRange(startDate, endDate) {
   const formattedStart = formatDisplayDate(startDate);
-  if (formattedStart === 'To be confirmed') return 'To be confirmed';
+  if (!formattedStart) return '';
   if (!endDate) return formattedStart;
 
   const formattedEnd = formatDisplayDate(endDate);
-  if (formattedEnd === 'To be confirmed' || formattedEnd === formattedStart) {
+  if (!formattedEnd || formattedEnd === formattedStart) {
     return formattedStart;
   }
   return `${formattedStart} – ${formattedEnd}`;

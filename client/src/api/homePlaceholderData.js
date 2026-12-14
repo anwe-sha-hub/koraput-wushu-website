@@ -33,7 +33,7 @@ export const ABOUT_WUSHU_DISCIPLINES = [
 ];
 
 export const HOME_PLACEHOLDER_DATA = {
-  // Empty arrays ensure zero invented records; UI renders designed empty/"To be confirmed" states.
+  // Empty arrays ensure no unverified association records are rendered.
   news: [],
   events: [],
   achievements: [],

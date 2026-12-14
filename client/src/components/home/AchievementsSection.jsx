@@ -56,10 +56,11 @@ export function AchievementsSection({ achievements = [] }) {
               >
                 emoji_events
               </span>
-              <h3 className="font-display text-xl text-white">Verified records to be confirmed</h3>
+              <h3 className="font-display text-xl text-white">
+                No verified achievements published
+              </h3>
               <p className="max-w-md text-sm leading-relaxed text-mineral-ivory/80">
-                Official championship results and verified athlete recognitions will appear here
-                once confirmed by the association.
+                Verified competition results will appear here when the association publishes them.
               </p>
             </div>
           )}

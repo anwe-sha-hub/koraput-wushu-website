@@ -24,7 +24,7 @@ export function AchievementCard({ achievement }) {
   } = achievement;
 
   const dateLabel = formatDisplayDate(competitionDate);
-  const venueLabel = venue?.trim() || 'To be confirmed';
+  const venueLabel = venue?.trim() || '';
 
   return (
     <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm">
@@ -67,33 +67,39 @@ export function AchievementCard({ achievement }) {
           <p className="text-sm leading-relaxed break-words text-on-surface-muted">{description}</p>
         )}
 
-        <dl className="mt-auto space-y-2 border-t border-border-subtle pt-4 text-xs text-on-surface-muted">
-          <div className="flex min-w-0 items-start gap-2">
-            <dt className="sr-only">Competition date</dt>
-            <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
-              event
-            </span>
-            <dd className="min-w-0 break-words">{dateLabel}</dd>
-          </div>
-          <div className="flex min-w-0 items-start gap-2">
-            <dt className="sr-only">Venue</dt>
-            <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
-              location_on
-            </span>
-            <dd className="min-w-0 break-words">{venueLabel}</dd>
-          </div>
-          {(discipline || ageOrWeightCategory) && (
-            <div className="flex min-w-0 items-start gap-2">
-              <dt className="sr-only">Discipline and category</dt>
-              <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
-                sports_martial_arts
-              </span>
-              <dd className="min-w-0 break-words">
-                {[discipline, ageOrWeightCategory].filter(Boolean).join(' • ')}
-              </dd>
-            </div>
-          )}
-        </dl>
+        {(dateLabel || venueLabel || discipline || ageOrWeightCategory) && (
+          <dl className="mt-auto space-y-2 border-t border-border-subtle pt-4 text-xs text-on-surface-muted">
+            {dateLabel && (
+              <div className="flex min-w-0 items-start gap-2">
+                <dt className="sr-only">Competition date</dt>
+                <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
+                  event
+                </span>
+                <dd className="min-w-0 break-words">{dateLabel}</dd>
+              </div>
+            )}
+            {venueLabel && (
+              <div className="flex min-w-0 items-start gap-2">
+                <dt className="sr-only">Venue</dt>
+                <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
+                  location_on
+                </span>
+                <dd className="min-w-0 break-words">{venueLabel}</dd>
+              </div>
+            )}
+            {(discipline || ageOrWeightCategory) && (
+              <div className="flex min-w-0 items-start gap-2">
+                <dt className="sr-only">Discipline and category</dt>
+                <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
+                  sports_martial_arts
+                </span>
+                <dd className="min-w-0 break-words">
+                  {[discipline, ageOrWeightCategory].filter(Boolean).join(' • ')}
+                </dd>
+              </div>
+            )}
+          </dl>
+        )}
       </div>
     </article>
   );

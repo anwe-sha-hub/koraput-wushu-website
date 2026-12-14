@@ -1,6 +1,6 @@
 export function EmptyState({
-  title = 'To be confirmed',
-  description = 'Official details will be published here once confirmed by the association.',
+  title = 'No published content',
+  description = 'There is currently no public content available in this section.',
   icon = 'info',
   action,
 }) {

@@ -23,15 +23,14 @@ function getEmptyCopy(status, eventType) {
       .filter(Boolean)
       .join(' ');
     return {
-      title: `${parts} events to be confirmed`,
-      description: `Confirmed ${parts.toLowerCase()} events will be published here once scheduled by the association.`,
+      title: `No matching ${parts.toLowerCase()} events`,
+      description: `No published ${parts.toLowerCase()} events match this selection.`,
       icon: 'event',
     };
   }
   return {
-    title: 'Events to be confirmed',
-    description:
-      'Confirmed district championships, camps, workshops, and their nested sub-events will appear here once announced.',
+    title: 'No published events',
+    description: 'There are currently no public events listed by the association.',
     icon: 'event',
   };
 }
@@ -102,7 +101,7 @@ export function EventsPage() {
               as="h1"
               eyebrow="Calendar"
               title="Events"
-              subtitle="Confirmed district competitions, championships, camps, workshops, and nested sub-events across Koraput."
+              subtitle="Browse published district competitions, championships, camps, workshops, and related sub-events across Koraput."
             />
 
             <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

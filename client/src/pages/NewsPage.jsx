@@ -14,23 +14,21 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 function getEmptyCopy(category) {
   if (category === 'Announcement') {
     return {
-      title: 'Announcements to be confirmed',
-      description:
-        'Official association announcements and circulars will appear under this News category once verified.',
+      title: 'No published announcements',
+      description: 'There are currently no published announcements in this News category.',
       icon: 'campaign',
     };
   }
   if (category !== 'All') {
     return {
-      title: `${category} updates to be confirmed`,
-      description: `Verified news items tagged under ${category} will appear here once published.`,
+      title: `No published ${category.toLowerCase()} updates`,
+      description: `There are currently no published news items in this category.`,
       icon: 'newspaper',
     };
   }
   return {
-    title: 'News & announcements to be confirmed',
-    description:
-      'Verified association news updates, bulletins, and official announcements will be published here once confirmed.',
+    title: 'No published news or announcements',
+    description: 'There are currently no public news updates or announcements.',
     icon: 'newspaper',
   };
 }

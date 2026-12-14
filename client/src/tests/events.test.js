@@ -172,7 +172,7 @@ test('findEventByKey resolves eventId and optional slug, and getSubEventsForEven
 });
 
 test('date range and date-time formatters handle multi-day, single-day, and missing values', () => {
-  assert.equal(formatDateRange('', ''), 'To be confirmed');
+  assert.equal(formatDateRange('', ''), '');
   assert.ok(formatDateRange('2027-02-10', '2027-02-10').includes('2027'));
   assert.ok(!formatDateRange('2027-02-10', '2027-02-10').includes('–'));
   assert.ok(formatDateRange('2027-02-10', '2027-02-12').includes('–'));
@@ -192,12 +192,13 @@ test('EventDetailPage gates registrationUrl by Upcoming status and safe URL chec
   assert.ok(detailSource.includes("rawFromSearch.startsWith('?')"));
 });
 
-test('SubEventCard guards parentDateLabel To be confirmed fallback and invalid query filters surface status notice', () => {
+test('SubEventCard omits unconfirmed parent metadata fallback and event filters surface invalid-query notice', () => {
   const subCardSource = fs.readFileSync(
     path.join(clientRoot, 'src/components/cards/SubEventCard.jsx'),
     'utf8'
   );
-  assert.ok(subCardSource.includes("parentDateLabel !== 'To be confirmed'"));
+  assert.ok(!subCardSource.includes('parentDateLabel'));
+  assert.ok(!subCardSource.includes('parentVenue'));
 
   const eventsPageSource = fs.readFileSync(
     path.join(clientRoot, 'src/pages/EventsPage.jsx'),

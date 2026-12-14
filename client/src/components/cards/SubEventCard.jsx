@@ -1,22 +1,11 @@
 import { formatDateTime } from '../../utils/formatters.js';
 import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
 
-/**
- * Displays a Sub-event nested under its parent Event.
- * When sub-event dateTime or venueOrLocation is omitted, applies a frontend-only display
- * fallback to the parent event values (pending P-06 confirmation).
- */
-export function SubEventCard({ subEvent, parentDateLabel, parentVenue }) {
+export function SubEventCard({ subEvent }) {
   const { subEventId, title, description, dateTime, venueOrLocation, posterOrImage } = subEvent;
 
-  const formattedDateTime = formatDateTime(dateTime);
-  const validParentDate =
-    parentDateLabel && parentDateLabel !== 'To be confirmed' ? parentDateLabel : '';
-  const displayDate =
-    formattedDateTime || (validParentDate ? `${validParentDate} (main event)` : 'To be confirmed');
-  const displayVenue =
-    venueOrLocation?.trim() ||
-    (parentVenue?.trim() ? `Same as main event: ${parentVenue}` : 'To be confirmed');
+  const displayDate = formatDateTime(dateTime);
+  const displayVenue = venueOrLocation?.trim() || '';
 
   return (
     <article
@@ -50,22 +39,28 @@ export function SubEventCard({ subEvent, parentDateLabel, parentVenue }) {
           <p className="text-sm leading-relaxed break-words text-on-surface-muted">{description}</p>
         )}
 
-        <dl className="mt-auto space-y-2 border-t border-border-subtle pt-4 text-xs text-on-surface-muted">
-          <div className="flex min-w-0 items-start gap-2">
-            <dt className="sr-only">Date and time</dt>
-            <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
-              schedule
-            </span>
-            <dd className="min-w-0 break-words">{displayDate}</dd>
-          </div>
-          <div className="flex min-w-0 items-start gap-2">
-            <dt className="sr-only">Venue</dt>
-            <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
-              location_on
-            </span>
-            <dd className="min-w-0 break-words">{displayVenue}</dd>
-          </div>
-        </dl>
+        {(displayDate || displayVenue) && (
+          <dl className="mt-auto space-y-2 border-t border-border-subtle pt-4 text-xs text-on-surface-muted">
+            {displayDate && (
+              <div className="flex min-w-0 items-start gap-2">
+                <dt className="sr-only">Date and time</dt>
+                <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
+                  schedule
+                </span>
+                <dd className="min-w-0 break-words">{displayDate}</dd>
+              </div>
+            )}
+            {displayVenue && (
+              <div className="flex min-w-0 items-start gap-2">
+                <dt className="sr-only">Venue</dt>
+                <span className="material-symbols-outlined shrink-0 text-[16px]" aria-hidden="true">
+                  location_on
+                </span>
+                <dd className="min-w-0 break-words">{displayVenue}</dd>
+              </div>
+            )}
+          </dl>
+        )}
       </div>
     </article>
   );

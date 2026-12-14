@@ -68,6 +68,38 @@ test('all 12 approved visitor routes are wired in App.jsx and excluded items are
   assert.ok(!navLabels.includes('testimonials'), 'Testimonials must remain excluded');
 });
 
+test('visitor pages and shared components contain no visible provisional fallback copy', () => {
+  const sourceDirectories = ['src/pages', 'src/components'];
+  const sourceFiles = [];
+
+  function collectSourceFiles(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        collectSourceFiles(entryPath);
+      } else if (entry.name.endsWith('.jsx')) {
+        sourceFiles.push(entryPath);
+      }
+    }
+  }
+
+  for (const directory of sourceDirectories) {
+    collectSourceFiles(path.join(clientRoot, directory));
+  }
+
+  const provisionalCopy =
+    /\bto be confirmed\b|\bcoming soon\b|media placeholder|sample (dojo|coach)/i;
+  for (const filePath of sourceFiles) {
+    const source = fs.readFileSync(filePath, 'utf8');
+    assert.doesNotMatch(source, provisionalCopy, path.relative(clientRoot, filePath));
+  }
+
+  const pageSources = sourceFiles
+    .filter((filePath) => filePath.includes(`${path.sep}pages${path.sep}`))
+    .map((filePath) => fs.readFileSync(filePath, 'utf8'));
+  assert.ok(pageSources.every((source) => !source.includes('PagePlaceholder')));
+});
+
 test('theme persistence uses kdwa-theme storage key', () => {
   const themeSource = fs.readFileSync(
     path.join(clientRoot, 'src/context/themeContextValue.js'),
@@ -103,8 +135,11 @@ test('association profile and members placeholders invent no unconfirmed records
   assert.equal(profile.associationName, 'Koraput District Wushu Association');
   assert.equal(profile.district, 'Koraput');
   assert.equal(profile.state, 'Odisha');
-  assert.equal(profile.registrationNumber, 'To be confirmed');
-  assert.equal(profile.establishedYear, 'To be confirmed');
+  assert.equal(profile.registrationNumber, '');
+  assert.equal(profile.establishedYear, '');
+  assert.equal(profile.officeAddress, '');
+  assert.equal(profile.contactEmail, '');
+  assert.equal(profile.contactPhone, '');
 
   const members = getAssociationMembers();
   assert.equal(members.length, 0);

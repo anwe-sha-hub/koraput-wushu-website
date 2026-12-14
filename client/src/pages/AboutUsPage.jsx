@@ -18,7 +18,7 @@ export function AboutUsPage() {
     { label: 'Office Address', value: profile.officeAddress },
     { label: 'Public Email', value: profile.contactEmail },
     { label: 'Public Phone', value: profile.contactPhone },
-  ];
+  ].filter((row) => Boolean(row.value?.trim()));
 
   return (
     <>
@@ -90,35 +90,18 @@ export function AboutUsPage() {
                 <p className="text-xs font-semibold tracking-widest text-terracotta-deep uppercase dark:text-turmeric-yellow">
                   Organizational Record
                 </p>
-                <h2 className="mt-1 font-display text-2xl text-on-surface">
-                  Verified Association Details
-                </h2>
-                <p className="mt-2 text-xs text-on-surface-muted">
-                  Unverified fields remain marked &ldquo;To be confirmed&rdquo; until officially
-                  approved by the association.
-                </p>
+                <h2 className="mt-1 font-display text-2xl text-on-surface">Association Profile</h2>
 
                 <dl className="mt-5 divide-y divide-border-subtle text-sm">
-                  {organizationalRows.map((row) => {
-                    const isPending = row.value === 'To be confirmed';
-                    return (
-                      <div
-                        key={row.label}
-                        className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center sm:gap-4"
-                      >
-                        <dt className="text-on-surface-muted">{row.label}</dt>
-                        <dd
-                          className={
-                            isPending
-                              ? 'font-medium text-on-surface-muted italic'
-                              : 'font-semibold text-on-surface'
-                          }
-                        >
-                          {row.value}
-                        </dd>
-                      </div>
-                    );
-                  })}
+                  {organizationalRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center sm:gap-4"
+                    >
+                      <dt className="text-on-surface-muted">{row.label}</dt>
+                      <dd className="font-semibold text-on-surface">{row.value}</dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
             </Reveal>

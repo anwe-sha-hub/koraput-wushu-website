@@ -23,15 +23,15 @@ function getEmptyCopy(discipline, level) {
       .filter(Boolean)
       .join(' ');
     return {
-      title: `${parts} achievements to be confirmed`,
-      description: `Verified ${parts.toLowerCase()} competition results for the Koraput District Wushu Association will appear here once approved.`,
+      title: `No matching ${parts.toLowerCase()} achievements`,
+      description: `There are no verified ${parts.toLowerCase()} competition results published.`,
       icon: 'emoji_events',
     };
   }
   return {
-    title: 'Verified achievements to be confirmed',
+    title: 'No verified achievements published',
     description:
-      'Verified competition medals, positions, and association honours representing Koraput district will be published here once confirmed.',
+      'There are currently no verified competition results published for the association.',
     icon: 'emoji_events',
   };
 }
@@ -266,8 +266,8 @@ export function AchievementsPage() {
                   Recognitions, Events &amp; Media
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-mineral-ivory/85">
-                  Explore official institutional recognitions held by the association, upcoming
-                  district events, or event gallery albums.
+                  Browse published association recognition records, district events, and gallery
+                  albums.
                 </p>
               </div>
 

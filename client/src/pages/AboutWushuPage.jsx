@@ -23,6 +23,7 @@ export function AboutWushuPage() {
   }, [hash]);
 
   const [taolu, sanda] = disciplines;
+  const heroMediaSrc = introduction.heroMedia?.imageUrl || introduction.heroMedia?.src;
 
   return (
     <>
@@ -34,7 +35,9 @@ export function AboutWushuPage() {
 
         <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <Reveal className="flex flex-col gap-5 lg:col-span-6">
+            <Reveal
+              className={`flex flex-col gap-5 ${heroMediaSrc ? 'lg:col-span-6' : 'lg:col-span-10'}`}
+            >
               <SectionHeader
                 as="h1"
                 eyebrow={introduction.eyebrow}
@@ -67,19 +70,21 @@ export function AboutWushuPage() {
               </div>
             </Reveal>
 
-            <Reveal stagger={1} className="lg:col-span-6">
-              <div className="rounded-2xl border border-petrol-teal/20 bg-surface-elevated/60 p-2 shadow-md dark:border-turmeric-yellow/25">
-                <MediaPlaceholder
-                  src={introduction.heroMedia?.imageUrl || introduction.heroMedia?.src}
-                  alt={introduction.heroMedia?.alt || 'Wushu action'}
-                  label={introduction.heroMedia?.label}
-                  caption={introduction.heroMedia?.caption}
-                  icon={introduction.heroMedia?.icon}
-                  accent="teal"
-                  className="shadow-none"
-                />
-              </div>
-            </Reveal>
+            {heroMediaSrc && (
+              <Reveal stagger={1} className="lg:col-span-6">
+                <div className="rounded-2xl border border-petrol-teal/20 bg-surface-elevated/60 p-2 shadow-md dark:border-turmeric-yellow/25">
+                  <MediaPlaceholder
+                    src={heroMediaSrc}
+                    alt={introduction.heroMedia?.alt}
+                    label={introduction.heroMedia?.label}
+                    caption={introduction.heroMedia?.caption}
+                    icon={introduction.heroMedia?.icon}
+                    accent="teal"
+                    className="shadow-none"
+                  />
+                </div>
+              </Reveal>
+            )}
           </div>
         </Container>
       </section>
@@ -152,8 +157,8 @@ export function AboutWushuPage() {
                   Training Centres, Events &amp; Visitor Questions
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-on-surface-muted">
-                  Explore confirmed Koraput dojos, check upcoming association events, read visitor
-                  FAQs, or contact the association directly.
+                  Browse public information about dojos and events, read visitor FAQs, or check
+                  Contact Us for current enquiry availability.
                 </p>
               </div>
 

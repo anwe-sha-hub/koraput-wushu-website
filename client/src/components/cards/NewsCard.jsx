@@ -5,18 +5,10 @@ import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
 
 export function NewsCard({ article, featured = false }) {
   const { search } = useLocation();
-  const {
-    slug,
-    newsId,
-    title,
-    summary,
-    category = 'General',
-    publishedDate,
-    coverImage,
-    authorOrPublisher,
-  } = article;
+  const { slug, newsId, title, summary, category, publishedDate, coverImage, authorOrPublisher } =
+    article;
 
-  const isAnnouncement = category.toLowerCase() === 'announcement';
+  const isAnnouncement = category?.toLowerCase() === 'announcement';
   const identifier = slug || newsId;
   const detailPath = identifier ? `/news/${encodeURIComponent(identifier)}` : '/news';
   const linkState = search ? { fromSearch: search } : undefined;
@@ -30,27 +22,33 @@ export function NewsCard({ article, featured = false }) {
           state={linkState}
           className="grid items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow lg:grid-cols-12"
         >
-          <div className="min-w-0 lg:col-span-6">
-            <MediaPlaceholder
-              src={coverImage}
-              alt={title}
-              label={category}
-              caption={coverImage ? title : `${category} cover image — to be confirmed.`}
-              icon="newspaper"
-              className="h-full rounded-none border-0 shadow-none"
-            />
-          </div>
+          {coverImage && (
+            <div className="min-w-0 lg:col-span-6">
+              <MediaPlaceholder
+                src={coverImage}
+                alt={title}
+                label={category}
+                caption={title}
+                icon="newspaper"
+                className="h-full rounded-none border-0 shadow-none"
+              />
+            </div>
+          )}
 
-          <div className="flex min-w-0 flex-col justify-between gap-5 p-6 md:p-8 lg:col-span-6">
+          <div
+            className={`flex min-w-0 flex-col justify-between gap-5 p-6 md:p-8 ${coverImage ? 'lg:col-span-6' : 'lg:col-span-12'}`}
+          >
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Badge variant={badgeVariant}>{category}</Badge>
-                <time
-                  dateTime={publishedDate || undefined}
-                  className="text-xs text-on-surface-muted"
-                >
-                  {formatDisplayDate(publishedDate)}
-                </time>
+                {category && <Badge variant={badgeVariant}>{category}</Badge>}
+                {formatDisplayDate(publishedDate) && (
+                  <time
+                    dateTime={publishedDate || undefined}
+                    className="text-xs text-on-surface-muted"
+                  >
+                    {formatDisplayDate(publishedDate)}
+                  </time>
+                )}
               </div>
               <h2 className="font-display text-2xl break-words text-on-surface transition-colors group-hover:text-terracotta-deep sm:text-3xl dark:group-hover:text-turmeric-yellow">
                 {title}
@@ -63,9 +61,7 @@ export function NewsCard({ article, featured = false }) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs font-semibold text-terracotta-deep dark:text-turmeric-yellow">
-              <span className="truncate">
-                {authorOrPublisher || 'Koraput District Wushu Association'}
-              </span>
+              {authorOrPublisher && <span className="truncate">{authorOrPublisher}</span>}
               <span className="inline-flex shrink-0 items-center gap-1">
                 <span>Read more</span>
                 <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
@@ -88,10 +84,12 @@ export function NewsCard({ article, featured = false }) {
       >
         <div className="flex min-w-0 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Badge variant={badgeVariant}>{category}</Badge>
-            <time dateTime={publishedDate || undefined} className="text-xs text-on-surface-muted">
-              {formatDisplayDate(publishedDate)}
-            </time>
+            {category && <Badge variant={badgeVariant}>{category}</Badge>}
+            {formatDisplayDate(publishedDate) && (
+              <time dateTime={publishedDate || undefined} className="text-xs text-on-surface-muted">
+                {formatDisplayDate(publishedDate)}
+              </time>
+            )}
           </div>
           <h2 className="font-display text-xl break-words text-on-surface transition-colors group-hover:text-terracotta-deep dark:group-hover:text-turmeric-yellow">
             {title}

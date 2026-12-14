@@ -4,7 +4,7 @@ export function MediaPlaceholder({
   src,
   alt,
   label,
-  caption = 'Approved photography to be confirmed.',
+  caption = '',
   icon = 'photo_camera',
   accent = 'teal',
   sizes = '(min-width: 1024px) 42vw, 100vw',
@@ -12,7 +12,9 @@ export function MediaPlaceholder({
 }) {
   const [failedSrc, setFailedSrc] = useState(null);
   const normalizedSrc = typeof src === 'string' ? src.trim() : '';
-  const showImage = Boolean(normalizedSrc) && failedSrc !== normalizedSrc;
+  if (!normalizedSrc) return null;
+
+  const showImage = failedSrc !== normalizedSrc;
 
   const gradientClass =
     accent === 'terracotta'
@@ -44,20 +46,21 @@ export function MediaPlaceholder({
             >
               <span className="material-symbols-outlined text-[32px]">{icon}</span>
             </span>
-            <div className="max-w-xs space-y-1">
-              {label && (
+            {label && (
+              <div className="max-w-xs space-y-1">
                 <p className="text-xs font-semibold tracking-widest text-turmeric-tint uppercase">
                   {label}
                 </p>
-              )}
-              <p className="text-xs text-mineral-ivory/80">Media Placeholder</p>
-            </div>
+              </div>
+            )}
           </div>
         )}
       </div>
-      <figcaption className="border-t border-border-subtle px-5 py-3 text-xs text-on-surface-muted">
-        {caption}
-      </figcaption>
+      {caption && (
+        <figcaption className="border-t border-border-subtle px-5 py-3 text-xs text-on-surface-muted">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }

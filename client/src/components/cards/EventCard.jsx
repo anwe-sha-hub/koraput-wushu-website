@@ -30,7 +30,7 @@ export function EventCard({ event, subEventCount = 0 }) {
   const linkState = search ? { fromSearch: search } : undefined;
   const imageSrc = coverPhoto || poster;
   const dateLabel = formatDateRange(startDate, endDate);
-  const venueLabel = venue?.trim() || 'To be confirmed';
+  const venueLabel = venue?.trim() || '';
 
   return (
     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm transition-colors hover:border-terracotta dark:hover:border-turmeric-yellow">
@@ -53,12 +53,14 @@ export function EventCard({ event, subEventCount = 0 }) {
 
           <div className="flex flex-col gap-3 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-md bg-terracotta/15 px-3 py-1 text-xs font-semibold text-terracotta-deep tabular-nums dark:bg-turmeric-yellow/15 dark:text-turmeric-yellow">
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  event
-                </span>
-                <span>{dateLabel}</span>
-              </div>
+              {dateLabel && (
+                <div className="inline-flex items-center gap-1.5 rounded-md bg-terracotta/15 px-3 py-1 text-xs font-semibold text-terracotta-deep tabular-nums dark:bg-turmeric-yellow/15 dark:text-turmeric-yellow">
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                    event
+                  </span>
+                  <span>{dateLabel}</span>
+                </div>
+              )}
               <Badge variant={getStatusBadgeVariant(status)}>{status}</Badge>
             </div>
 
@@ -72,15 +74,17 @@ export function EventCard({ event, subEventCount = 0 }) {
               {eventTitle}
             </h2>
 
-            <p className="flex items-start gap-1.5 text-xs text-on-surface-muted">
-              <span
-                className="material-symbols-outlined mt-0.5 shrink-0 text-[16px]"
-                aria-hidden="true"
-              >
-                location_on
-              </span>
-              <span className="min-w-0 break-words">{venueLabel}</span>
-            </p>
+            {venueLabel && (
+              <p className="flex items-start gap-1.5 text-xs text-on-surface-muted">
+                <span
+                  className="material-symbols-outlined mt-0.5 shrink-0 text-[16px]"
+                  aria-hidden="true"
+                >
+                  location_on
+                </span>
+                <span className="min-w-0 break-words">{venueLabel}</span>
+              </p>
+            )}
 
             {description && (
               <p className="text-sm leading-relaxed break-words text-on-surface-muted">

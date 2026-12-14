@@ -72,8 +72,8 @@ export function EventDetailPage() {
   const subEvents = !isLoading && !state.error ? state.subEvents : [];
   useDocumentTitle(event?.eventTitle || 'Event Details');
 
-  const dateLabel = event ? formatDateRange(event.startDate, event.endDate) : 'To be confirmed';
-  const venueLabel = event?.venue?.trim() || 'To be confirmed';
+  const dateLabel = event ? formatDateRange(event.startDate, event.endDate) : '';
+  const venueLabel = event?.venue?.trim() || '';
   const imageSrc = event?.coverPhoto || event?.poster;
   const registrationHref =
     typeof event?.registrationUrl === 'string' ? event.registrationUrl.trim() : '';
@@ -134,29 +134,39 @@ export function EventDetailPage() {
                 {event.eventTitle}
               </h1>
 
-              <dl className="grid gap-4 rounded-xl border border-border-subtle bg-surface-container/60 p-4 text-sm sm:grid-cols-2">
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <dt className="sr-only">Dates</dt>
-                  <span
-                    className="material-symbols-outlined mt-0.5 shrink-0 text-[18px] text-terracotta dark:text-turmeric-yellow"
-                    aria-hidden="true"
-                  >
-                    event
-                  </span>
-                  <dd className="min-w-0 font-medium break-words text-on-surface">{dateLabel}</dd>
-                </div>
+              {(dateLabel || venueLabel) && (
+                <dl className="grid gap-4 rounded-xl border border-border-subtle bg-surface-container/60 p-4 text-sm sm:grid-cols-2">
+                  {dateLabel && (
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <dt className="sr-only">Dates</dt>
+                      <span
+                        className="material-symbols-outlined mt-0.5 shrink-0 text-[18px] text-terracotta dark:text-turmeric-yellow"
+                        aria-hidden="true"
+                      >
+                        event
+                      </span>
+                      <dd className="min-w-0 font-medium break-words text-on-surface">
+                        {dateLabel}
+                      </dd>
+                    </div>
+                  )}
 
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <dt className="sr-only">Venue</dt>
-                  <span
-                    className="material-symbols-outlined mt-0.5 shrink-0 text-[18px] text-terracotta dark:text-turmeric-yellow"
-                    aria-hidden="true"
-                  >
-                    location_on
-                  </span>
-                  <dd className="min-w-0 font-medium break-words text-on-surface">{venueLabel}</dd>
-                </div>
-              </dl>
+                  {venueLabel && (
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <dt className="sr-only">Venue</dt>
+                      <span
+                        className="material-symbols-outlined mt-0.5 shrink-0 text-[18px] text-terracotta dark:text-turmeric-yellow"
+                        aria-hidden="true"
+                      >
+                        location_on
+                      </span>
+                      <dd className="min-w-0 font-medium break-words text-on-surface">
+                        {venueLabel}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
 
               {imageSrc && (
                 <MediaPlaceholder
@@ -168,13 +178,13 @@ export function EventDetailPage() {
                 />
               )}
 
-              <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
-                {paragraphs.length > 0 ? (
-                  paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)
-                ) : (
-                  <p className="text-on-surface-muted">Event description to be confirmed.</p>
-                )}
-              </div>
+              {paragraphs.length > 0 && (
+                <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
+                  {paragraphs.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
+              )}
 
               {canShowRegistration && (
                 <div className="border-t border-border-subtle pt-5">
@@ -209,18 +219,13 @@ export function EventDetailPage() {
               {subEvents.length > 0 ? (
                 <div className="grid gap-6 md:grid-cols-2">
                   {subEvents.map((subEvent) => (
-                    <SubEventCard
-                      key={subEvent.subEventId}
-                      subEvent={subEvent}
-                      parentDateLabel={dateLabel}
-                      parentVenue={event.venue}
-                    />
+                    <SubEventCard key={subEvent.subEventId} subEvent={subEvent} />
                   ))}
                 </div>
               ) : (
                 <EmptyState
-                  title="No separate sub-events listed"
-                  description="Individual sub-events under this parent event will appear here once confirmed."
+                  title="No sub-events listed"
+                  description="There are no separate sub-events listed for this event."
                   icon="event_note"
                 />
               )}

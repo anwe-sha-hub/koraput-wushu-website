@@ -18,15 +18,15 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 function getEmptyCopy(recordType) {
   if (recordType !== 'All') {
     return {
-      title: `${recordType} records to be confirmed`,
-      description: `Verified and published ${recordType.toLowerCase()} records for the Koraput District Wushu Association will appear here once approved.`,
+      title: `No published ${recordType.toLowerCase()} records`,
+      description: `There are currently no verified ${recordType.toLowerCase()} records published.`,
       icon: 'verified',
     };
   }
   return {
-    title: 'Official recognitions to be confirmed',
+    title: 'No published recognitions',
     description:
-      'Verified official recognitions, affiliations, certificates, and registrations of the Koraput District Wushu Association will be displayed here once confirmed.',
+      'There are currently no verified association recognitions or affiliations published.',
     icon: 'verified',
   };
 }

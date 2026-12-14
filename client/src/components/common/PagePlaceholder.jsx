@@ -8,8 +8,8 @@ export function PagePlaceholder({
   eyebrow,
   title,
   subtitle,
-  emptyTitle = 'To be confirmed',
-  emptyDescription = 'This section is prepared in the visitor foundation. Verified content will be added in the next milestone.',
+  emptyTitle = 'No published content',
+  emptyDescription = 'There is currently no public content available in this section.',
   icon = 'article',
   action,
 }) {

@@ -22,7 +22,7 @@ export function DisciplineSection({
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal
-            className={`flex flex-col gap-5 lg:col-span-7 ${isMediaLeft ? 'lg:order-2' : ''}`}
+            className={`flex flex-col gap-5 ${resolvedMediaSrc ? 'lg:col-span-7' : 'lg:col-span-12'} ${isMediaLeft && resolvedMediaSrc ? 'lg:order-2' : ''}`}
           >
             <div>
               <span className="inline-block rounded-full bg-terracotta/15 px-3 py-1 text-xs font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/15 dark:text-turmeric-yellow">
@@ -51,16 +51,18 @@ export function DisciplineSection({
             </div>
           </Reveal>
 
-          <Reveal stagger={1} className={`lg:col-span-5 ${isMediaLeft ? 'lg:order-1' : ''}`}>
-            <MediaPlaceholder
-              src={resolvedMediaSrc}
-              alt={discipline.media?.alt || discipline.name}
-              label={discipline.media?.label}
-              caption={discipline.media?.caption}
-              icon={discipline.media?.icon}
-              accent={accent}
-            />
-          </Reveal>
+          {resolvedMediaSrc && (
+            <Reveal stagger={1} className={`lg:col-span-5 ${isMediaLeft ? 'lg:order-1' : ''}`}>
+              <MediaPlaceholder
+                src={resolvedMediaSrc}
+                alt={discipline.media?.alt || discipline.name}
+                label={discipline.media?.label}
+                caption={discipline.media?.caption}
+                icon={discipline.media?.icon}
+                accent={accent}
+              />
+            </Reveal>
+          )}
         </div>
       </Container>
     </section>

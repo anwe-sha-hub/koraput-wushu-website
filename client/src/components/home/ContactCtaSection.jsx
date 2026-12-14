@@ -13,11 +13,11 @@ export function ContactCtaSection() {
                 Connect With KDWA
               </p>
               <h2 className="font-display text-3xl text-dark-background sm:text-4xl">
-                Questions About Training, Events, or Affiliation?
+                Explore Wushu and Association Information
               </h2>
               <p className="mt-3 text-base leading-relaxed text-dark-background/90">
-                Reach out to the Koraput District Wushu Association for official enquiries, dojo
-                guidance, or upcoming district schedules.
+                Browse Wushu disciplines, official updates, and verified public information for
+                Koraput district.
               </p>
             </div>
 

@@ -87,8 +87,8 @@ test('Announcement category value and displayed labels are consistent across pag
 });
 
 test('formatters validate safe HTTP/HTTPS URLs and handle invalid dates', () => {
-  assert.equal(formatDisplayDate(''), 'To be confirmed');
-  assert.equal(formatDisplayDate('not-a-date'), 'To be confirmed');
+  assert.equal(formatDisplayDate(''), '');
+  assert.equal(formatDisplayDate('not-a-date'), '');
   assert.ok(formatDisplayDate('2026-12-10').includes('2026'));
 
   assert.equal(isSafeHttpUrl('https://example.com/notice.pdf'), true);

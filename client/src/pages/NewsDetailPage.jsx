@@ -94,19 +94,23 @@ export function NewsDetailPage() {
         {!isLoading && !state.error && article && (
           <article className="mx-auto flex max-w-3xl flex-col gap-6 rounded-2xl border border-border-subtle bg-surface-elevated p-6 break-words shadow-sm md:p-10">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge
-                variant={
-                  (article.category || '').toLowerCase() === 'announcement' ? 'official' : 'primary'
-                }
-              >
-                {article.category || 'General'}
-              </Badge>
-              <time
-                dateTime={article.publishedDate || undefined}
-                className="text-xs font-medium text-on-surface-muted"
-              >
-                {formatDisplayDate(article.publishedDate)}
-              </time>
+              {article.category && (
+                <Badge
+                  variant={
+                    article.category.toLowerCase() === 'announcement' ? 'official' : 'primary'
+                  }
+                >
+                  {article.category}
+                </Badge>
+              )}
+              {formatDisplayDate(article.publishedDate) && (
+                <time
+                  dateTime={article.publishedDate || undefined}
+                  className="text-xs font-medium text-on-surface-muted"
+                >
+                  {formatDisplayDate(article.publishedDate)}
+                </time>
+              )}
               {article.authorOrPublisher && (
                 <span className="text-xs text-on-surface-muted">
                   &bull; {article.authorOrPublisher}
@@ -131,13 +135,13 @@ export function NewsDetailPage() {
               />
             )}
 
-            <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
-              {paragraphs.length > 0 ? (
-                paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)
-              ) : (
-                <p className="text-on-surface-muted">Full article details to be confirmed.</p>
-              )}
-            </div>
+            {paragraphs.length > 0 && (
+              <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
+                {paragraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            )}
 
             {article.sourceOrReference && (
               <div className="border-t border-border-subtle pt-4 text-xs text-on-surface-muted">

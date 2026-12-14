@@ -5,7 +5,6 @@ export function RecognitionCard({ recognition }) {
   const { recordType, title, issuingOrganisation, issueDate, validUntil, publicDescription } =
     recognition;
 
-  const issuerLabel = issuingOrganisation?.trim() || 'To be confirmed';
   const issueDateLabel = formatDisplayDate(issueDate);
   const validUntilLabel = validUntil ? formatDisplayDate(validUntil) : '';
 
@@ -24,9 +23,11 @@ export function RecognitionCard({ recognition }) {
 
         <h2 className="font-display text-xl break-words text-on-surface">{title}</h2>
 
-        <p className="text-sm font-medium break-words text-on-surface-muted">
-          Issued by: <span className="text-on-surface">{issuerLabel}</span>
-        </p>
+        {issuingOrganisation?.trim() && (
+          <p className="text-sm font-medium break-words text-on-surface-muted">
+            Issued by: <span className="text-on-surface">{issuingOrganisation}</span>
+          </p>
+        )}
 
         {publicDescription && (
           <p className="text-sm leading-relaxed break-words text-on-surface-muted">
@@ -35,18 +36,22 @@ export function RecognitionCard({ recognition }) {
         )}
       </div>
 
-      <dl className="space-y-2 border-t border-border-subtle pt-4 text-xs text-on-surface-muted">
-        <div className="flex min-w-0 items-start gap-2">
-          <dt className="shrink-0 font-semibold text-on-surface">Issued:</dt>
-          <dd className="min-w-0 break-words">{issueDateLabel}</dd>
-        </div>
-        {validUntilLabel && validUntilLabel !== 'To be confirmed' && (
-          <div className="flex min-w-0 items-start gap-2">
-            <dt className="shrink-0 font-semibold text-on-surface">Valid until:</dt>
-            <dd className="min-w-0 break-words">{validUntilLabel}</dd>
-          </div>
-        )}
-      </dl>
+      {(issueDateLabel || validUntilLabel) && (
+        <dl className="space-y-2 border-t border-border-subtle pt-4 text-xs text-on-surface-muted">
+          {issueDateLabel && (
+            <div className="flex min-w-0 items-start gap-2">
+              <dt className="shrink-0 font-semibold text-on-surface">Issued:</dt>
+              <dd className="min-w-0 break-words">{issueDateLabel}</dd>
+            </div>
+          )}
+          {validUntilLabel && (
+            <div className="flex min-w-0 items-start gap-2">
+              <dt className="shrink-0 font-semibold text-on-surface">Valid until:</dt>
+              <dd className="min-w-0 break-words">{validUntilLabel}</dd>
+            </div>
+          )}
+        </dl>
+      )}
     </article>
   );
 }

@@ -9,12 +9,12 @@ export const ASSOCIATION_PROFILE_PLACEHOLDER = {
   shortName: '',
   district: 'Koraput',
   state: 'Odisha',
-  registrationNumber: 'To be confirmed',
-  establishedYear: 'To be confirmed',
-  affiliationDetails: 'To be confirmed',
-  officeAddress: 'To be confirmed',
-  contactEmail: 'To be confirmed',
-  contactPhone: 'To be confirmed',
+  registrationNumber: '',
+  establishedYear: '',
+  affiliationDetails: '',
+  officeAddress: '',
+  contactEmail: '',
+  contactPhone: '',
   aboutDescription:
     'The Koraput District Wushu Association provides an official public information presence for Wushu in Koraput district, Odisha. Its purpose is to share verified association updates, upcoming events, recognised training centres, achievements, and public contact information with athletes, parents, coaches, and the wider community.',
   scopeSummary: [

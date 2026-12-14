@@ -45,8 +45,8 @@ export function MembersPage() {
               </div>
             ) : (
               <EmptyState
-                title="Office-bearers & members to be confirmed"
-                description="Confirmed names, designations, and approved biographies of association officials will be published here once verified."
+                title="No public member profiles"
+                description="Approved profiles of association office-bearers and officials are not currently published."
                 icon="badge"
                 action={
                   <div className="flex flex-wrap justify-center gap-3">

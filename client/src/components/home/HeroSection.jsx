@@ -47,8 +47,8 @@ export function HeroSection() {
           </div>
 
           <p className="hero-stagger hero-stagger-3 max-w-2xl text-base leading-relaxed text-mineral-ivory/95 sm:text-lg">
-            Rooted in the rich heritage of the Eastern Ghats, we bring together discipline, courage
-            and the next generation of Wushu talent.
+            Explore Wushu disciplines, official association updates, events, and public information
+            for Koraput district.
           </p>
 
           <div className="hero-stagger hero-stagger-4 flex flex-wrap items-center gap-4 pt-1">
