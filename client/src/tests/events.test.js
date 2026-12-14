@@ -192,6 +192,17 @@ test('EventDetailPage gates registrationUrl by Upcoming status and safe URL chec
   assert.ok(detailSource.includes("rawFromSearch.startsWith('?')"));
 });
 
+test('EventDetailPage uses page-level headings for unavailable and error states', () => {
+  const detailSource = fs.readFileSync(
+    path.join(clientRoot, 'src/pages/EventDetailPage.jsx'),
+    'utf8'
+  );
+
+  assert.equal((detailSource.match(/titleAs="h1"/g) || []).length, 2);
+  assert.ok(detailSource.includes('title="Event unavailable"'));
+  assert.ok(detailSource.includes('title="Unable to load event"'));
+});
+
 test('SubEventCard omits unconfirmed parent metadata fallback and event filters surface invalid-query notice', () => {
   const subCardSource = fs.readFileSync(
     path.join(clientRoot, 'src/components/cards/SubEventCard.jsx'),

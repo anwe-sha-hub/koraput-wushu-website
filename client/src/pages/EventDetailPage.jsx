@@ -104,6 +104,7 @@ export function EventDetailPage() {
 
           {!isLoading && state.error && (
             <ErrorState
+              titleAs="h1"
               title="Unable to load event"
               description={state.error}
               onRetry={() => setRetryCount((n) => n + 1)}
@@ -112,6 +113,7 @@ export function EventDetailPage() {
 
           {!isLoading && !state.error && !event && (
             <EmptyState
+              titleAs="h1"
               title="Event unavailable"
               description="This event record is not published yet or could not be found."
               icon="event"

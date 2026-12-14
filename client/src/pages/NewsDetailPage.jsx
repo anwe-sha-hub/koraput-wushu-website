@@ -72,6 +72,7 @@ export function NewsDetailPage() {
 
         {!isLoading && state.error && (
           <ErrorState
+            titleAs="h1"
             title="Unable to load news article"
             description={state.error}
             onRetry={() => setRetryCount((n) => n + 1)}
@@ -80,6 +81,7 @@ export function NewsDetailPage() {
 
         {!isLoading && !state.error && !article && (
           <EmptyState
+            titleAs="h1"
             title="News article unavailable"
             description="This news or announcement record is not published yet or could not be found."
             icon="newspaper"

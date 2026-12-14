@@ -68,6 +68,39 @@ test('all 12 approved visitor routes are wired in App.jsx and excluded items are
   assert.ok(!navLabels.includes('testimonials'), 'Testimonials must remain excluded');
 });
 
+test('navbar keeps branding and all mobile controls in a shrinkable responsive row', () => {
+  const navbarSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/layout/Navbar.jsx'),
+    'utf8'
+  );
+
+  assert.ok(navbarSource.includes('gap-2 px-3 sm:gap-4 sm:px-5 md:px-8'));
+  assert.ok(navbarSource.includes('flex min-w-0 items-center gap-2'));
+  assert.ok(navbarSource.includes('aria-label={isDark ?'));
+  assert.ok(navbarSource.includes('<ShareButton />'));
+  assert.ok(navbarSource.includes('aria-label="Open navigation menu"'));
+});
+
+test('shared empty and error states support page-level headings without changing their defaults', () => {
+  const emptyStateSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/common/EmptyState.jsx'),
+    'utf8'
+  );
+  const errorStateSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/common/ErrorState.jsx'),
+    'utf8'
+  );
+
+  assert.ok(emptyStateSource.includes("titleAs: Heading = 'h2'"));
+  assert.ok(errorStateSource.includes("titleAs: Heading = 'h2'"));
+  assert.ok(
+    emptyStateSource.includes('<Heading className="font-display text-xl text-on-surface">')
+  );
+  assert.ok(
+    errorStateSource.includes('<Heading className="font-display text-xl text-on-surface">')
+  );
+});
+
 test('visitor pages and shared components contain no visible provisional fallback copy', () => {
   const sourceDirectories = ['src/pages', 'src/components'];
   const sourceFiles = [];
@@ -143,6 +176,17 @@ test('association profile and members placeholders invent no unconfirmed records
 
   const members = getAssociationMembers();
   assert.equal(members.length, 0);
+});
+
+test('About Us enquiry copy does not promise unavailable contact access', () => {
+  const profile = getAssociationProfile();
+  const enquirySection = profile.scopeSummary.find(
+    ({ title }) => title === 'Community & Enquiry Access'
+  );
+
+  assert.ok(enquirySection);
+  assert.match(enquirySection.description, /currently unavailable/);
+  assert.doesNotMatch(enquirySection.description, /reach the association/i);
 });
 
 test('about wushu content covers Taolu and Sanda in English without invented claims', () => {

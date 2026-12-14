@@ -51,10 +51,10 @@ export function Navbar({ isDrawerOpen, onOpenDrawer }) {
           : 'bg-dark-background/90 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-4 px-5 md:px-8">
+      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 md:px-8">
         <Link
           to="/"
-          className="group flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow"
+          className="group flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow sm:shrink-0 sm:gap-3"
         >
           <svg className="h-10 w-10 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <circle cx="24" cy="24" r="22" stroke="#E3B95B" strokeWidth="2" fill="#123F43" />
@@ -67,11 +67,11 @@ export function Navbar({ isDrawerOpen, onOpenDrawer }) {
               strokeLinecap="round"
             />
           </svg>
-          <div className="flex flex-col">
-            <span className="font-headline text-base leading-tight font-semibold text-white transition-colors group-hover:text-turmeric-yellow">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-headline text-xs leading-tight font-semibold text-white transition-colors group-hover:text-turmeric-yellow sm:text-base">
               Koraput District Wushu
             </span>
-            <span className="text-xs font-semibold tracking-wider text-turmeric-tint uppercase">
+            <span className="truncate text-[9px] font-semibold tracking-normal text-turmeric-tint uppercase sm:text-xs sm:tracking-wider">
               Association &bull; Odisha
             </span>
           </div>

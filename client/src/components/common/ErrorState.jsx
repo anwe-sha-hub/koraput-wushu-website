@@ -4,6 +4,7 @@ export function ErrorState({
   title = 'Unable to load content',
   description = 'Please try again in a moment.',
   onRetry,
+  titleAs: Heading = 'h2',
 }) {
   return (
     <div
@@ -16,7 +17,7 @@ export function ErrorState({
       >
         error
       </span>
-      <h2 className="font-display text-xl text-on-surface">{title}</h2>
+      <Heading className="font-display text-xl text-on-surface">{title}</Heading>
       <p className="max-w-md text-sm leading-relaxed text-on-surface-muted">{description}</p>
       {onRetry && (
         <div className="pt-2">

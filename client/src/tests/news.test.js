@@ -86,6 +86,14 @@ test('Announcement category value and displayed labels are consistent across pag
   assert.ok(detailPage.includes("=== 'announcement'"));
 });
 
+test('NewsDetailPage uses page-level headings for unavailable and error states', () => {
+  const detailPage = fs.readFileSync(path.join(clientRoot, 'src/pages/NewsDetailPage.jsx'), 'utf8');
+
+  assert.equal((detailPage.match(/titleAs="h1"/g) || []).length, 2);
+  assert.ok(detailPage.includes('title="News article unavailable"'));
+  assert.ok(detailPage.includes('title="Unable to load news article"'));
+});
+
 test('formatters validate safe HTTP/HTTPS URLs and handle invalid dates', () => {
   assert.equal(formatDisplayDate(''), '');
   assert.equal(formatDisplayDate('not-a-date'), '');

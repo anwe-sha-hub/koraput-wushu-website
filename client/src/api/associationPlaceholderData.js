@@ -33,7 +33,7 @@ export const ASSOCIATION_PROFILE_PLACEHOLDER = {
     {
       title: 'Community & Enquiry Access',
       description:
-        'Offers clear pathways for parents, athletes, and media to reach the association and explore FAQs.',
+        'Links visitors to FAQs and explains that public contact channels and enquiry submission are currently unavailable.',
       icon: 'forum',
     },
   ],
