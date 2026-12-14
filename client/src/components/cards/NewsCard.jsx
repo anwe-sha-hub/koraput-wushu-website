@@ -1,0 +1,113 @@
+import { Link, useLocation } from 'react-router-dom';
+import { formatDisplayDate } from '../../utils/formatters.js';
+import { Badge } from '../common/Badge.jsx';
+import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
+
+export function NewsCard({ article, featured = false }) {
+  const { search } = useLocation();
+  const {
+    slug,
+    newsId,
+    title,
+    summary,
+    category = 'General',
+    publishedDate,
+    coverImage,
+    authorOrPublisher,
+  } = article;
+
+  const isAnnouncement = category.toLowerCase() === 'announcement';
+  const identifier = slug || newsId;
+  const detailPath = identifier ? `/news/${encodeURIComponent(identifier)}` : '/news';
+  const linkState = search ? { fromSearch: search } : undefined;
+  const badgeVariant = isAnnouncement ? 'official' : 'primary';
+
+  if (featured) {
+    return (
+      <article className="group min-w-0 overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm transition-colors hover:border-terracotta dark:hover:border-turmeric-yellow">
+        <Link
+          to={detailPath}
+          state={linkState}
+          className="grid items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow lg:grid-cols-12"
+        >
+          <div className="min-w-0 lg:col-span-6">
+            <MediaPlaceholder
+              src={coverImage}
+              alt={title}
+              label={category}
+              caption={coverImage ? title : `${category} cover image — to be confirmed.`}
+              icon="newspaper"
+              className="h-full rounded-none border-0 shadow-none"
+            />
+          </div>
+
+          <div className="flex min-w-0 flex-col justify-between gap-5 p-6 md:p-8 lg:col-span-6">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Badge variant={badgeVariant}>{category}</Badge>
+                <time
+                  dateTime={publishedDate || undefined}
+                  className="text-xs text-on-surface-muted"
+                >
+                  {formatDisplayDate(publishedDate)}
+                </time>
+              </div>
+              <h2 className="font-display text-2xl break-words text-on-surface transition-colors group-hover:text-terracotta-deep sm:text-3xl dark:group-hover:text-turmeric-yellow">
+                {title}
+              </h2>
+              {summary && (
+                <p className="text-sm leading-relaxed break-words text-on-surface-muted md:text-base">
+                  {summary}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs font-semibold text-terracotta-deep dark:text-turmeric-yellow">
+              <span className="truncate">
+                {authorOrPublisher || 'Koraput District Wushu Association'}
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1">
+                <span>Read more</span>
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </span>
+            </div>
+          </div>
+        </Link>
+      </article>
+    );
+  }
+
+  return (
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm transition-colors hover:border-terracotta dark:hover:border-turmeric-yellow">
+      <Link
+        to={detailPath}
+        state={linkState}
+        className="flex h-full flex-col justify-between gap-4 p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow"
+      >
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Badge variant={badgeVariant}>{category}</Badge>
+            <time dateTime={publishedDate || undefined} className="text-xs text-on-surface-muted">
+              {formatDisplayDate(publishedDate)}
+            </time>
+          </div>
+          <h2 className="font-display text-xl break-words text-on-surface transition-colors group-hover:text-terracotta-deep dark:group-hover:text-turmeric-yellow">
+            {title}
+          </h2>
+          {summary && (
+            <p className="text-sm leading-relaxed break-words text-on-surface-muted">{summary}</p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-border-subtle pt-3 text-xs font-semibold text-terracotta-deep dark:text-turmeric-yellow">
+          <span>Read article</span>
+          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            arrow_forward
+          </span>
+        </div>
+      </Link>
+    </article>
+  );
+}

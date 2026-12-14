@@ -34,9 +34,121 @@
   vertical-align: middle;
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoomSlow {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.01);
+  }
+}
+
+@keyframes revealSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.discipline-extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.discipline-extra > div {
+  overflow: hidden;
+}
+
+.group:hover .discipline-extra,
+.group:focus-within .discipline-extra {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .hero-zoom-slow {
+    animation: heroZoomSlow 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-stagger {
+    animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-stagger-1 {
+    animation-delay: 0.04s;
+  }
+  .hero-stagger-2 {
+    animation-delay: 0.12s;
+  }
+  .hero-stagger-3 {
+    animation-delay: 0.2s;
+  }
+  .hero-stagger-4 {
+    animation-delay: 0.28s;
+  }
+
+  .reveal-up {
+    opacity: 0;
+  }
+
+  .reveal-up.is-visible {
+    animation: revealSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal-stagger-1.is-visible {
+    animation-delay: 70ms;
+  }
+  .reveal-stagger-2.is-visible {
+    animation-delay: 140ms;
+  }
+  .reveal-stagger-3.is-visible {
+    animation-delay: 210ms;
+  }
+  .reveal-stagger-4.is-visible {
+    animation-delay: 280ms;
+  }
+
+  .group:hover .img-zoom-target {
+    transform: scale(1.04);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+
+  .hero-stagger,
+  .hero-zoom-slow,
+  .reveal-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .discipline-extra {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: none;
   }
 
   *,

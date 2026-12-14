@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { getAssociationMembers, getAssociationProfile } from '../api/associationService.js';
+import { getHomePageData } from '../api/homeService.js';
+import { getNewsBySlug, getNewsList, NEWS_CATEGORIES } from '../api/newsService.js';
+import { getAboutWushuContent } from '../api/wushuService.js';
 import { VISITOR_ROUTES } from '../utils/navigation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +31,23 @@ test('client entrypoint and foundation files exist', () => {
     'src/components/common/LoadingState.jsx',
     'src/components/common/EmptyState.jsx',
     'src/components/common/ErrorState.jsx',
+    'src/components/home/HeroSection.jsx',
+    'src/components/home/AssociationIntroSection.jsx',
+    'src/components/home/AboutWushuSection.jsx',
+    'src/components/home/AchievementsSection.jsx',
+    'src/components/home/PreviewSection.jsx',
+    'src/components/home/ContactCtaSection.jsx',
+    'src/components/cards/MemberCard.jsx',
+    'src/components/cards/NewsCard.jsx',
+    'src/components/cards/EventCard.jsx',
+    'src/components/cards/SubEventCard.jsx',
+    'src/components/cards/AchievementCard.jsx',
+    'src/components/cards/RecognitionCard.jsx',
+    'src/components/common/Badge.jsx',
+    'src/components/common/MediaPlaceholder.jsx',
+    'src/components/wushu/DisciplineSection.jsx',
+    'src/pages/NewsDetailPage.jsx',
+    'src/pages/EventDetailPage.jsx',
   ];
 
   for (const relPath of requiredFiles) {
@@ -53,4 +74,78 @@ test('theme persistence uses kdwa-theme storage key', () => {
     'utf8'
   );
   assert.ok(themeSource.includes("'kdwa-theme'"));
+});
+
+test('homepage keeps hero copy, hides partners, and invents no unverified records', () => {
+  const heroSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/home/HeroSection.jsx'),
+    'utf8'
+  );
+  assert.ok(heroSource.includes('THE SPIRIT OF KORAPUT.'));
+  assert.ok(heroSource.includes('THE STRENGTH OF WUSHU.'));
+  assert.ok(!heroSource.includes('KORAPUT, ODISHA, INDIA'));
+  assert.ok(heroSource.includes('to="/about-wushu"'));
+  assert.ok(heroSource.includes('to="/about-us"'));
+
+  const data = getHomePageData();
+  assert.equal(data.siteFlags.showPartners, false);
+  assert.equal(data.news.length, 0);
+  assert.equal(data.events.length, 0);
+  assert.equal(data.achievements.length, 0);
+  assert.equal(data.dojos.length, 0);
+  assert.equal(data.galleryAlbums.length, 0);
+  assert.equal(data.recognitions.length, 0);
+  assert.equal(data.disciplines.length, 2);
+});
+
+test('association profile and members placeholders invent no unconfirmed records', () => {
+  const profile = getAssociationProfile();
+  assert.equal(profile.associationName, 'Koraput District Wushu Association');
+  assert.equal(profile.district, 'Koraput');
+  assert.equal(profile.state, 'Odisha');
+  assert.equal(profile.registrationNumber, 'To be confirmed');
+  assert.equal(profile.establishedYear, 'To be confirmed');
+
+  const members = getAssociationMembers();
+  assert.equal(members.length, 0);
+});
+
+test('about wushu content covers Taolu and Sanda in English without invented claims', () => {
+  const content = getAboutWushuContent();
+  const ids = content.disciplines.map((d) => d.id);
+  assert.deepEqual(ids, ['taolu', 'sanda']);
+  assert.ok(content.values.length >= 4);
+  assert.equal(content.introduction.heroMedia.src, '');
+  assert.ok(content.introduction.heroMedia.alt.length > 10);
+  for (const discipline of content.disciplines) {
+    assert.equal(discipline.media.src, '');
+    assert.ok(discipline.media.alt.length > 10);
+  }
+
+  const mediaSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/common/MediaPlaceholder.jsx'),
+    'utf8'
+  );
+  assert.ok(mediaSource.includes('object-cover'));
+  assert.ok(mediaSource.includes('onError'));
+
+  const pageSource = fs.readFileSync(path.join(clientRoot, 'src/pages/AboutWushuPage.jsx'), 'utf8');
+  assert.ok(pageSource.includes('#taolu'));
+  assert.ok(pageSource.includes('#sanda'));
+});
+
+test('news service includes Announcement category, detail route, and invents no articles', async () => {
+  assert.ok(NEWS_CATEGORIES.includes('Announcement'));
+  assert.ok(NEWS_CATEGORIES.includes('All'));
+
+  const { items, activeCategory } = await getNewsList({ category: 'Announcement' });
+  assert.equal(activeCategory, 'Announcement');
+  assert.equal(items.length, 0);
+
+  const missing = await getNewsBySlug('non-existent-slug');
+  assert.equal(missing, null);
+
+  const appSource = fs.readFileSync(path.join(clientRoot, 'src/App.jsx'), 'utf8');
+  assert.ok(appSource.includes('path="/news/:slug"'));
+  assert.ok(appSource.includes('path="/events/:eventId"'));
 });
