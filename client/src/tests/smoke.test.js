@@ -132,6 +132,18 @@ test('about wushu content covers Taolu and Sanda in English without invented cla
   const pageSource = fs.readFileSync(path.join(clientRoot, 'src/pages/AboutWushuPage.jsx'), 'utf8');
   assert.ok(pageSource.includes('#taolu'));
   assert.ok(pageSource.includes('#sanda'));
+
+  const [taolu, sanda] = content.disciplines;
+  assert.equal(taolu.media.assetKey, 'taoluWeaponsRack');
+  assert.equal(sanda.media.assetKey, undefined);
+  assert.ok(
+    fs.existsSync(path.join(clientRoot, 'src/assets/images/wushu-traditional-weapons-rack.jpg')),
+    'Missing extracted illustrative weapons asset'
+  );
+  assert.ok(
+    fs.existsSync(path.join(clientRoot, 'src/assets/illustrativeMedia.js')),
+    'Missing illustrative media registry'
+  );
 });
 
 test('news service includes Announcement category, detail route, and invents no articles', async () => {

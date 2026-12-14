@@ -50,9 +50,11 @@ export const ABOUT_WUSHU_CONTENT = {
       ],
       media: {
         src: '',
-        alt: 'Wushu Taolu athlete performing choreographed bare-hand or apparatus forms',
+        assetKey: 'taoluWeaponsRack',
+        alt: 'Illustrative traditional Wushu training apparatus arranged on a dark timber rack, showing staff, broadsword, straight sword, and short stick',
         label: 'Taolu • Choreographed Forms',
-        caption: 'Taolu forms and movement photography — to be confirmed.',
+        caption:
+          'Illustrative traditional Wushu apparatus (staff, broadsword, straight sword, and short stick); association Taolu photography to be confirmed.',
         icon: 'sports_gymnastics',
       },
     },

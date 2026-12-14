@@ -15,6 +15,7 @@ export const ABOUT_WUSHU_DISCIPLINES = [
       'Bare-hand and apparatus form categories',
       'Judged on technical accuracy, posture, and rhythm',
     ],
+    assetKey: 'taoluWeaponsRack',
     anchor: '/about-wushu#taolu',
   },
   {

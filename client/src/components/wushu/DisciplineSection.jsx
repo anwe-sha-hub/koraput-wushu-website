@@ -1,3 +1,4 @@
+import { ILLUSTRATIVE_MEDIA } from '../../assets/illustrativeMedia.js';
 import { Container } from '../common/Container.jsx';
 import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
 import { Reveal } from '../common/Reveal.jsx';
@@ -10,6 +11,11 @@ export function DisciplineSection({
 }) {
   const bgClass = surface === 'container' ? 'bg-surface-container' : 'bg-surface';
   const isMediaLeft = mediaPosition === 'left';
+  const resolvedMediaSrc =
+    discipline.media?.imageUrl ||
+    discipline.media?.src ||
+    (discipline.media?.assetKey ? ILLUSTRATIVE_MEDIA[discipline.media.assetKey] : '') ||
+    '';
 
   return (
     <section id={discipline.id} className={`${bgClass} scroll-mt-24 py-14 md:py-20`}>
@@ -47,7 +53,7 @@ export function DisciplineSection({
 
           <Reveal stagger={1} className={`lg:col-span-5 ${isMediaLeft ? 'lg:order-1' : ''}`}>
             <MediaPlaceholder
-              src={discipline.media?.imageUrl || discipline.media?.src}
+              src={resolvedMediaSrc}
               alt={discipline.media?.alt || discipline.name}
               label={discipline.media?.label}
               caption={discipline.media?.caption}
