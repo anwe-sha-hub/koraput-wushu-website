@@ -51,11 +51,6 @@ export const ABOUT_WUSHU_CONTENT = {
       media: {
         src: '',
         assetKey: 'taoluWeaponsRack',
-        alt: 'Illustrative traditional Wushu training apparatus arranged on a dark timber rack, showing staff, broadsword, straight sword, and short stick',
-        label: 'Taolu • Choreographed Forms',
-        caption:
-          'Illustrative traditional Wushu apparatus (staff, broadsword, straight sword, and short stick).',
-        icon: 'sports_gymnastics',
       },
     },
     {

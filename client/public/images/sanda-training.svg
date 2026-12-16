@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="room" x1="86" y1="38" x2="1090" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#203E43"/>
+      <stop offset="1" stop-color="#101F22"/>
+    </linearGradient>
+    <linearGradient id="mat" x1="230" y1="510" x2="1017" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C66A4A"/>
+      <stop offset="1" stop-color="#8E4838"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1200v800H0z"/>
+  <path d="M135 111h930v369H135z" fill="#182F33" stroke="#63817D" stroke-opacity=".45" stroke-width="5"/>
+  <path d="M186 163h262v251H186zm284 0h262v251H470zm284 0h262v251H754z" fill="#2D5558"/>
+  <path d="M317 164v250m284-250v250m284-250v250" stroke="#9BB0A6" stroke-opacity=".34" stroke-width="7"/>
+  <path d="m148 510 873-1 116 111-872 4-117-114Z" fill="url(#mat)"/>
+  <path d="m265 624 872-4v77H265z" fill="#783F36"/>
+  <path d="M150 510h871m-755 113h870" stroke="#E3B95B" stroke-opacity=".8" stroke-width="5"/>
+  <ellipse cx="574" cy="643" rx="291" ry="34" fill="#101F22" opacity=".5"/>
+  <g stroke="#E5E8E0" stroke-linecap="round" stroke-linejoin="round" stroke-width="40">
+    <path d="m467 344-18 101-83 59"/>
+    <path d="m449 445 88 20 91-37"/>
+    <path d="m477 355 86-65 75 29"/>
+    <path d="m461 348-74-68-65 9"/>
+    <path d="m451 478-38 97-82 29"/>
+    <path d="m537 465 54 103 83 36"/>
+    <path d="m760 345 24 99 97 48"/>
+    <path d="m784 444-96 25-74-44"/>
+    <path d="m759 355-75-73-76 21"/>
+    <path d="m774 348 86-67 69 14"/>
+    <path d="m783 477 49 91 86 22"/>
+    <path d="m688 469-40 107-77 43"/>
+  </g>
+  <path d="m432 318 83-3 42 79-67 45-56-34-21-46zm296 0 79-4 36 81-66 44-62-39-10-40z" fill="#DDE4DE"/>
+  <path d="M442 330h58m237 1h55" stroke="#E3B95B" stroke-linecap="round" stroke-width="16"/>
+  <circle cx="461" cy="279" r="32" fill="#B77450"/>
+  <circle cx="771" cy="279" r="32" fill="#A66649"/>
+  <path d="m427 266 65-10 27 25-5 35h-78l-22-21zm309 2 72-11 24 28-8 31h-76l-20-24z" fill="#253B3F" stroke="#E3B95B" stroke-width="5"/>
+  <path d="M593 541h70" stroke="#F1EEE6" stroke-linecap="round" stroke-width="8" opacity=".65"/>
+</svg>

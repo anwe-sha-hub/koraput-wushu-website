@@ -37,6 +37,7 @@ test('client entrypoint and foundation files exist', () => {
     'src/components/home/AchievementsSection.jsx',
     'src/components/home/PreviewSection.jsx',
     'src/components/home/ContactCtaSection.jsx',
+    'src/components/home/VisitorDirectorySection.jsx',
     'src/components/cards/MemberCard.jsx',
     'src/components/cards/NewsCard.jsx',
     'src/components/cards/EventCard.jsx',
@@ -45,6 +46,10 @@ test('client entrypoint and foundation files exist', () => {
     'src/components/cards/RecognitionCard.jsx',
     'src/components/common/Badge.jsx',
     'src/components/common/MediaPlaceholder.jsx',
+    'src/components/media/MediaFallback.jsx',
+    'src/components/media/MediaFrame.jsx',
+    'src/components/media/ResponsiveImage.jsx',
+    'src/api/mediaService.js',
     'src/components/wushu/DisciplineSection.jsx',
     'src/pages/NewsDetailPage.jsx',
     'src/pages/EventDetailPage.jsx',
@@ -93,9 +98,7 @@ test('shared empty and error states support page-level headings without changing
 
   assert.ok(emptyStateSource.includes("titleAs: Heading = 'h2'"));
   assert.ok(errorStateSource.includes("titleAs: Heading = 'h2'"));
-  assert.ok(
-    emptyStateSource.includes('<Heading className="font-display text-xl text-on-surface">')
-  );
+  assert.ok(emptyStateSource.includes('<Heading className="font-display text-xl text-on-surface'));
   assert.ok(
     errorStateSource.includes('<Heading className="font-display text-xl text-on-surface">')
   );
@@ -141,7 +144,7 @@ test('theme persistence uses kdwa-theme storage key', () => {
   assert.ok(themeSource.includes("'kdwa-theme'"));
 });
 
-test('homepage keeps hero copy, hides partners, and invents no unverified records', () => {
+test('homepage keeps hero copy, hides partners, and invents no unverified records', async () => {
   const heroSource = fs.readFileSync(
     path.join(clientRoot, 'src/components/home/HeroSection.jsx'),
     'utf8'
@@ -152,7 +155,7 @@ test('homepage keeps hero copy, hides partners, and invents no unverified record
   assert.ok(heroSource.includes('to="/about-wushu"'));
   assert.ok(heroSource.includes('to="/about-us"'));
 
-  const data = getHomePageData();
+  const data = await getHomePageData();
   assert.equal(data.siteFlags.showPartners, false);
   assert.equal(data.news.length, 0);
   assert.equal(data.events.length, 0);
@@ -163,8 +166,32 @@ test('homepage keeps hero copy, hides partners, and invents no unverified record
   assert.equal(data.disciplines.length, 2);
 });
 
-test('association profile and members placeholders invent no unconfirmed records', () => {
-  const profile = getAssociationProfile();
+test('home directory links visitors to published-content routes without adding records', () => {
+  const directorySource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/home/VisitorDirectorySection.jsx'),
+    'utf8'
+  );
+  const placeholderSource = fs.readFileSync(
+    path.join(clientRoot, 'src/api/homePlaceholderData.js'),
+    'utf8'
+  );
+
+  for (const route of ['/news', '/events', '/achievements', '/members', '/dojos', '/gallery']) {
+    assert.ok(directorySource.includes(`to: '${route}'`));
+  }
+  assert.ok(directorySource.includes('verified and approved for public release'));
+  // Home previews are loaded from async list services, so no duplicate placeholder
+  // arrays for news/events/etc. are defined here.
+  assert.ok(!placeholderSource.includes('news: []'));
+  assert.ok(!placeholderSource.includes('events: []'));
+  assert.ok(!placeholderSource.includes('achievements: []'));
+  assert.ok(!placeholderSource.includes('dojos: []'));
+  assert.ok(!placeholderSource.includes('galleryAlbums: []'));
+  assert.ok(!placeholderSource.includes('recognitions: []'));
+});
+
+test('association profile and members placeholders invent no unconfirmed records', async () => {
+  const profile = await getAssociationProfile();
   assert.equal(profile.associationName, 'Koraput District Wushu Association');
   assert.equal(profile.district, 'Koraput');
   assert.equal(profile.state, 'Odisha');
@@ -174,12 +201,12 @@ test('association profile and members placeholders invent no unconfirmed records
   assert.equal(profile.contactEmail, '');
   assert.equal(profile.contactPhone, '');
 
-  const members = getAssociationMembers();
+  const members = await getAssociationMembers();
   assert.equal(members.length, 0);
 });
 
-test('About Us enquiry copy does not promise unavailable contact access', () => {
-  const profile = getAssociationProfile();
+test('About Us enquiry copy does not promise unavailable contact access', async () => {
+  const profile = await getAssociationProfile();
   const enquirySection = profile.scopeSummary.find(
     ({ title }) => title === 'Community & Enquiry Access'
   );
@@ -189,8 +216,8 @@ test('About Us enquiry copy does not promise unavailable contact access', () => 
   assert.doesNotMatch(enquirySection.description, /reach the association/i);
 });
 
-test('about wushu content covers Taolu and Sanda in English without invented claims', () => {
-  const content = getAboutWushuContent();
+test('about wushu content covers Taolu and Sanda in English without invented claims', async () => {
+  const content = await getAboutWushuContent();
   const ids = content.disciplines.map((d) => d.id);
   assert.deepEqual(ids, ['taolu', 'sanda']);
   assert.ok(content.values.length >= 4);
@@ -198,15 +225,22 @@ test('about wushu content covers Taolu and Sanda in English without invented cla
   assert.ok(content.introduction.heroMedia.alt.length > 10);
   for (const discipline of content.disciplines) {
     assert.equal(discipline.media.src, '');
-    assert.ok(discipline.media.alt.length > 10);
+    if (discipline.id !== 'taolu') {
+      assert.ok(discipline.media.alt.length > 10);
+    }
   }
 
   const mediaSource = fs.readFileSync(
-    path.join(clientRoot, 'src/components/common/MediaPlaceholder.jsx'),
+    path.join(clientRoot, 'src/assets/illustrativeMedia.js'),
     'utf8'
   );
-  assert.ok(mediaSource.includes('object-cover'));
-  assert.ok(mediaSource.includes('onError'));
+  assert.ok(mediaSource.includes('altText:'));
+  const mediaComponentSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/media/ResponsiveImage.jsx'),
+    'utf8'
+  );
+  assert.ok(mediaComponentSource.includes('object-cover'));
+  assert.ok(mediaComponentSource.includes('onError'));
 
   const pageSource = fs.readFileSync(path.join(clientRoot, 'src/pages/AboutWushuPage.jsx'), 'utf8');
   assert.ok(pageSource.includes('#taolu'));

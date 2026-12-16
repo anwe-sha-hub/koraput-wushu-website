@@ -5,6 +5,7 @@ import {
   getRecognitionsList,
   normalizeRecordTypeFilter,
 } from '../api/recognitionsService.js';
+import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { RecognitionCard } from '../components/cards/RecognitionCard.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -154,6 +155,8 @@ export function RecognitionsPage() {
               title={emptyCopy.title}
               description={emptyCopy.description}
               icon={emptyCopy.icon}
+              media={getVisitorIllustration('recognitions')}
+              eyebrow="Verified association records"
               action={
                 <div className="flex flex-wrap justify-center gap-3">
                   {activeType !== 'All' && (
@@ -166,6 +169,9 @@ export function RecognitionsPage() {
                   </Button>
                   <Button to="/achievements" variant="ghost" size="sm">
                     Achievements
+                  </Button>
+                  <Button to="/contact-us" variant="ghost" size="sm">
+                    Contact Us
                   </Button>
                 </div>
               }

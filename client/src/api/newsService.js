@@ -1,4 +1,5 @@
 import { NEWS_CATEGORIES, NEWS_PLACEHOLDER_ITEMS } from './newsPlaceholderData.js';
+import { isDemoModeEnabled, getDemoNews } from './demo/index.js';
 
 export function normalizeCategory(category) {
   if (!category || typeof category !== 'string') return 'All';
@@ -40,17 +41,32 @@ export function findNewsItemBySlug(sourceItems = [], slug) {
  */
 export async function getNewsList({ category = 'All' } = {}) {
   const activeCategory = normalizeCategory(category);
-  const items = filterNewsItems(NEWS_PLACEHOLDER_ITEMS, activeCategory);
+  const realItems = filterNewsItems(NEWS_PLACEHOLDER_ITEMS, activeCategory);
+  const demoItems = isDemoModeEnabled()
+    ? getDemoNews().filter((item) => item.isPublished === true)
+    : [];
+  const items = [...realItems, ...demoItems];
 
   return {
     items,
     categories: NEWS_CATEGORIES,
     activeCategory,
+    hasInvalidFilter: false,
   };
 }
 
 export async function getNewsBySlug(slug) {
-  return findNewsItemBySlug(NEWS_PLACEHOLDER_ITEMS, slug);
+  const realArticle = findNewsItemBySlug(NEWS_PLACEHOLDER_ITEMS, slug);
+  if (realArticle) return realArticle;
+
+  if (isDemoModeEnabled()) {
+    const demoArticle = getDemoNews().find(
+      (item) => item.isPublished === true && (item.slug === slug || item.newsId === slug)
+    );
+    return demoArticle || null;
+  }
+
+  return null;
 }
 
 export { NEWS_CATEGORIES };

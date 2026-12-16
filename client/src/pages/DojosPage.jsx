@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getDojosList } from '../api/dojosService.js';
+import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
 import { EmptyState } from '../components/common/EmptyState.jsx';
@@ -75,12 +76,19 @@ export function DojosPage() {
           {!isLoading && !state.error && state.items.length === 0 && (
             <EmptyState
               title="No verified dojos published"
-              description="There are currently no verified public Wushu training centre listings."
+              description="No verified public Wushu training-centre listings are available. We do not show unconfirmed locations, contacts, schedules or photographs."
               icon="location_on"
+              media={getVisitorIllustration('dojos')}
+              eyebrow="Koraput training directory"
               action={
-                <Button to="/contact-us" variant="secondary" size="sm">
-                  Contact Us
-                </Button>
+                <>
+                  <Button to="/about-wushu" variant="secondary" size="sm">
+                    About Wushu
+                  </Button>
+                  <Button to="/contact-us" variant="ghost" size="sm">
+                    Contact Us
+                  </Button>
+                </>
               }
             />
           )}

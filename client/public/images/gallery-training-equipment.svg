@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="33" x2="1118" y2="785" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9E2D3"/>
+      <stop offset="1" stop-color="#BDCEC4"/>
+    </linearGradient>
+    <linearGradient id="mat" x1="150" y1="506" x2="1050" y2="748" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A4B4D"/>
+      <stop offset="1" stop-color="#102D32"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v800H0z"/>
+  <path d="M130 112h940v361H130z" fill="#D5DFD5"/>
+  <path d="M184 156h246v223H184zm285 0h246v223H469zm285 0h246v223H754z" fill="#759995"/>
+  <path d="M307 157v222m285-222v222m285-222v222" stroke="#F1EEE6" stroke-width="12"/>
+  <path d="M0 495h1200v305H0z" fill="url(#mat)"/>
+  <path d="M0 600h1200m-1200 100h1200" stroke="#E3B95B" stroke-opacity=".27" stroke-width="4"/>
+  <path d="M171 469h857" stroke="#123F43" stroke-opacity=".43" stroke-width="7"/>
+  <path d="m256 282 18-20 18 20v156h-36zm58-29 17-19 17 19v185h-34zm59 14 17-18 17 18v171h-34z" fill="#8E593F"/>
+  <path d="M242 438h182" stroke="#8E593F" stroke-width="14" stroke-linecap="round"/>
+  <path d="M735 574h244" stroke="#E3B95B" stroke-width="12" stroke-linecap="round"/>
+  <path d="M763 574v59m190-59v59" stroke="#E3B95B" stroke-width="8"/>
+  <path d="M706 635h302" stroke="#E3B95B" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="844" cy="315" r="58" fill="#E3B95B" opacity=".3"/>
+  <path d="M796 332c27-54 75-58 102-10" stroke="#F1EEE6" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+  <path d="M181 745h838" stroke="#F1EEE6" stroke-opacity=".18" stroke-width="3"/>
+</svg>

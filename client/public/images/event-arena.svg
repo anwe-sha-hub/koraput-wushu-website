@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="arena" x1="155" y1="30" x2="1010" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#23484D"/>
+      <stop offset="1" stop-color="#101F22"/>
+    </linearGradient>
+    <linearGradient id="stage" x1="264" y1="511" x2="943" y2="697" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E3B95B"/>
+      <stop offset="1" stop-color="#C66A4A"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#arena)" d="M0 0h1200v800H0z"/>
+  <path d="M156 93h888v401H156z" fill="#1B3539" stroke="#64817D" stroke-opacity=".5" stroke-width="5"/>
+  <path d="M200 141h244v242H200zm256 0h244v242H456zm256 0h288v242H712z" fill="#2A5155"/>
+  <path d="M322 142v240m256-240v240m278-240v240" stroke="#F1EEE6" stroke-opacity=".28" stroke-width="6"/>
+  <path d="m252 519 697-1 113 95-694 4-116-98Z" fill="url(#stage)"/>
+  <path d="m368 616 694-3v81H368z" fill="#80473A"/>
+  <path d="M252 519h697m-579 97h692" stroke="#F1EEE6" stroke-opacity=".72" stroke-width="5"/>
+  <ellipse cx="600" cy="508" rx="127" ry="14" fill="#101F22" opacity=".34"/>
+  <g stroke="#F1EEE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="23">
+    <path d="m571 384-17 58-43 31"/>
+    <path d="m554 442 59 12 50-17"/>
+    <path d="m578 389 46-40 45-5"/>
+    <path d="m571 386-47-40-39 5"/>
+    <path d="m553 473-28 32-48 6"/>
+    <path d="m613 454 38 35 53 5"/>
+  </g>
+  <path d="m550 371 43-2 21 39-35 28-36-24 2-26z" fill="#D9E1D9"/>
+  <circle cx="571" cy="356" r="20" fill="#B77450"/>
+  <path d="M552 353c5-18 28-26 43-11l6 13-22-6-23 10z" fill="#101F22"/>
+  <path d="M203 741h808" stroke="#E3B95B" stroke-opacity=".35" stroke-width="4"/>
+  <path d="M223 110 320 78m657 33-98-33" stroke="#E3B95B" stroke-linecap="round" stroke-width="8"/>
+  <path d="m292 516 77-54 74 53m410 0 78-54 74 53" stroke="#F1EEE6" stroke-opacity=".65" stroke-width="4"/>
+  <circle cx="600" cy="300" r="87" stroke="#E3B95B" stroke-opacity=".18" stroke-width="4"/>
+  <circle cx="600" cy="300" r="119" stroke="#E3B95B" stroke-opacity=".1" stroke-width="3"/>
+  <g fill="#D7E0D9" opacity=".6">
+    <circle cx="254" cy="426" r="12"/><circle cx="294" cy="426" r="12"/><circle cx="334" cy="426" r="12"/>
+    <circle cx="865" cy="426" r="12"/><circle cx="905" cy="426" r="12"/><circle cx="945" cy="426" r="12"/>
+  </g>
+</svg>

@@ -113,8 +113,14 @@ export function FaqsPage() {
             {!isLoading && !state.error && state.items.length === 0 && (
               <EmptyState
                 title="No approved FAQs published"
-                description="There are currently no approved visitor questions and answers published."
+                description="No visitor questions and answers have been approved for publication yet. Check Contact Us for the current status of public contact options."
                 icon="help"
+                eyebrow="Visitor questions"
+                action={
+                  <Button to="/contact-us" variant="secondary" size="sm">
+                    Contact Us
+                  </Button>
+                }
               />
             )}
 

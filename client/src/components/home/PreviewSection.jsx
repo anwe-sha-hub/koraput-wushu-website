@@ -1,6 +1,7 @@
 import { Button } from '../common/Button.jsx';
 import { Container } from '../common/Container.jsx';
 import { EmptyState } from '../common/EmptyState.jsx';
+import { LoadingState } from '../common/LoadingState.jsx';
 import { Reveal } from '../common/Reveal.jsx';
 import { SectionHeader } from '../common/SectionHeader.jsx';
 
@@ -18,6 +19,7 @@ export function PreviewSection({
   emptyIcon = 'info',
   secondaryAction,
   renderItems,
+  isLoading = false,
 }) {
   const bgClass = surface === 'container' ? 'bg-surface-container' : 'bg-surface';
 
@@ -46,7 +48,9 @@ export function PreviewSection({
         </Reveal>
 
         <Reveal stagger={1} className="mt-10">
-          {items.length > 0 && renderItems ? (
+          {isLoading ? (
+            <LoadingState message="Loading..." />
+          ) : items.length > 0 && renderItems ? (
             renderItems(items)
           ) : (
             <EmptyState title={emptyTitle} description={emptyDescription} icon={emptyIcon} />

@@ -30,10 +30,12 @@ test('ContactUsPage uses shared loading, error and empty states', () => {
 test('ContactUsPage includes a responsive editorial hero and disabled enquiry UI', () => {
   const pageSource = fs.readFileSync(path.join(clientRoot, 'src/pages/ContactUsPage.jsx'), 'utf8');
 
-  assert.ok(pageSource.includes('ILLUSTRATIVE_MEDIA.taoluWeaponsRack'));
-  assert.ok(
-    pageSource.includes('Illustrative Wushu equipment, not association event photography.')
-  );
+  assert.ok(pageSource.includes('Koraput-inspired illustration'));
+  assert.match(pageSource, /not a\s+verified association office address/);
+  assert.ok(pageSource.includes('maps.google.com/maps?q=Koraput'));
+  assert.ok(pageSource.includes('google.com/maps/dir'));
+  assert.ok(pageSource.includes('Only public contact options approved'));
+  assert.equal(pageSource.includes('ILLUSTRATIVE_MEDIA'), false);
   assert.ok(pageSource.includes('lg:grid-cols-12'));
   assert.ok(pageSource.includes('type="email"'));
   assert.ok(pageSource.includes('type="tel"'));
