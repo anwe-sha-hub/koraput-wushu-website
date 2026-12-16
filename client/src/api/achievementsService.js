@@ -7,6 +7,7 @@ import {
   PROVISIONAL_RESULTS,
   PROVISIONAL_VERIFICATION_STATUSES,
 } from './achievementsPlaceholderData.js';
+import { isDemoModeEnabled, getDemoAchievements } from './demo/index.js';
 
 const CANONICAL_ASSOCIATION_NAME = 'Koraput District Wushu Association';
 
@@ -217,10 +218,19 @@ export function computeVerifiedSummary(items = []) {
 export async function getAchievementsList({ discipline = 'All', level = 'All' } = {}) {
   const disciplineQuery = normalizeDisciplineFilter(discipline);
   const levelQuery = normalizeLevelFilter(level);
-  const items = filterAchievementItems(ACHIEVEMENTS_PLACEHOLDER_ITEMS, {
+  const realItems = filterAchievementItems(ACHIEVEMENTS_PLACEHOLDER_ITEMS, {
     discipline: disciplineQuery.value,
     level: levelQuery.value,
   });
+
+  const demoItems = isDemoModeEnabled()
+    ? filterAchievementItems(getDemoAchievements(), {
+        discipline: disciplineQuery.value,
+        level: levelQuery.value,
+      })
+    : [];
+
+  const items = [...realItems, ...demoItems];
 
   return {
     items,

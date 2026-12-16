@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { getEventDetailByKey } from '../api/eventsService.js';
+import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { SubEventCard } from '../components/cards/SubEventCard.jsx';
 import { Badge } from '../components/common/Badge.jsx';
 import { Button } from '../components/common/Button.jsx';
@@ -115,12 +116,22 @@ export function EventDetailPage() {
             <EmptyState
               titleAs="h1"
               title="Event unavailable"
-              description="This event record is not published yet or could not be found."
+              description="This event record is not available for public viewing. Browse the event archive or other official association information."
               icon="event"
+              media={getVisitorIllustration('events')}
+              eyebrow="Association calendar"
               action={
-                <Button to={backToEventsPath} variant="primary" size="sm">
-                  Browse Events
-                </Button>
+                <>
+                  <Button to={backToEventsPath} variant="primary" size="sm">
+                    Browse Events
+                  </Button>
+                  <Button to="/news" variant="secondary" size="sm">
+                    News
+                  </Button>
+                  <Button to="/about-us" variant="ghost" size="sm">
+                    About Us
+                  </Button>
+                </>
               }
             />
           )}
@@ -227,8 +238,15 @@ export function EventDetailPage() {
               ) : (
                 <EmptyState
                   title="No sub-events listed"
-                  description="There are no separate sub-events listed for this event."
+                  description="No published sub-event details are attached to this parent event."
                   icon="event_note"
+                  media={getVisitorIllustration('events')}
+                  eyebrow="Event schedule"
+                  action={
+                    <Button to="/events" variant="secondary" size="sm">
+                      Browse Events
+                    </Button>
+                  }
                 />
               )}
             </div>

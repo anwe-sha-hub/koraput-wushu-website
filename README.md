@@ -94,3 +94,22 @@ koraput-wushu-website/
 | `npm test`             | Run `server` and `client` automated tests  |
 | `npm run build`        | Build `client/` production bundle          |
 | `npm run ci`           | Run lint, format check, tests, and build   |
+
+---
+
+## Demo Data
+
+The `client/src/api/demo/` module holds clearly fictional demo records for news,
+events (and sub-events), achievements, recognitions, dojos, gallery, FAQs, and
+members. Every demo title starts with `DEMO ONLY` and references fictional places
+and people only. Real association data is never modified.
+
+Demo records are returned only when `import.meta.env.VITE_DEMO_DATA` is set to
+`'true'`. Default mode is off.
+
+1. Copy `client/.env.example` to `client/.env`.
+2. Set `VITE_DEMO_DATA=true` in `client/.env` to enable demo records.
+3. Restart the Vite dev server so the env variable is picked up.
+
+Never commit `.env`. Keep `VITE_DEMO_DATA=false` (or unset) outside of local
+demo reviews so visitors never see fictional records.

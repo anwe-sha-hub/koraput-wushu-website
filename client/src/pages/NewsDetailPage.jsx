@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { getNewsBySlug } from '../api/newsService.js';
+import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { Badge } from '../components/common/Badge.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -25,7 +26,7 @@ export function NewsDetailPage() {
     getNewsBySlug(slug).then(
       (article) => {
         if (!cancelled) {
-          setState({ loadedKey: requestKey, article, error: '' });
+          setState({ loadedKey: requestKey, article: article || null, error: '' });
         }
       },
       () => {
@@ -83,12 +84,22 @@ export function NewsDetailPage() {
           <EmptyState
             titleAs="h1"
             title="News article unavailable"
-            description="This news or announcement record is not published yet or could not be found."
+            description="This association news record is not available for public viewing. Return to the official news archive or explore other visitor information."
             icon="newspaper"
+            media={getVisitorIllustration('news')}
+            eyebrow="News archive"
             action={
-              <Button to={backToNewsPath} variant="primary" size="sm">
-                Browse News &amp; Announcements
-              </Button>
+              <>
+                <Button to={backToNewsPath} variant="primary" size="sm">
+                  Browse News
+                </Button>
+                <Button to="/events" variant="secondary" size="sm">
+                  Events
+                </Button>
+                <Button to="/about-us" variant="ghost" size="sm">
+                  About Us
+                </Button>
+              </>
             }
           />
         )}
@@ -137,13 +148,10 @@ export function NewsDetailPage() {
               />
             )}
 
-            {paragraphs.length > 0 && (
-              <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
-                {paragraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-            )}
+            <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
+              {paragraphs.length > 0 &&
+                paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
+            </div>
 
             {article.sourceOrReference && (
               <div className="border-t border-border-subtle pt-4 text-xs text-on-surface-muted">

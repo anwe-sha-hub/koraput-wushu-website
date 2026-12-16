@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { VISITOR_ROUTES } from '../../utils/navigation.js';
 import { Container } from '../common/Container.jsx';
 import { ShareButton } from './ShareButton.jsx';
+import { isDemoModeEnabled } from '../../api/demo';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -64,6 +65,14 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-mineral-ivory/75 sm:flex-row sm:items-center">
           <p>&copy; {CURRENT_YEAR} Koraput District Wushu Association.</p>
+          {isDemoModeEnabled() && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-turmeric-yellow/40 px-3 py-1 font-semibold text-turmeric-yellow bg-turmeric-yellow/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow">
+              <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                info
+              </span>
+              Demo data mode
+            </span>
+          )}
           <button
             type="button"
             onClick={scrollToTop}

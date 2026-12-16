@@ -1,15 +1,24 @@
+import { normalizeMediaAsset } from '../../api/mediaService.js';
+import { ResponsiveImage } from '../media/ResponsiveImage.jsx';
+
 export function MemberCard({ member }) {
   const { fullName, designation, profilePhoto, shortBio, publicEmail, publicPhone } = member;
+  const profileMedia = normalizeMediaAsset(profilePhoto, {
+    altText: fullName,
+    width: 1200,
+    height: 900,
+    aspectRatio: '4 / 3',
+  });
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm transition-shadow hover:shadow-md">
       <div className="aspect-[4/3] w-full overflow-hidden bg-surface-container">
-        {profilePhoto ? (
-          <img
-            src={profilePhoto}
-            alt={fullName}
-            loading="lazy"
-            className="h-full w-full object-cover object-top"
+        {profileMedia.src ? (
+          <ResponsiveImage
+            media={profileMedia}
+            className="h-full w-full"
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+            imageClassName="object-top"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-petrol-teal/10 dark:bg-petrol-teal/40">

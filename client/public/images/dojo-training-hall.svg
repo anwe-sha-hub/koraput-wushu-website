@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="135" y1="65" x2="1077" y2="661" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7E1D2"/>
+      <stop offset="1" stop-color="#B9CFC5"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="357" y1="431" x2="920" y2="787" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B4D50"/>
+      <stop offset="1" stop-color="#102D32"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1200v800H0z"/>
+  <path d="M90 100h1020v419H90z" fill="#D7DFD4"/>
+  <path d="M145 145h259v238H145zm292 0h259v238H437zm292 0h259v238H729z" fill="#7D9F9A"/>
+  <path d="M274 145v238m292-238v238m292-238v238" stroke="#F1EEE6" stroke-width="14" opacity=".8"/>
+  <path d="M0 505h1200v295H0z" fill="url(#floor)"/>
+  <path d="M0 596h1200m-1200 102h1200" stroke="#E3B95B" stroke-opacity=".28" stroke-width="5"/>
+  <path d="M136 482h928" stroke="#123F43" stroke-opacity=".45" stroke-width="8"/>
+  <path d="M163 458v-52m62 52v-52m62 52v-52m62 52v-52m62 52v-52m62 52v-52" stroke="#7D5745" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="648" cy="700" rx="109" ry="18" fill="#0B1C1F" opacity=".55"/>
+  <g stroke="#173D41" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="m638 450-18 91-75 38"/>
+    <path d="m620 541 88 18 70-22"/>
+    <path d="m645 459 67-77 72-30"/>
+    <path d="m636 457-69-69-57-10"/>
+    <path d="m615 573-47 81-69 19"/>
+    <path d="m703 559 54 85 77 17"/>
+  </g>
+  <path d="m607 432 65-2 37 63-57 44-52-28-9-42z" fill="#F1EEE6"/>
+  <circle cx="642" cy="403" r="28" fill="#B77450"/>
+  <path d="M615 398c7-27 39-39 61-19l7 19-30-8-34 14z" fill="#101F22"/>
+  <path d="M901 482v-74m44 74v-74m44 74v-74" stroke="#7D5745" stroke-linecap="round" stroke-width="11"/>
+</svg>

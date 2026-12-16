@@ -94,6 +94,17 @@ test('NewsDetailPage uses page-level headings for unavailable and error states',
   assert.ok(detailPage.includes('title="Unable to load news article"'));
 });
 
+test('News keeps category filters and gives the empty archive useful visitor links', () => {
+  const newsPage = fs.readFileSync(path.join(clientRoot, 'src/pages/NewsPage.jsx'), 'utf8');
+
+  assert.ok(newsPage.includes('NEWS_CATEGORIES.map'));
+  assert.ok(newsPage.includes('title={emptyCopy.title}'));
+  assert.ok(newsPage.includes('to="/events"'));
+  assert.ok(newsPage.includes('to="/about-us"'));
+  assert.ok(newsPage.includes('to="/contact-us"'));
+  assert.ok(newsPage.includes('No published news or announcements'));
+});
+
 test('formatters validate safe HTTP/HTTPS URLs and handle invalid dates', () => {
   assert.equal(formatDisplayDate(''), '');
   assert.equal(formatDisplayDate('not-a-date'), '');

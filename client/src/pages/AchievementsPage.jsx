@@ -7,6 +7,7 @@ import {
   normalizeDisciplineFilter,
   normalizeLevelFilter,
 } from '../api/achievementsService.js';
+import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { AchievementCard } from '../components/cards/AchievementCard.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -194,6 +195,8 @@ export function AchievementsPage() {
               title={emptyCopy.title}
               description={emptyCopy.description}
               icon={emptyCopy.icon}
+              media={getVisitorIllustration('achievements')}
+              eyebrow="Verified competition records"
               action={
                 <div className="flex flex-wrap justify-center gap-3">
                   {hasFilters && (
@@ -206,6 +209,9 @@ export function AchievementsPage() {
                   </Button>
                   <Button to="/recognitions" variant="ghost" size="sm">
                     Recognitions
+                  </Button>
+                  <Button to="/about-us" variant="ghost" size="sm">
+                    About Us
                   </Button>
                 </div>
               }

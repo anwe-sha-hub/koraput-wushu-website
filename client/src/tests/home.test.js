@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { getHomePageData, HOME_PREVIEW_LIMIT } from '../api/homeService.js';
+import { getNewsList } from '../api/newsService.js';
+import { getEventsList } from '../api/eventsService.js';
+import { getGalleryAlbumsList } from '../api/galleryService.js';
+import { getRecognitionsList } from '../api/recognitionsService.js';
+import { getAchievementsList } from '../api/achievementsService.js';
+import { getDojosList } from '../api/dojosService.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientRoot = path.resolve(__dirname, '../..');
+
+const homeServiceSource = fs.readFileSync(path.join(clientRoot, 'src/api/homeService.js'), 'utf8');
+const homePageSource = fs.readFileSync(path.join(clientRoot, 'src/pages/HomePage.jsx'), 'utf8');
+const previewSectionSource = fs.readFileSync(
+  path.join(clientRoot, 'src/components/home/PreviewSection.jsx'),
+  'utf8'
+);
+const placeholderSource = fs.readFileSync(
+  path.join(clientRoot, 'src/api/homePlaceholderData.js'),
+  'utf8'
+);
+
+const LIST_SERVICE_NAMES = [
+  'getNewsList',
+  'getEventsList',
+  'getGalleryAlbumsList',
+  'getRecognitionsList',
+  'getAchievementsList',
+  'getDojosList',
+];
+
+test('home preview limit is capped at 3 records per section', () => {
+  assert.equal(HOME_PREVIEW_LIMIT, 3);
+  assert.ok(homeServiceSource.includes('.slice(0, HOME_PREVIEW_LIMIT)'));
+});
+
+test('homeService loads every homepage preview from the same async list services', async () => {
+  for (const name of LIST_SERVICE_NAMES) {
+    assert.ok(homeServiceSource.includes(name), `homeService must reference ${name}`);
+  }
+  assert.ok(homeServiceSource.includes('Promise.all'));
+
+  const promise = getHomePageData();
+  assert.equal(typeof promise.then, 'function');
+  const data = await promise;
+  assert.equal(typeof data, 'object');
+
+  const listServices = [
+    getNewsList,
+    getEventsList,
+    getGalleryAlbumsList,
+    getRecognitionsList,
+    getAchievementsList,
+    getDojosList,
+  ];
+  for (const service of listServices) {
+    assert.equal(typeof service, 'function');
+  }
+});
+
+test('getHomePageData returns every preview section as an array capped at HOME_PREVIEW_LIMIT', async () => {
+  const data = await getHomePageData();
+
+  const sections = ['news', 'events', 'achievements', 'dojos', 'galleryAlbums', 'recognitions'];
+  for (const section of sections) {
+    assert.ok(Array.isArray(data[section]), `${section} must be an array`);
+    assert.ok(
+      data[section].length <= HOME_PREVIEW_LIMIT,
+      `${section} must not exceed ${HOME_PREVIEW_LIMIT} records`
+    );
+  }
+
+  assert.equal(Array.isArray(data.disciplines), true);
+  assert.equal(data.disciplines.length, 2);
+  assert.equal(data.siteFlags.showPartners, false);
+});
+
+test('all list services return empty items so no unverified records are rendered on home', async () => {
+  const results = await Promise.all([
+    getNewsList(),
+    getEventsList(),
+    getGalleryAlbumsList(),
+    getRecognitionsList(),
+    getAchievementsList(),
+    getDojosList(),
+  ]);
+
+  for (const result of results) {
+    assert.ok(Array.isArray(result.items));
+    assert.equal(result.items.length, 0);
+  }
+
+  const homeData = await getHomePageData();
+  const sections = ['news', 'events', 'achievements', 'dojos', 'galleryAlbums', 'recognitions'];
+  for (const section of sections) {
+    assert.equal(homeData[section].length, 0);
+  }
+});
+
+test('homePlaceholderData defines no duplicate placeholder arrays for news/events/dojos/gallery/recognitions/achievements', () => {
+  for (const array of [
+    'news: []',
+    'events: []',
+    'achievements: []',
+    'dojos: []',
+    'galleryAlbums: []',
+    'recognitions: []',
+  ]) {
+    assert.ok(!placeholderSource.includes(array), `placeholder must not define ${array}`);
+  }
+});
+
+test('PreviewSection preserves loading, empty and error-driven states via isLoading prop', () => {
+  assert.ok(previewSectionSource.includes('isLoading = false'));
+  assert.ok(previewSectionSource.includes('<LoadingState'));
+  assert.ok(previewSectionSource.includes('<EmptyState'));
+});
+
+test('HomePage loads asynchronously with retry and renders previews using existing card components', () => {
+  assert.ok(homePageSource.includes('getHomePageData'));
+  assert.ok(homePageSource.includes('useState'));
+  assert.ok(homePageSource.includes('useEffect'));
+  assert.ok(homePageSource.includes('<ErrorState'));
+  assert.ok(homePageSource.includes('setRetryCount'));
+
+  assert.ok(homePageSource.includes('NewsCard'), 'HomePage must render news via NewsCard');
+  assert.ok(homePageSource.includes('EventCard'), 'HomePage must render events via EventCard');
+  assert.ok(
+    homePageSource.includes('AchievementCard'),
+    'HomePage must render achievements via AchievementCard'
+  );
+  assert.ok(
+    homePageSource.includes('RecognitionCard'),
+    'HomePage must render recognitions via RecognitionCard'
+  );
+  assert.ok(
+    homePageSource.includes('renderItems'),
+    'HomePage must pass renderItems to PreviewSection'
+  );
+});
+
+test('HomePage achievement preview reuses AchievementCard instead of a custom field mapping', () => {
+  assert.ok(homePageSource.includes('<AchievementCard'));
+  assert.ok(homePageSource.includes('achievement={achievement}'));
+  // The legacy per-item field mapping (level / title / summary) must not be used.
+  assert.ok(!homePageSource.includes('item.level'));
+  assert.ok(!homePageSource.includes('item.title'));
+  assert.ok(!homePageSource.includes('item.summary'));
+});
