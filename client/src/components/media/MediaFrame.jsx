@@ -1,4 +1,5 @@
 import { ResponsiveImage } from './ResponsiveImage.jsx';
+import { getVisibleMediaText } from '../../api/mediaService.js';
 
 export function MediaFrame({
   media,
@@ -12,6 +13,9 @@ export function MediaFrame({
   captionClassName = '',
   overlay,
 }) {
+  const caption = getVisibleMediaText(media?.caption);
+  const credit = getVisibleMediaText(media?.credit);
+
   return (
     <figure
       className={`group overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm ${className}`}
@@ -26,15 +30,15 @@ export function MediaFrame({
         imageClassName={imageClassName}
       />
       {overlay}
-      {!decorative && (media?.caption || media?.credit) && (
+      {!decorative && (caption || credit) && (
         <figcaption
           className={
             captionClassName ||
             'border-t border-border-subtle px-5 py-3 text-xs text-on-surface-muted'
           }
         >
-          {media.caption}
-          {media.credit && <span className={media.caption ? 'ml-2' : ''}>{media.credit}</span>}
+          {caption}
+          {credit && <span className={caption ? 'ml-2' : ''}>{credit}</span>}
         </figcaption>
       )}
     </figure>

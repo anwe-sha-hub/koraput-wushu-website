@@ -5,7 +5,6 @@ import {
   getRecognitionsList,
   normalizeRecordTypeFilter,
 } from '../api/recognitionsService.js';
-import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { RecognitionCard } from '../components/cards/RecognitionCard.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -87,9 +86,9 @@ export function RecognitionsPage() {
           <Reveal>
             <SectionHeader
               as="h1"
-              eyebrow="Official Standing"
+              eyebrow="Association records"
               title="Recognitions & Affiliations"
-              subtitle="Verified institutional recognitions, official affiliations, certificates, and registrations received by the Koraput District Wushu Association."
+              subtitle="Recognitions, affiliations, certificates, and registrations."
             />
 
             <div
@@ -128,7 +127,7 @@ export function RecognitionsPage() {
               className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 text-xs text-on-surface-muted"
             >
               <span>
-                Unrecognized filter parameter ignored. Showing verified and published recognitions.
+                Unrecognized filter parameter ignored. Showing published recognition records.
               </span>
               <button
                 type="button"
@@ -140,7 +139,7 @@ export function RecognitionsPage() {
             </div>
           )}
 
-          {isLoading && <LoadingState message="Loading verified recognitions..." />}
+          {isLoading && <LoadingState message="Loading recognition records..." />}
 
           {!isLoading && state.error && (
             <ErrorState
@@ -155,7 +154,6 @@ export function RecognitionsPage() {
               title={emptyCopy.title}
               description={emptyCopy.description}
               icon={emptyCopy.icon}
-              media={getVisitorIllustration('recognitions')}
               eyebrow="Verified association records"
               action={
                 <div className="flex flex-wrap justify-center gap-3">
@@ -200,8 +198,7 @@ export function RecognitionsPage() {
                   About the Association &amp; Officials
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-on-surface-muted">
-                  Review verified organizational details, public office-bearers, or reach out with
-                  official verification enquiries.
+                  Review organizational details, member profiles, and contact information.
                 </p>
               </div>
 

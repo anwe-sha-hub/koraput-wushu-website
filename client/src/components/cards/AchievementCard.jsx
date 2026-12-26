@@ -21,6 +21,7 @@ export function AchievementCard({ achievement }) {
     description,
     representingAssociation,
     districtAttribution,
+    isDemo,
   } = achievement;
 
   const dateLabel = formatDisplayDate(competitionDate);
@@ -33,7 +34,7 @@ export function AchievementCard({ achievement }) {
           src={photo}
           alt={achievementTitle || competitionName}
           label={competitionLevel || 'Achievement'}
-          caption="Official event photograph"
+          caption={isDemo ? '' : 'Official event photograph'}
           icon="emoji_events"
           className="rounded-none border-0 border-b shadow-none"
         />
@@ -44,12 +45,14 @@ export function AchievementCard({ achievement }) {
           <Badge variant={getResultBadgeVariant(resultOrMedal)}>{resultOrMedal}</Badge>
           <div className="flex flex-wrap items-center gap-2">
             {competitionLevel && <Badge variant="neutral">{competitionLevel}</Badge>}
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-petrol-teal dark:text-turmeric-yellow">
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                verified
+            {!isDemo && (
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-petrol-teal dark:text-turmeric-yellow">
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  verified
+                </span>
+                <span>Verified</span>
               </span>
-              <span>Verified</span>
-            </span>
+            )}
           </div>
         </div>
 

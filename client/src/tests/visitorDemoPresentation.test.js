@@ -64,18 +64,22 @@ test('demo previews remain isolated from real public placeholder datasets', () =
   assert.equal(getDemoFaqs().length, 0);
   assert.equal(getDemoMembers().length, 0);
 
-  // Demo data contracts define 3 to 5 fictional records per list.
-  assert.ok(DEMO_NEWS.length >= 3 && DEMO_NEWS.length <= 5);
-  assert.ok(DEMO_EVENTS.length >= 3 && DEMO_EVENTS.length <= 5);
-  assert.ok(DEMO_SUBEVENTS.length >= 3 && DEMO_SUBEVENTS.length <= 5);
-  assert.ok(DEMO_ACHIEVEMENTS.length >= 3 && DEMO_ACHIEVEMENTS.length <= 5);
-  assert.ok(DEMO_RECOGNITIONS.length >= 3 && DEMO_RECOGNITIONS.length <= 5);
-  assert.ok(DEMO_DOJOS.length >= 3 && DEMO_DOJOS.length <= 5);
-  assert.ok(DEMO_GALLERY.length >= 3 && DEMO_GALLERY.length <= 5);
-  assert.ok(DEMO_FAQS.length >= 3 && DEMO_FAQS.length <= 5);
-  assert.ok(DEMO_MEMBERS.length >= 3 && DEMO_MEMBERS.length <= 5);
+  // Demo data includes enough variety for visitor pages and filtering examples.
+  for (const [name, records] of Object.entries({
+    news: DEMO_NEWS,
+    events: DEMO_EVENTS,
+    subEvents: DEMO_SUBEVENTS,
+    achievements: DEMO_ACHIEVEMENTS,
+    recognitions: DEMO_RECOGNITIONS,
+    dojos: DEMO_DOJOS,
+    gallery: DEMO_GALLERY,
+    faqs: DEMO_FAQS,
+    members: DEMO_MEMBERS,
+  })) {
+    assert.ok(records.length >= 2 && records.length <= 12, `${name} demo count is unexpected`);
+  }
 
-  // Every demo title starts with "DEMO ONLY".
+  // Visible titles stay natural while records remain marked internally.
   const titleFields = [
     ...DEMO_NEWS.map((n) => n.title),
     ...DEMO_EVENTS.map((e) => e.eventTitle),
@@ -86,7 +90,7 @@ test('demo previews remain isolated from real public placeholder datasets', () =
     ...DEMO_FAQS.map((f) => f.question),
   ];
   for (const title of titleFields) {
-    assert.ok(title.startsWith('DEMO ONLY'), `demo title must start with "DEMO ONLY": ${title}`);
+    assert.doesNotMatch(title, /^DEMO ONLY:/i, `demo title should not repeat a prefix: ${title}`);
   }
 });
 
@@ -97,7 +101,8 @@ test('news carousel is gated behind demo mode', () => {
   );
   assert.match(newsCarousel, /isDemoModeEnabled/);
   assert.match(newsCarousel, /getDemoNews/);
-  assert.match(newsCarousel, /DEMO DATA • not association news/);
+  assert.equal(newsCarousel.includes('DEMO DATA'), false);
+  assert.equal(newsCarousel.includes('Read demo'), false);
   assert.match(newsCarousel, /scrollBy/);
   assert.match(newsCarousel, /prefers-reduced-motion/);
 

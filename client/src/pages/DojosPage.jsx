@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getDojosList } from '../api/dojosService.js';
+import { DojoCard } from '../components/cards/DojoCard.jsx';
 import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -55,7 +56,7 @@ export function DojosPage() {
               as="h1"
               eyebrow="Training Centres"
               title="Explore Dojos"
-              subtitle="Explore public Wushu training-centre information for Koraput district."
+              subtitle="Explore public Wushu training-centre information."
             />
           </Reveal>
         </Container>
@@ -71,6 +72,14 @@ export function DojosPage() {
               description={state.error}
               onRetry={() => setRetryCount((count) => count + 1)}
             />
+          )}
+
+          {!isLoading && !state.error && state.items.length > 0 && (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {state.items.map((dojo) => (
+                <DojoCard key={dojo.dojoId || dojo.name} dojo={dojo} />
+              ))}
+            </div>
           )}
 
           {!isLoading && !state.error && state.items.length === 0 && (

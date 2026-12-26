@@ -45,7 +45,9 @@ export function EventCard({ event, subEventCount = 0 }) {
               src={imageSrc}
               alt={eventTitle}
               label={eventType || status}
-              caption={eventType ? `${eventType} visual` : 'Official event visual'}
+              caption={
+                event.isDemo ? '' : eventType ? `${eventType} visual` : 'Official event visual'
+              }
               icon="event"
               className="rounded-none border-0 border-b shadow-none"
             />

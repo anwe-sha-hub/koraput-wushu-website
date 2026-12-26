@@ -186,7 +186,13 @@ export function EventDetailPage() {
                   src={imageSrc}
                   alt={event.eventTitle}
                   label={event.eventType || event.status}
-                  caption={event.coverPhoto ? 'Event cover photograph' : 'Official event poster'}
+                  caption={
+                    event.isDemo
+                      ? ''
+                      : event.coverPhoto
+                        ? 'Event cover photograph'
+                        : 'Official event poster'
+                  }
                   icon="event"
                 />
               )}

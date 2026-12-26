@@ -37,6 +37,9 @@ export function Footer() {
               Official public information portal for the Koraput District Wushu Association.
               Official details and records are published as verified.
             </p>
+            <p className="max-w-sm text-xs leading-relaxed text-mineral-ivory/65">
+              Illustrative images; not official association photographs.
+            </p>
             <div className="pt-1">
               <ShareButton variant="pill" />
             </div>
@@ -70,7 +73,7 @@ export function Footer() {
               <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
                 info
               </span>
-              Demo data mode
+              Demo preview · sample content
             </span>
           )}
           <button

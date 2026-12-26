@@ -7,7 +7,6 @@ import {
   normalizeDisciplineFilter,
   normalizeLevelFilter,
 } from '../api/achievementsService.js';
-import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { AchievementCard } from '../components/cards/AchievementCard.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -102,9 +101,9 @@ export function AchievementsPage() {
           <Reveal>
             <SectionHeader
               as="h1"
-              eyebrow="Verified Honours"
+              eyebrow="Competition records"
               title="Achievements"
-              subtitle="Documented Wushu competition achievements and results representing the Koraput District Wushu Association across district, state, national, and international competitions."
+              subtitle="Competition results and achievements."
             />
 
             <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -169,7 +168,7 @@ export function AchievementsPage() {
               role="status"
               className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 text-xs text-on-surface-muted"
             >
-              <span>Unrecognized filter parameter ignored. Showing verified achievements.</span>
+              <span>Unrecognized filter parameter ignored. Showing achievement records.</span>
               <button
                 type="button"
                 onClick={() => updateFilters('All', 'All')}
@@ -180,7 +179,7 @@ export function AchievementsPage() {
             </div>
           )}
 
-          {isLoading && <LoadingState message="Loading verified achievements..." />}
+          {isLoading && <LoadingState message="Loading achievement records..." />}
 
           {!isLoading && state.error && (
             <ErrorState
@@ -195,7 +194,6 @@ export function AchievementsPage() {
               title={emptyCopy.title}
               description={emptyCopy.description}
               icon={emptyCopy.icon}
-              media={getVisitorIllustration('achievements')}
               eyebrow="Verified competition records"
               action={
                 <div className="flex flex-wrap justify-center gap-3">
@@ -225,7 +223,7 @@ export function AchievementsPage() {
                   <p className="font-display text-2xl text-on-surface tabular-nums">
                     {state.summary.total}
                   </p>
-                  <p className="text-xs text-on-surface-muted">Verified Records</p>
+                  <p className="text-xs text-on-surface-muted">Records</p>
                 </div>
                 <div>
                   <p className="font-display text-2xl text-on-surface tabular-nums">

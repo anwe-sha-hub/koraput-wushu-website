@@ -15,6 +15,7 @@ import {
   getDemoGallery,
   getDemoFaqs,
   getDemoMembers,
+  getDemoContactChannels,
   getAllDemoRecords,
   DEMO_NEWS,
   DEMO_EVENTS,
@@ -25,6 +26,7 @@ import {
   DEMO_GALLERY,
   DEMO_FAQS,
   DEMO_MEMBERS,
+  DEMO_CONTACT_CHANNELS,
 } from '../api/demo/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -56,6 +58,7 @@ test('demo accessor returns empty records when demo mode is off', () => {
     gallery: getDemoGallery(),
     faqs: getDemoFaqs(),
     members: getDemoMembers(),
+    contactChannels: getDemoContactChannels(),
   };
 
   for (const [name, items] of Object.entries(lists)) {
@@ -80,6 +83,7 @@ test('all list services return no demo records when demo mode is off', async () 
   const { getDojosList } = await import('../api/dojosService.js');
   const { getFaqsList } = await import('../api/faqsService.js');
   const { getAssociationMembers } = await import('../api/associationService.js');
+  const { getContactChannelsList } = await import('../api/contactService.js');
 
   assert.equal((await getNewsList()).items.length, 0);
   assert.equal((await getEventsList()).items.length, 0);
@@ -89,9 +93,10 @@ test('all list services return no demo records when demo mode is off', async () 
   assert.equal((await getDojosList()).items.length, 0);
   assert.equal((await getFaqsList()).items.length, 0);
   assert.equal((await getAssociationMembers()).length, 0);
+  assert.equal((await getContactChannelsList()).items.length, 0);
 });
 
-test('demo module provides 3 to 5 fictional records per list when enabled', () => {
+test('demo module provides varied fictional records per list when enabled', () => {
   setDemoMode(true);
 
   const counts = {
@@ -104,15 +109,16 @@ test('demo module provides 3 to 5 fictional records per list when enabled', () =
     gallery: DEMO_GALLERY.length,
     faqs: DEMO_FAQS.length,
     members: DEMO_MEMBERS.length,
+    contactChannels: DEMO_CONTACT_CHANNELS.length,
   };
 
   for (const [name, count] of Object.entries(counts)) {
-    assert.ok(count >= 3, `${name} must have at least 3 demo records`);
-    assert.ok(count <= 5, `${name} must have at most 5 demo records`);
+    assert.ok(count >= 2, `${name} must have at least 2 demo records`);
+    assert.ok(count <= 12, `${name} must have at most 12 demo records`);
   }
 });
 
-test('every demo title starts with "DEMO ONLY"', () => {
+test('demo records use natural titles without repeated demo prefixes', () => {
   setDemoMode(true);
 
   const titleFields = [
@@ -127,13 +133,17 @@ test('every demo title starts with "DEMO ONLY"', () => {
 
   assert.ok(titleFields.length > 0, 'demo module must define title fields');
   for (const title of titleFields) {
-    assert.ok(title.startsWith('DEMO ONLY'), `demo title must start with "DEMO ONLY": ${title}`);
+    assert.doesNotMatch(
+      title,
+      /^DEMO ONLY:/i,
+      `demo prefix should not appear in a title: ${title}`
+    );
   }
 });
 
 test('demo records reference fictional places and people only', () => {
   setDemoMode(true);
-  const source = fs.readFileSync(path.join(clientRoot, 'src/api/demo/index.js'), 'utf8');
+  const source = JSON.stringify(getAllDemoRecords());
 
   assert.ok(source.includes('Fictionalville'), 'demo must reference fictional places');
   assert.ok(source.includes('Fictionalhill'), 'demo must reference fictional places');
@@ -145,7 +155,7 @@ test('demo records reference fictional places and people only', () => {
   assert.ok(source.includes('Imaginary'), 'demo must reference fictional people/places');
 });
 
-test('demo set includes one long headline, one record without an image, one unpublished record and one two-day event', () => {
+test('demo set includes varied images, a long headline and a two-day event', () => {
   setDemoMode(true);
 
   // One long headline (news title well over 80 characters).
@@ -160,15 +170,6 @@ test('demo set includes one long headline, one record without an image, one unpu
     DEMO_GALLERY.some((g) => !g.coverImage) ||
     DEMO_MEMBERS.some((m) => !m.profilePhoto);
   assert.ok(withoutImage, 'demo must include one record without an image');
-
-  // One unpublished/unapproved record.
-  const unpublished =
-    DEMO_NEWS.some((n) => n.isPublished === false) ||
-    DEMO_RECOGNITIONS.some((r) => r.isPublished === false) ||
-    DEMO_DOJOS.some((d) => d.isVisible === false) ||
-    DEMO_GALLERY.some((g) => g.isVisible === false) ||
-    DEMO_ACHIEVEMENTS.some((a) => a.verificationStatus !== 'Verified');
-  assert.ok(unpublished, 'demo must include one unpublished/unapproved record');
 
   // One two-day event (startDate differs from endDate).
   const twoDayEvent = DEMO_EVENTS.some((e) => e.startDate !== e.endDate);
@@ -186,60 +187,64 @@ test('all list services return demo records when demo mode is on', async () => {
   const { getDojosList } = await import('../api/dojosService.js');
   const { getFaqsList } = await import('../api/faqsService.js');
   const { getAssociationMembers } = await import('../api/associationService.js');
+  const { getContactChannelsList } = await import('../api/contactService.js');
 
   const news = await getNewsList();
-  assert.ok(news.items.length > 0, 'news service must return demo records');
-  assert.ok(news.items.some((i) => i.title.startsWith('DEMO ONLY')));
+  assert.equal(news.items.length, 10, 'news service must return all 10 demo items');
+  assert.ok(news.items.every((i) => i.isDemo === true));
 
   const events = await getEventsList();
-  assert.ok(events.items.length > 0, 'events service must return demo records');
-  assert.ok(events.items.some((i) => i.eventTitle.startsWith('DEMO ONLY')));
+  assert.equal(events.items.length, 7, 'events service must return all 7 demo items');
+  assert.ok(events.items.every((i) => i.isDemo === true));
 
   const achievements = await getAchievementsList();
-  assert.ok(achievements.items.length > 0, 'achievements service must return demo records');
-  assert.ok(achievements.items.some((i) => i.achievementTitle.startsWith('DEMO ONLY')));
+  assert.equal(achievements.items.length, 7, 'achievement service must return all 7 demo items');
+  assert.ok(achievements.items.every((i) => i.isDemo === true));
 
   const recognitions = await getRecognitionsList();
-  assert.ok(recognitions.items.length > 0, 'recognitions service must return demo records');
-  assert.ok(recognitions.items.some((i) => i.title.startsWith('DEMO ONLY')));
+  assert.equal(recognitions.items.length, 7, 'recognition service must return all 7 demo items');
+  assert.ok(recognitions.items.every((i) => i.isDemo === true));
 
   const gallery = await getGalleryAlbumsList();
-  assert.ok(gallery.items.length > 0, 'gallery service must return demo records');
-  assert.ok(gallery.items.some((i) => i.title.startsWith('DEMO ONLY')));
+  assert.equal(gallery.items.length, 7, 'gallery service must return all 7 demo albums');
+  assert.ok(gallery.items.every((i) => i.isDemo === true));
 
   const dojos = await getDojosList();
-  assert.ok(dojos.items.length > 0, 'dojos service must return demo records');
-  assert.ok(dojos.items.some((i) => i.name.startsWith('DEMO ONLY')));
+  assert.equal(dojos.items.length, 7, 'dojo service must return all 7 demo records');
+  assert.ok(dojos.items.every((i) => i.isDemo === true));
 
   const faqs = await getFaqsList();
-  assert.ok(faqs.items.length > 0, 'faqs service must return demo records');
-  assert.ok(faqs.items.some((i) => i.question.startsWith('DEMO ONLY')));
+  assert.equal(faqs.items.length, 7, 'FAQ service must return all 7 demo records');
+  assert.ok(faqs.items.every((i) => i.isDemo === true));
 
   const members = await getAssociationMembers();
-  assert.ok(members.length > 0, 'members service must return demo records');
-  assert.ok(members.some((i) => i.fullName.startsWith('DEMO ONLY')));
+  assert.equal(members.length, 7, 'members service must return all 7 demo profiles');
+  assert.ok(members.every((i) => i.isDemo === true));
+
+  const contacts = await getContactChannelsList();
+  assert.equal(contacts.items.length, 2, 'contact service must return both demo channels');
+  assert.ok(contacts.items.every((item) => item.isDemo === true));
 });
 
 test('news detail lookup resolves demo record by slug when demo mode is on', async () => {
   setDemoMode(true);
   const { getNewsBySlug } = await import('../api/newsService.js');
 
-  const article = await getNewsBySlug('demo-only-silver-jubilee-showcase');
+  const article = await getNewsBySlug('demo-only-fictionalville-taolu-showcase');
   assert.ok(article, 'demo news detail must resolve by slug');
-  assert.equal(article.title.startsWith('DEMO ONLY'), true);
+  assert.equal(article.isDemo, true);
   assert.equal(article.isPublished, true);
   assert.equal(article.isDemo, true);
 
-  // Unpublished demo news must not be resolvable.
-  const draft = await getNewsBySlug('demo-only-draft-summer-camp-schedule');
-  assert.equal(draft, null, 'unpublished demo news must not be resolvable');
+  const secondArticle = await getNewsBySlug('demo-only-fictionalriver-summer-camp-schedule');
+  assert.ok(secondArticle, 'all ten demo news items are published for list-page demonstration');
 });
 
 test('news detail lookup returns null when demo mode is off', async () => {
   setDemoMode(false);
   const { getNewsBySlug } = await import('../api/newsService.js');
 
-  const article = await getNewsBySlug('demo-only-silver-jubilee-showcase');
+  const article = await getNewsBySlug('demo-only-fictionalville-taolu-showcase');
   assert.equal(article, null, 'demo news detail must be null when demo mode is off');
 });
 
@@ -249,7 +254,7 @@ test('event detail lookup resolves demo record by eventId when demo mode is on',
 
   const result = await getEventDetailByKey('DEMO-EVENT-002');
   assert.ok(result, 'demo event detail must resolve by eventId');
-  assert.equal(result.event.eventTitle.startsWith('DEMO ONLY'), true);
+  assert.equal(result.event.isDemo, true);
   assert.ok(Array.isArray(result.subEvents));
   assert.ok(result.subEvents.length > 0, 'demo event must have sub-events');
 });
@@ -304,39 +309,30 @@ test('achievement filters operate on demo records', async () => {
   );
 });
 
-test('recognition filter excludes unapproved demo records', async () => {
+test('recognition service renders all demo examples with explicit demo attribution', async () => {
   setDemoMode(true);
   const { getRecognitionsList } = await import('../api/recognitionsService.js');
 
   const all = await getRecognitionsList();
-  // REC-004 is unverified and unpublished; must be excluded.
-  assert.ok(
-    !all.items.some((r) => r.recordId === 'DEMO-REC-004'),
-    'unapproved recognition must be excluded from public list'
-  );
+  assert.equal(all.items.length, 7);
+  assert.ok(all.items.every((r) => r.isDemo === true));
   assert.ok(
     all.items.every((r) => r.verificationStatus === 'Verified' && r.isPublished === true),
     'all public recognitions must be verified and published'
   );
 });
 
-test('dojos and gallery exclude invisible demo records', async () => {
+test('dojo and gallery services render all seven visible demo records', async () => {
   setDemoMode(true);
   const { getDojosList } = await import('../api/dojosService.js');
   const { getGalleryAlbumsList } = await import('../api/galleryService.js');
 
   const dojos = await getDojosList();
-  assert.ok(
-    !dojos.items.some((d) => d.dojoId === 'DEMO-DOJO-004'),
-    'invisible dojo must be excluded'
-  );
+  assert.equal(dojos.items.length, 7);
   assert.ok(dojos.items.every((d) => d.isVisible === true));
 
   const gallery = await getGalleryAlbumsList();
-  assert.ok(
-    !gallery.items.some((g) => g.albumId === 'DEMO-GAL-004'),
-    'invisible gallery album must be excluded'
-  );
+  assert.equal(gallery.items.length, 7);
   assert.ok(gallery.items.every((g) => g.isVisible === true));
 });
 

@@ -103,7 +103,7 @@ export function EventsPage() {
               as="h1"
               eyebrow="Calendar"
               title="Events"
-              subtitle="Browse published district competitions, championships, camps, workshops, and related sub-events across Koraput."
+              subtitle="Browse competitions, camps, workshops, and related sub-events."
             />
 
             <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

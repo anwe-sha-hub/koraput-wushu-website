@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
-import { ILLUSTRATIVE_MEDIA } from '../../assets/illustrativeMedia.js';
-import { normalizeMediaAsset } from '../../api/mediaService.js';
+import { getVisitorIllustration } from '../../api/visitorIllustrationData.js';
 import { Button } from '../common/Button.jsx';
 import { Container } from '../common/Container.jsx';
 import { Reveal } from '../common/Reveal.jsx';
 import { SectionHeader } from '../common/SectionHeader.jsx';
 import { MediaFrame } from '../media/MediaFrame.jsx';
+
+const DISCIPLINE_ILLUSTRATIONS = {
+  taolu: 'taoluForms',
+  sanda: 'sandaPractice',
+};
 
 export function AboutWushuSection({ disciplines = [] }) {
   return (
@@ -29,8 +33,9 @@ export function AboutWushuSection({ disciplines = [] }) {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {disciplines.map((item, idx) => {
-            const illustrativeMedia = item.assetKey
-              ? normalizeMediaAsset(ILLUSTRATIVE_MEDIA[item.assetKey])
+            const illustrationKey = DISCIPLINE_ILLUSTRATIONS[item.id];
+            const illustrativeMedia = illustrationKey
+              ? getVisitorIllustration(illustrationKey)
               : null;
 
             return (

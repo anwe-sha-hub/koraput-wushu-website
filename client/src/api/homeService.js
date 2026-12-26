@@ -27,7 +27,7 @@ export async function getHomePageData() {
     dojosResult,
   ] = await Promise.all([
     getNewsList(),
-    getEventsList(),
+    getEventsList({ status: 'Upcoming' }),
     getGalleryAlbumsList(),
     getRecognitionsList(),
     getAchievementsList(),

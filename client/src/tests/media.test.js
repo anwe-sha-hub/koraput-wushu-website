@@ -3,7 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { getMediaFallbackReason, normalizeMediaAsset } from '../api/mediaService.js';
+import {
+  getMediaFallbackReason,
+  getVisibleMediaText,
+  normalizeMediaAsset,
+} from '../api/mediaService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(__dirname, '../..');
@@ -40,6 +44,22 @@ test('media adapter accepts valid remote HTTP and HTTPS image URLs', () => {
   );
   assert.equal(normalizeMediaAsset('javascript:alert(1)').src, '');
   assert.equal(normalizeMediaAsset('//example.org/image.jpg').src, '');
+});
+
+test('visible media text never exposes image filenames and keeps genuine captions', () => {
+  for (const label of [
+    'hero-practice.jpg',
+    'Cover image: /images/taolu-forms.svg',
+    'Use artwork file.png in the sample card',
+  ]) {
+    assert.equal(getVisibleMediaText(label), '', `${label} must not be visible`);
+  }
+
+  assert.equal(
+    getVisibleMediaText('Association team at district event'),
+    'Association team at district event'
+  );
+  assert.equal(getVisibleMediaText('Event cover photograph'), 'Event cover photograph');
 });
 
 test('missing source and informative alt text resolve to neutral fallbacks', () => {

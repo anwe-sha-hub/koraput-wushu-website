@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative -mt-20 flex min-h-[760px] items-end overflow-hidden bg-dark-background pt-32 pb-12 text-white md:pb-16 lg:min-h-screen"
+      className="relative -mt-20 flex min-h-[100svh] items-end overflow-hidden bg-dark-background pt-32 pb-12 text-white md:pb-16 lg:min-h-screen"
     >
       {/* Atmospheric Eastern Ghats backdrop with subtle desktop zoom */}
       <div className="hero-zoom-slow pointer-events-none absolute inset-0">
@@ -23,11 +23,8 @@ export function HeroSection() {
           loading="eager"
           fetchPriority="high"
           className="absolute inset-0"
-          imageClassName="opacity-65"
+          imageClassName="object-[68%_center] opacity-65 lg:object-center"
         />
-        <span className="absolute top-24 right-4 rounded-full border border-white/15 bg-dark-background/65 px-3 py-1 text-[10px] font-semibold tracking-wider text-mineral-ivory/85 uppercase sm:right-8">
-          Illustrative artwork &bull; not an association photo
-        </span>
         <svg
           className="absolute inset-x-0 bottom-0 h-64 w-full text-dark-background/60 md:h-80"
           aria-hidden="true"
@@ -54,7 +51,7 @@ export function HeroSection() {
       />
 
       <Container className="relative z-10">
-        <div className="flex max-w-4xl flex-col gap-6">
+        <div className="flex max-w-2xl flex-col gap-6">
           <h1 className="hero-stagger hero-stagger-1 font-display text-4xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
             <span className="block">THE SPIRIT OF KORAPUT.</span>
             <span className="mt-1 block text-turmeric-tint">THE STRENGTH OF WUSHU.</span>

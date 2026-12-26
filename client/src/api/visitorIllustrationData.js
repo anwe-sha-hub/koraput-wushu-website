@@ -1,90 +1,96 @@
 import { normalizeMediaAsset } from './mediaService.js';
 
-const illustrationCredit = 'Original vector illustration; not an association photograph.';
-
-function createIllustration(filename, altText, caption) {
+function createIllustration(filename, altText, caption, dimensions = [1200, 800]) {
+  const [width, height] = dimensions;
   return {
     src: `/images/${filename}`,
     altText,
     caption,
-    credit: illustrationCredit,
-    width: 1200,
-    height: 800,
-    aspectRatio: '3 / 2',
+    credit: '',
+    width,
+    height,
+    aspectRatio: `${width} / ${height}`,
   };
 }
 
 export const VISITOR_ILLUSTRATIONS = Object.freeze({
   homeHero: createIllustration(
-    'wushu-hero-training.svg',
-    'Illustration of a Wushu athlete practising a low Taolu stance against a stylized mountain backdrop',
-    'Illustrative Wushu artwork; not a photograph of Koraput or an association athlete.'
+    'wushu-hero-practice.jpg',
+    'Wushu practitioners practising beside a Koraput-inspired mountain landscape and waterfall',
+    'Wushu practitioners beside a Koraput-inspired mountain landscape and waterfall.',
+    [1671, 941]
   ),
   taoluForms: createIllustration(
     'taolu-forms.svg',
-    'Illustration of a Wushu athlete performing a balanced Taolu form',
-    'Illustrative Taolu artwork; not an association training photograph.'
+    'A Wushu athlete performing a Taolu sword form at sunset',
+    'A Wushu athlete performing a Taolu sword form at sunset.',
+    [1200, 800]
   ),
   sandaPractice: createIllustration(
     'sanda-training.svg',
-    'Illustration of two athletes practising controlled Sanda sparring with protective equipment',
-    'Illustrative Sanda artwork; not a photograph of an association bout.'
+    'Two athletes practising Sanda with protective equipment',
+    'Two athletes practising Sanda with protective equipment.',
+    [1200, 800]
   ),
   news: createIllustration(
     'news-editorial.svg',
     'Editorial illustration combining a news sheet with a stylized Wushu training scene',
-    'Illustrative editorial artwork; no news report or association event is depicted.'
+    'Editorial illustration of a news sheet beside Wushu training.'
   ),
   events: createIllustration(
     'event-arena.svg',
-    'Illustration of a generic indoor martial arts platform under event lighting',
-    'Illustrative event setting; not a Koraput venue or association event.'
+    'A generic indoor Wushu competition platform under event lighting',
+    'A generic indoor Wushu competition platform under event lighting.',
+    [1200, 800]
   ),
   achievements: createIllustration(
     'achievement-trophy.svg',
     'Decorative trophy and award illustration with no result, recipient, or competition named',
-    'Decorative award illustration; it does not represent an association achievement or medal record.'
+    'Decorative trophy and award illustration.'
   ),
   dojos: createIllustration(
     'dojo-training-hall.svg',
-    'Illustration of a generic Wushu training hall with practice mats and an athlete in a stance',
-    'Illustrative training hall; not a verified Koraput dojo or location.'
+    'An unoccupied generic Wushu training hall with mats and wall-mounted equipment',
+    'An unoccupied generic Wushu training hall with mats and wall-mounted equipment.',
+    [1200, 800]
   ),
   galleryTaolu: createIllustration(
     'gallery-taolu-practice.svg',
     'Illustration of an athlete practising a Taolu movement on a training floor',
-    'Illustrative Taolu concept; not an association gallery photograph.'
+    'Illustration of a Taolu practice concept.'
   ),
   gallerySanda: createIllustration(
     'gallery-sanda-drill.svg',
     'Illustration of a supervised-looking Sanda practice drill with protective equipment',
-    'Illustrative Sanda concept; not an association gallery photograph.'
+    'Illustration of a Sanda practice concept.'
   ),
   galleryTraining: createIllustration(
     'gallery-training-equipment.svg',
     'Illustration of an unoccupied martial arts training hall with mats and generic equipment',
-    'Illustrative training-space concept; not a photographed association facility.'
+    'Illustration of an unoccupied martial arts training space.'
   ),
   recognitions: createIllustration(
     'recognition-certificate.svg',
     'Neutral certificate and medallion illustration without an organization name or official emblem',
-    'Neutral illustrative recognition artwork; it does not depict a real affiliation, certificate, or award.'
+    'Neutral illustration of a certificate and medallion.'
   ),
   koraputHills: createIllustration(
     'koraput-hills-illustration.svg',
-    'Illustration of layered green hill ridges and forest canopies inspired by the Koraput region',
-    'Illustrative regional landscape inspired by Koraput; not a documentary photograph or an association venue.'
+    'Green hill ridges and forest canopies inspired by the Koraput region',
+    'Green hill ridges and forest canopies inspired by the Koraput region.',
+    [1200, 800]
   ),
   koraputWaterfall: createIllustration(
     'koraput-waterfall-illustration.svg',
-    'Illustration of a waterfall among green hills inspired by the Koraput region',
-    'Illustrative regional landscape inspired by Koraput; not a documentary photograph or an association venue.'
+    'A waterfall among green hills inspired by the Koraput region',
+    'A waterfall among green hills inspired by the Koraput region.',
+    [1200, 800]
   ),
   demoProfile: {
     src: '/images/demo-profile-placeholder.svg',
-    altText: 'Generic illustrated profile silhouette used for DEMO DATA, not a real person',
-    caption: 'DEMO DATA • Illustrative profile placeholder, not a real person.',
-    credit: illustrationCredit,
+    altText: 'Generic illustrated profile silhouette',
+    caption: '',
+    credit: '',
     width: 480,
     height: 360,
     aspectRatio: '4 / 3',

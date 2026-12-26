@@ -133,6 +133,7 @@ export function normalizeAchievementRecord(raw) {
     photo: raw.photo ?? '',
     description: raw.description ?? '',
     verificationStatus: raw.verificationStatus ?? raw.verification_status ?? '',
+    isDemo: raw.isDemo === true,
   };
 }
 

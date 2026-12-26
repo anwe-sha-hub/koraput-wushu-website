@@ -24,6 +24,8 @@ test('DojosPage uses existing loading and empty states with the approved title',
   assert.ok(pageSource.includes('<EmptyState'));
   assert.ok(pageSource.includes('title="No verified dojos published"'));
   assert.ok(pageSource.includes('to="/contact-us"'));
+  assert.match(pageSource, /state\.items\.map\(\(dojo\)/);
+  assert.ok(pageSource.includes('<DojoCard'));
 });
 
 test('Explore Dojos route remains wired and no unapproved public dojo fields are implemented', () => {

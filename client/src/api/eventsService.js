@@ -26,6 +26,7 @@ export function normalizeEventRecord(raw) {
     coverPhoto: raw.coverPhoto ?? raw.cover_photo ?? '',
     status: raw.status ?? '',
     isPublished: raw.isPublished ?? raw.is_published ?? false,
+    isDemo: raw.isDemo === true,
   };
 }
 
@@ -40,6 +41,7 @@ export function normalizeSubEventRecord(raw) {
     dateTime: raw.dateTime ?? raw.date_time ?? '',
     venueOrLocation: raw.venueOrLocation ?? raw.venue_or_location ?? '',
     posterOrImage: raw.posterOrImage ?? raw.poster_or_image ?? '',
+    isDemo: raw.isDemo === true,
   };
 }
 

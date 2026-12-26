@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { getNewsBySlug } from '../api/newsService.js';
-import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { Badge } from '../components/common/Badge.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -86,7 +85,6 @@ export function NewsDetailPage() {
             title="News article unavailable"
             description="This association news record is not available for public viewing. Return to the official news archive or explore other visitor information."
             icon="newspaper"
-            media={getVisitorIllustration('news')}
             eyebrow="News archive"
             action={
               <>
@@ -140,12 +138,7 @@ export function NewsDetailPage() {
             )}
 
             {article.coverImage && (
-              <MediaPlaceholder
-                src={article.coverImage}
-                alt={article.title}
-                caption={article.title}
-                icon="newspaper"
-              />
+              <MediaPlaceholder src={article.coverImage} alt={article.title} icon="newspaper" />
             )}
 
             <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">

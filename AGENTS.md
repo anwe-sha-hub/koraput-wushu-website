@@ -9,7 +9,7 @@ Read this file at the start of every session. These rules apply to all code, doc
 - **Product**: Public-facing website for the **Koraput District Wushu Association (KDWA)**, Odisha, India.
 - **Purpose**: Provide an official online presence for visitors (parents, athletes, media, sponsors, and the public) to explore the association, news, events (and sub-events), gallery albums (photos and videos), verified achievements, Koraput dojos, association members/officials, recognitions, FAQs, and contact/enquiry channels.
 - **What This Is Not**: Not a training-centre management, student/fee/attendance, or championship-scoring platform.
-- **Current Status**: **Phase 6 foundation is complete.** Next milestone: **Visitor Website Foundation** (Milestone 1 in [docs/ROADMAP.md](docs/ROADMAP.md)).
+- **Current Status**: The visitor-facing React application, routing, reusable page components, and placeholder/demo presentation are implemented. Visitor MongoDB models and public content APIs remain future work; see [docs/ROADMAP.md](docs/ROADMAP.md).
 - **Current Milestone Scope (Visitor-Only)**:
   - Build **only** the public visitor-facing website first.
   - **Do not** build Admin Dashboard, Admin Authentication, RBAC UI, or CMS editors in the visitor milestones.
@@ -28,7 +28,7 @@ Read this file at the start of every session. These rules apply to all code, doc
 
 ## 2. Tech Stack
 
-- **Frontend**: React 19, Vite 8 (`client/`). **Pending setup task (Milestone 1)**: Tailwind CSS and React Router are not yet installed or configured.
+- **Frontend**: React 19, Vite 8, Tailwind CSS 4, and React Router (`client/`).
 - **Backend**: Node.js (ESM), Express 5, Mongoose 9, MongoDB (`server/`).
 - **Tooling**: `oxlint` (linting), `prettier` (formatting), Node.js built-in `node --test` (unit/API tests), GitHub Actions (`.github/workflows/ci.yml`).
 - **Visual Reference**: [design-references/code.html](design-references/code.html) (Stitch export). Use as a design system and layout reference; **never copy raw HTML directly into React**.

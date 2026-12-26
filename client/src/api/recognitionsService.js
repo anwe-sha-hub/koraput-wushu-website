@@ -24,6 +24,7 @@ export function normalizeRecognitionRecord(raw) {
     publicDescription: raw.publicDescription ?? raw.public_description ?? '',
     verificationStatus: raw.verificationStatus ?? raw.verification_status ?? '',
     isPublished: raw.isPublished ?? raw.is_published ?? false,
+    isDemo: raw.isDemo === true,
   };
 }
 

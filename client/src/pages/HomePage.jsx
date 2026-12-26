@@ -10,6 +10,8 @@ import { NewsCard } from '../components/cards/NewsCard.jsx';
 import { EventCard } from '../components/cards/EventCard.jsx';
 import { AchievementCard } from '../components/cards/AchievementCard.jsx';
 import { RecognitionCard } from '../components/cards/RecognitionCard.jsx';
+import { DojoCard } from '../components/cards/DojoCard.jsx';
+import { GalleryAlbumCard } from '../components/cards/GalleryAlbumCard.jsx';
 import { PreviewSection } from '../components/home/PreviewSection.jsx';
 import { VisitorDirectorySection } from '../components/home/VisitorDirectorySection.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
@@ -88,7 +90,7 @@ export function HomePage() {
             surface="default"
             eyebrow="Updates"
             title="Latest News & Announcements"
-            subtitle="Official association updates, competition notices, and announcements."
+            subtitle="Association updates, competition notices, and announcements."
             viewAllLabel="View All News"
             viewAllTo="/news"
             isLoading={isLoading}
@@ -112,7 +114,7 @@ export function HomePage() {
             surface="container"
             eyebrow="Calendar"
             title="Upcoming Events"
-            subtitle="District championships, grading sessions, and scheduled sub-events."
+            subtitle="Competitions, workshops, and scheduled sub-events."
             viewAllLabel="View All Events"
             viewAllTo="/events"
             isLoading={isLoading}
@@ -129,9 +131,9 @@ export function HomePage() {
           <PreviewSection
             id="achievements"
             surface="default"
-            eyebrow="Verified Honours"
+            eyebrow="Competition records"
             title="Achievements"
-            subtitle="Verified competition results representing the association."
+            subtitle="Competition results and milestones."
             viewAllLabel="View Achievements"
             viewAllTo="/achievements"
             isLoading={isLoading}
@@ -150,11 +152,18 @@ export function HomePage() {
             surface="default"
             eyebrow="Training Centres"
             title="Explore Dojos"
-            subtitle="Approved Wushu training centres across Koraput district."
+            subtitle="Wushu training centres and their public information."
             viewAllLabel="View All Dojos"
             viewAllTo="/dojos"
             isLoading={isLoading}
             items={dojos}
+            renderItems={(items) => (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((dojo) => (
+                  <DojoCard key={dojo.dojoId} dojo={dojo} />
+                ))}
+              </div>
+            )}
           />
 
           <PreviewSection
@@ -162,11 +171,18 @@ export function HomePage() {
             surface="container"
             eyebrow="Media Archive"
             title="Gallery"
-            subtitle="Photo and video albums from official association events and activities."
+            subtitle="Photo and video albums from Wushu activities."
             viewAllLabel="View Gallery"
             viewAllTo="/gallery"
             isLoading={isLoading}
             items={galleryAlbums}
+            renderItems={(items) => (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((album) => (
+                  <GalleryAlbumCard key={album.albumId} album={album} />
+                ))}
+              </div>
+            )}
           />
 
           <PreviewSection
@@ -174,7 +190,7 @@ export function HomePage() {
             surface="default"
             eyebrow="Affiliations"
             title="Recognitions"
-            subtitle="Official recognitions and affiliations of the Koraput District Wushu Association."
+            subtitle="Recognitions and affiliations."
             viewAllLabel="View Recognitions"
             viewAllTo="/recognitions"
             isLoading={isLoading}

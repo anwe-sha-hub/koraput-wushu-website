@@ -59,11 +59,10 @@ export function ContactUsPage() {
                   as="h1"
                   eyebrow="Reach Out"
                   title="Contact Us"
-                  subtitle="Find public contact options approved by the Koraput District Wushu Association."
+                  subtitle="Find public contact options and visitor information."
                 />
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-on-surface-muted">
-                  The association has not published contact channels or an enquiry submission
-                  service on this website.
+                  Public contact channels are listed below when available.
                 </p>
               </div>
 
@@ -77,7 +76,7 @@ export function ContactUsPage() {
                   className="absolute inset-0 rounded-none border-0 shadow-none"
                   frameClassName="h-full min-h-[280px] w-full"
                   imageClassName="opacity-55"
-                  captionClassName="sr-only"
+                  captionClassName="hidden"
                   decorative={false}
                 />
                 <div
@@ -93,9 +92,6 @@ export function ContactUsPage() {
                   aria-hidden="true"
                 />
                 <div className="relative z-10 flex min-h-[280px] flex-col justify-between p-6 sm:p-8 lg:min-h-[360px]">
-                  <p className="text-[10px] font-semibold tracking-[0.2em] text-turmeric-yellow uppercase">
-                    Koraput-inspired illustration
-                  </p>
                   <div className="flex flex-col items-center gap-5 py-5 text-center">
                     <span
                       className="material-symbols-outlined text-[56px] text-turmeric-yellow"
@@ -106,8 +102,7 @@ export function ContactUsPage() {
                     <div className="max-w-xs">
                       <p className="font-display text-2xl text-white sm:text-3xl">Public contact</p>
                       <p className="mt-2 text-sm leading-relaxed text-mineral-ivory/80">
-                        Illustrative regional landscape only; no association location or contact
-                        information is depicted here.
+                        Only public contact channels are shown on this page.
                       </p>
                     </div>
                   </div>
@@ -193,29 +188,53 @@ export function ContactUsPage() {
                     id="contact-information"
                     className="mt-2 font-display text-3xl text-on-surface sm:text-4xl"
                   >
-                    Verified channels
+                    Contact channels
                   </h2>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-on-surface-muted">
-                    Only public contact options approved by the association are shown here.
+                    Public contact options and enquiry information.
                   </p>
 
                   <div className="mt-6">
-                    <EmptyState
-                      title="No verified contact channels published"
-                      description="There are no approved public contact channels to display."
-                      icon="verified_user"
-                      eyebrow="Contact information"
-                      action={
-                        <div className="flex flex-wrap justify-center gap-3">
-                          <Button to="/faqs" variant="secondary" size="sm">
-                            FAQs
-                          </Button>
-                          <Button to="/dojos" variant="ghost" size="sm">
-                            Explore Dojos
-                          </Button>
-                        </div>
-                      }
-                    />
+                    {state.items.length > 0 ? (
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {state.items.map((channel) => (
+                          <article
+                            key={channel.channelId || channel.label}
+                            className="rounded-2xl border border-border-subtle bg-surface-elevated p-5 shadow-sm"
+                          >
+                            <p className="text-xs font-semibold tracking-widest text-terracotta-deep uppercase dark:text-turmeric-yellow">
+                              {channel.channelType}
+                            </p>
+                            <h3 className="mt-3 font-display text-lg text-on-surface">
+                              {channel.label}
+                            </h3>
+                            <p className="mt-1 text-sm leading-relaxed text-on-surface-muted">
+                              {channel.publicDescription}
+                            </p>
+                            <p className="mt-3 break-all text-sm font-semibold text-on-surface">
+                              {channel.value}
+                            </p>
+                          </article>
+                        ))}
+                      </div>
+                    ) : (
+                      <EmptyState
+                        title="No verified contact channels published"
+                        description="There are no approved public contact channels to display."
+                        icon="verified_user"
+                        eyebrow="Contact information"
+                        action={
+                          <div className="flex flex-wrap justify-center gap-3">
+                            <Button to="/faqs" variant="secondary" size="sm">
+                              FAQs
+                            </Button>
+                            <Button to="/dojos" variant="ghost" size="sm">
+                              Explore Dojos
+                            </Button>
+                          </div>
+                        }
+                      />
+                    )}
                   </div>
                 </Reveal>
               </div>

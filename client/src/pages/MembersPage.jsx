@@ -55,9 +55,9 @@ export function MembersPage() {
           <Reveal>
             <SectionHeader
               as="h1"
-              eyebrow="Association Directory"
+              eyebrow="Association directory"
               title="Association Members"
-              subtitle="Approved public profiles of Koraput District Wushu Association office-bearers and officials."
+              subtitle="Public profiles of association members and officials."
               action={
                 <Button to="/about-us" variant="secondary" size="sm">
                   <span>About the Association</span>
@@ -75,13 +75,13 @@ export function MembersPage() {
         <Container>
           <Reveal>
             <SectionHeader
-              eyebrow="Verified association profiles"
-              title="Published Members"
-              subtitle="Only approved profiles appear in this section."
+              eyebrow="Profiles"
+              title="Members"
+              subtitle="Member profiles and public contact information."
             />
           </Reveal>
 
-          {isLoading && <LoadingState message="Loading verified members..." />}
+          {isLoading && <LoadingState message="Loading member profiles..." />}
 
           {!isLoading && hasError && (
             <ErrorState

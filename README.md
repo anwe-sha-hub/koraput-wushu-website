@@ -2,22 +2,21 @@
 
 Public-facing MERN website for the **Koraput District Wushu Association (KDWA)**, Odisha, India.
 
-> **Current Status**: **Phase 6 foundation is complete.**  
-> **Next Milestone**: **Visitor Website Foundation** (Milestone 1 in [docs/ROADMAP.md](docs/ROADMAP.md)).  
+> **Current Status**: The visitor-facing React application, routing, reusable page components, and placeholder/demo presentation are implemented. Visitor MongoDB models and public content APIs remain future work; see [docs/ROADMAP.md](docs/ROADMAP.md).
 > **Rules & Standards**: See [AGENTS.md](AGENTS.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
 
-### Scope & Pending Setup Notes
+### Scope & Delivery Notes
 
 - **Visitor-First Delivery**: The visitor frontend is developed first using reusable components and a centralized `client/src/api/` layer, without blocking on backend availability. Temporary placeholder data is kept separate until MongoDB-backed public APIs are connected.
 - **Reconciled Scope**: `Announcements` is a category inside `News` (not a separate page); `Testimonials` is excluded; `Share Website` is a visitor feature separate from platform metadata settings; `Partners` remains configurable and hidden until approved; `About Wushu (Taolu and Sanda)` uses English terminology only; no association content is invented.
-- **Pending Setup Tasks**: **Tailwind CSS** and **React Router** are not yet installed or configured in `client/`—their setup is part of the next milestone (**Visitor Website Foundation**).
+- **Frontend Setup**: Tailwind CSS 4 and React Router are installed and configured in `client/`.
 - **Deferred Scope**: Admin Dashboard, authentication, RBAC, and CMS are not part of the visitor milestones, while the granular permission architecture is preserved in [AGENTS.md](AGENTS.md).
 
 ---
 
 ## Tech Stack
 
-- **Frontend (`client/`)**: React 19, Vite 8 _(Tailwind CSS and React Router are pending setup in Milestone 1)_
+- **Frontend (`client/`)**: React 19, Vite 8, Tailwind CSS 4, React Router
 - **Backend (`server/`)**: Node.js (ESM), Express 5, Mongoose 9, MongoDB
 - **Quality & CI**: `oxlint`, `prettier`, Node.js built-in test runner (`node --test`), GitHub Actions
 
@@ -84,16 +83,16 @@ koraput-wushu-website/
 
 ## Available Scripts (Run from Root)
 
-| Command                | Purpose                                    |
-| ---------------------- | ------------------------------------------ |
-| `npm run dev:client`   | Start Vite dev server (`client/`)          |
-| `npm run dev:server`   | Start Express API with nodemon (`server/`) |
-| `npm run lint`         | Run `oxlint` on both `client` and `server` |
-| `npm run format`       | Format files with `prettier`               |
-| `npm run format:check` | Verify formatting without modifying files  |
-| `npm test`             | Run `server` and `client` automated tests  |
-| `npm run build`        | Build `client/` production bundle          |
-| `npm run ci`           | Run lint, format check, tests, and build   |
+| Command                | Purpose                                               |
+| ---------------------- | ----------------------------------------------------- |
+| `npm run dev:client`   | Start Vite dev server (`client/`)                     |
+| `npm run dev:server`   | Start Express API with nodemon (`server/`)            |
+| `npm run lint`         | Run `oxlint` on both `client` and `server`            |
+| `npm run format`       | Format files with `prettier`                          |
+| `npm run format:check` | Verify formatting without modifying files             |
+| `npm test`             | Run `server` and `client` automated tests             |
+| `npm run build`        | Build `client/` production bundle                     |
+| `npm run ci`           | Run lint, format, source-size check, tests, and build |
 
 ---
 

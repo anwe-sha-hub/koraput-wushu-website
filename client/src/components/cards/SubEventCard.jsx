@@ -17,7 +17,7 @@ export function SubEventCard({ subEvent }) {
           src={posterOrImage}
           alt={title}
           label="Sub-event"
-          caption="Sub-event visual"
+          caption={subEvent.isDemo ? '' : 'Sub-event visual'}
           icon="event_note"
           className="rounded-none border-0 border-b shadow-none"
         />

@@ -20,6 +20,18 @@ const previewSectionSource = fs.readFileSync(
   path.join(clientRoot, 'src/components/home/PreviewSection.jsx'),
   'utf8'
 );
+const achievementsSectionSource = fs.readFileSync(
+  path.join(clientRoot, 'src/components/home/AchievementsSection.jsx'),
+  'utf8'
+);
+const dojoCardSource = fs.readFileSync(
+  path.join(clientRoot, 'src/components/cards/DojoCard.jsx'),
+  'utf8'
+);
+const galleryAlbumCardSource = fs.readFileSync(
+  path.join(clientRoot, 'src/components/cards/GalleryAlbumCard.jsx'),
+  'utf8'
+);
 const placeholderSource = fs.readFileSync(
   path.join(clientRoot, 'src/api/homePlaceholderData.js'),
   'utf8'
@@ -80,6 +92,63 @@ test('getHomePageData returns every preview section as an array capped at HOME_P
   assert.equal(data.siteFlags.showPartners, false);
 });
 
+test('home preview services and card renderers accept gated demo records', async () => {
+  const previousDemoSetting = process.env.VITE_DEMO_DATA;
+  process.env.VITE_DEMO_DATA = 'true';
+
+  try {
+    const data = await getHomePageData();
+    assert.ok(homeServiceSource.includes("getEventsList({ status: 'Upcoming' })"));
+    const previewSections = [
+      ['news', 'newsId'],
+      ['events', 'eventId'],
+      ['achievements', 'achievementId'],
+      ['dojos', 'dojoId'],
+      ['galleryAlbums', 'albumId'],
+      ['recognitions', 'recordId'],
+    ];
+
+    for (const [section, key] of previewSections) {
+      assert.ok(data[section].length > 0, `${section} preview should receive demo records`);
+      assert.ok(data[section].length <= HOME_PREVIEW_LIMIT);
+      assert.ok(
+        data[section].every((record) => record[key]),
+        `${section} records need ${key}`
+      );
+    }
+    assert.ok(data.events.every((event) => event.status === 'Upcoming'));
+
+    const cardRenderers = [
+      ['NewsCard', 'article.slug || article.newsId', 'article={article}'],
+      ['EventCard', 'event.eventId', 'event={event}'],
+      ['AchievementCard', 'achievement.achievementId', 'achievement={achievement}'],
+      ['DojoCard', 'dojo.dojoId', 'dojo={dojo}'],
+      ['GalleryAlbumCard', 'album.albumId', 'album={album}'],
+      ['RecognitionCard', 'recognition.recordId || recognition.title', 'recognition={recognition}'],
+    ];
+    for (const [component, key, prop] of cardRenderers) {
+      assert.ok(homePageSource.includes(`<${component}`), `Missing ${component} in HomePage`);
+      assert.ok(homePageSource.includes(key), `Missing ${key} in ${component} renderer`);
+      assert.ok(homePageSource.includes(prop), `Missing ${prop} in ${component} renderer`);
+    }
+    assert.match(homePageSource, /id="dojos"[\s\S]*?items=\{dojos\}[\s\S]*?renderItems=/);
+    assert.match(homePageSource, /id="gallery"[\s\S]*?items=\{galleryAlbums\}[\s\S]*?renderItems=/);
+
+    assert.match(dojoCardSource, /dojo\.name/);
+    assert.match(dojoCardSource, /dojo\.location/);
+    assert.doesNotMatch(dojoCardSource, /contactPhone|contactPerson|trainingTimings/);
+    assert.match(galleryAlbumCardSource, /album\.coverImage/);
+    assert.match(galleryAlbumCardSource, /<MediaFrame/);
+    assert.match(galleryAlbumCardSource, /album\.title/);
+  } finally {
+    if (previousDemoSetting === undefined) {
+      delete process.env.VITE_DEMO_DATA;
+    } else {
+      process.env.VITE_DEMO_DATA = previousDemoSetting;
+    }
+  }
+});
+
 test('all list services return empty items so no unverified records are rendered on home', async () => {
   const results = await Promise.all([
     getNewsList(),
@@ -121,6 +190,14 @@ test('PreviewSection preserves loading, empty and error-driven states via isLoad
   assert.ok(previewSectionSource.includes('<EmptyState'));
 });
 
+test('AchievementsSection uses the public achievement service field names', () => {
+  assert.match(achievementsSectionSource, /achievement\.achievementId/);
+  assert.match(achievementsSectionSource, /achievement\.competitionLevel/);
+  assert.match(achievementsSectionSource, /achievement\.achievementTitle/);
+  assert.match(achievementsSectionSource, /achievement\.description/);
+  assert.doesNotMatch(achievementsSectionSource, /item\.(?:id|level|title|summary)/);
+});
+
 test('HomePage loads asynchronously with retry and renders previews using existing card components', () => {
   assert.ok(homePageSource.includes('getHomePageData'));
   assert.ok(homePageSource.includes('useState'));
@@ -138,6 +215,8 @@ test('HomePage loads asynchronously with retry and renders previews using existi
     homePageSource.includes('RecognitionCard'),
     'HomePage must render recognitions via RecognitionCard'
   );
+  assert.ok(homePageSource.includes('DojoCard'));
+  assert.ok(homePageSource.includes('GalleryAlbumCard'));
   assert.ok(
     homePageSource.includes('renderItems'),
     'HomePage must pass renderItems to PreviewSection'

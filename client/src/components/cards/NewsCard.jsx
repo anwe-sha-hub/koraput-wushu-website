@@ -28,7 +28,6 @@ export function NewsCard({ article, featured = false }) {
                 src={coverImage}
                 alt={title}
                 label={category}
-                caption={title}
                 icon="newspaper"
                 className="h-full rounded-none border-0 shadow-none"
               />

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { NEWS_CATEGORIES, getNewsList, normalizeCategory } from '../api/newsService.js';
-import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { NewsDemoCarousel } from '../components/news/NewsDemoCarousel.jsx';
 import { NewsCard } from '../components/cards/NewsCard.jsx';
 import { Button } from '../components/common/Button.jsx';
@@ -92,7 +91,7 @@ export function NewsPage() {
               as="h1"
               eyebrow="District Updates"
               title="News & Announcements"
-              subtitle="Official association updates, competition news, achievements, training notices and important announcements from across Koraput district."
+              subtitle="Association updates, competition news, training notices, and announcements."
             />
 
             <div
@@ -142,7 +141,6 @@ export function NewsPage() {
               title={emptyCopy.title}
               description={emptyCopy.description}
               icon={emptyCopy.icon}
-              media={getVisitorIllustration('news')}
               eyebrow="Association news"
               action={
                 <div className="flex flex-wrap justify-center gap-3">
