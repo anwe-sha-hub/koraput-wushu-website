@@ -86,6 +86,24 @@ test('navbar keeps branding and all mobile controls in a shrinkable responsive r
   assert.ok(navbarSource.includes('aria-label="Open navigation menu"'));
 });
 
+test('mobile drawer removes hidden close control from tab order and restores opener focus', () => {
+  const layoutSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/layout/MainLayout.jsx'),
+    'utf8'
+  );
+  const drawerSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/layout/MobileDrawer.jsx'),
+    'utf8'
+  );
+  const closeButton = drawerSource.match(
+    /<button[\s\S]*?aria-label="Close navigation menu"[\s\S]*?<\/button>/
+  )?.[0];
+
+  assert.ok(closeButton);
+  assert.match(closeButton, /tabIndex=\{isOpen \? 0 : -1\}/);
+  assert.match(layoutSource, /drawerTriggerRef\.current\?\.focus\(\)/);
+});
+
 test('shared empty and error states support page-level headings without changing their defaults', () => {
   const emptyStateSource = fs.readFileSync(
     path.join(clientRoot, 'src/components/common/EmptyState.jsx'),

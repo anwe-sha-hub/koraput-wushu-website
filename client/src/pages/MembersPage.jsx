@@ -9,6 +9,31 @@ import { LoadingState } from '../components/common/LoadingState.jsx';
 import { Reveal } from '../components/common/Reveal.jsx';
 import { SectionHeader } from '../components/common/SectionHeader.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { groupMembersByHierarchy } from '../utils/memberHierarchy.js';
+
+function MemberGroup({
+  title,
+  members,
+  featured = false,
+  columns = 'sm:grid-cols-2 lg:grid-cols-3',
+}) {
+  if (members.length === 0) return null;
+
+  return (
+    <section className="mt-12 first:mt-0" aria-label={title}>
+      <h2 className="mb-5 font-display text-2xl text-on-surface md:text-3xl">{title}</h2>
+      <div className={`grid gap-6 ${columns}`}>
+        {members.map((member, index) => (
+          <MemberCard
+            key={member.officialId || `${member.designation}-${member.fullName}-${index}`}
+            member={member}
+            featured={featured}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function MembersPage() {
   useDocumentTitle('Association Members');
@@ -94,13 +119,27 @@ export function MembersPage() {
           {!isLoading && !hasError && (
             <div className="mt-10">
               {members.length > 0 ? (
-                <>
-                  <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {members.map((member) => (
-                      <MemberCard key={member.officialId || member.fullName} member={member} />
-                    ))}
-                  </div>
-                </>
+                (() => {
+                  const groups = groupMembersByHierarchy(members);
+                  return (
+                    <div>
+                      <MemberGroup
+                        title="President"
+                        members={groups.president}
+                        featured
+                        columns="grid-cols-1"
+                      />
+                      <MemberGroup title="Leadership team" members={groups.leadership} />
+                      <MemberGroup title="Joint Secretary" members={groups.jointSecretaries} />
+                      <MemberGroup title="Executive Members" members={groups.executives} />
+                      <MemberGroup
+                        title="Coaches and Technical Officials"
+                        members={groups.coachesAndOfficials}
+                      />
+                      <MemberGroup title="Other Members" members={groups.otherMembers} />
+                    </div>
+                  );
+                })()
               ) : (
                 <EmptyState
                   title="No verified public member profiles"

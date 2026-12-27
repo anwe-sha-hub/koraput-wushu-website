@@ -4,7 +4,7 @@ import { useTheme } from '../../hooks/useTheme.js';
 import { ASSOCIATION_DROPDOWN_ITEMS, TOP_LEVEL_NAV_ITEMS } from '../../utils/navigation.js';
 import { ShareButton } from './ShareButton.jsx';
 
-export function Navbar({ isDrawerOpen, onOpenDrawer }) {
+export function Navbar({ isDrawerOpen, onOpenDrawer, drawerTriggerRef }) {
   const { isDark, toggleTheme } = useTheme();
   const [openDropdownPath, setOpenDropdownPath] = useState(null);
   const [scrolled, setScrolled] = useState(false);
@@ -171,6 +171,7 @@ export function Navbar({ isDrawerOpen, onOpenDrawer }) {
           <ShareButton />
 
           <button
+            ref={drawerTriggerRef}
             type="button"
             onClick={onOpenDrawer}
             aria-label="Open navigation menu"

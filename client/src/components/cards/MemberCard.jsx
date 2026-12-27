@@ -1,7 +1,7 @@
 import { normalizeMediaAsset } from '../../api/mediaService.js';
 import { ResponsiveImage } from '../media/ResponsiveImage.jsx';
 
-export function MemberCard({ member }) {
+export function MemberCard({ member, featured = false }) {
   const { fullName, designation, profilePhoto, shortBio, publicEmail, publicPhone } = member;
   const profileMedia = normalizeMediaAsset(profilePhoto, {
     altText: fullName,
@@ -11,8 +11,16 @@ export function MemberCard({ member }) {
   });
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm transition-shadow hover:shadow-md">
-      <div className="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+    <article
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated shadow-sm transition-shadow hover:shadow-md ${
+        featured ? 'md:grid md:grid-cols-[minmax(16rem,0.9fr)_1.1fr]' : ''
+      }`}
+    >
+      <div
+        className={`aspect-[4/3] w-full overflow-hidden bg-surface-container ${
+          featured ? 'md:aspect-auto md:min-h-80' : ''
+        }`}
+      >
         {profileMedia.src ? (
           <ResponsiveImage
             media={profileMedia}
@@ -32,12 +40,18 @@ export function MemberCard({ member }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-6">
+      <div
+        className={`flex flex-1 flex-col gap-3 p-6 ${featured ? 'justify-center p-8 md:p-10' : ''}`}
+      >
         <div>
           <span className="inline-block rounded-full bg-terracotta/15 px-3 py-1 text-xs font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/15 dark:text-turmeric-yellow">
             {designation}
           </span>
-          <h2 className="mt-2 font-display text-xl text-on-surface">{fullName}</h2>
+          <h2
+            className={`mt-2 font-display text-on-surface ${featured ? 'text-2xl md:text-3xl' : 'text-xl'}`}
+          >
+            {fullName}
+          </h2>
         </div>
 
         {shortBio && <p className="text-sm leading-relaxed text-on-surface-muted">{shortBio}</p>}
