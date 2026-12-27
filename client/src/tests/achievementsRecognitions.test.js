@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { ACHIEVEMENTS_PLACEHOLDER_ITEMS } from '../api/achievementsPlaceholderData.js';
+import { DEMO_ACHIEVEMENTS } from '../api/demo/index.js';
 import {
   computeVerifiedSummary,
   filterAchievementItems,
@@ -246,6 +247,58 @@ test('achievements require Verified status and reject invalid enums without coer
 
   const summary = computeVerifiedSummary(allValid);
   assert.deepEqual(summary, { total: 2, gold: 1, silver: 0, bronze: 1 });
+});
+
+test('fictional demo achievements are excluded from verified records and medal totals', async () => {
+  assert.ok(
+    DEMO_ACHIEVEMENTS.every(
+      (achievement) => achievement.isDemo === true && achievement.verificationStatus !== 'Verified'
+    )
+  );
+
+  const incorrectlyVerifiedDemoRecords = DEMO_ACHIEVEMENTS.map((achievement) => ({
+    ...achievement,
+    verificationStatus: 'Verified',
+  }));
+  const normalizedDemoRecords = incorrectlyVerifiedDemoRecords.map(normalizeAchievementRecord);
+
+  assert.ok(normalizedDemoRecords.every((record) => !isValidPublicAchievement(record)));
+  assert.deepEqual(filterAchievementItems(incorrectlyVerifiedDemoRecords), []);
+
+  const verifiedRealRecord = normalizeAchievementRecord(FIXTURE_ACHIEVEMENTS[0]);
+  assert.equal(isValidPublicAchievement(verifiedRealRecord), true);
+  assert.deepEqual(computeVerifiedSummary([...normalizedDemoRecords, verifiedRealRecord]), {
+    total: 1,
+    gold: 1,
+    silver: 0,
+    bronze: 0,
+  });
+
+  const previousDemoSetting = process.env.VITE_DEMO_DATA;
+  try {
+    process.env.VITE_DEMO_DATA = 'true';
+    const demoResult = await getAchievementsList();
+    assert.deepEqual(demoResult.items, []);
+    assert.deepEqual(demoResult.summary, { total: 0, gold: 0, silver: 0, bronze: 0 });
+  } finally {
+    if (previousDemoSetting === undefined) {
+      delete process.env.VITE_DEMO_DATA;
+    } else {
+      process.env.VITE_DEMO_DATA = previousDemoSetting;
+    }
+  }
+});
+
+test('Sanda demo achievements use Sanda imagery', () => {
+  const sandaAchievements = DEMO_ACHIEVEMENTS.filter(
+    (achievement) => achievement.discipline === 'Sanda' && achievement.photo
+  );
+  assert.ok(sandaAchievements.length > 0);
+  assert.ok(
+    sandaAchievements.every((achievement) =>
+      achievement.photo.endsWith('/images/sanda-practice-illustration.jpg')
+    )
+  );
 });
 
 test('achievements URL filters normalize case-insensitively and flag invalid query values', () => {

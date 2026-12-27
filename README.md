@@ -100,8 +100,12 @@ koraput-wushu-website/
 
 The `client/src/api/demo/` module holds clearly fictional demo records for news,
 events (and sub-events), achievements, recognitions, dojos, gallery, FAQs, and
-members. Every demo title starts with `DEMO ONLY` and references fictional places
-and people only. Real association data is never modified.
+members. The sample names, places, contacts, events, results, and recognition
+records are fictional and are not claims about the association. When demo mode is
+enabled, the site footer shows a single `Demo preview · sample content` indicator;
+individual titles do not carry repetitive demo prefixes. Real association data is
+never modified. Demo achievement samples are excluded from verified achievement
+lists and medal totals.
 
 Demo records are returned only when `import.meta.env.VITE_DEMO_DATA` is set to
 `'true'`. Default mode is off.

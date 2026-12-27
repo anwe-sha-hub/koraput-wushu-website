@@ -176,7 +176,7 @@ test('demo set includes varied images, a long headline and a two-day event', () 
   assert.equal(twoDayEvent, true, 'demo must include one two-day event');
 });
 
-test('all list services return demo records when demo mode is on', async () => {
+test('list services return permitted demo records when demo mode is on', async () => {
   setDemoMode(true);
 
   const { getNewsList } = await import('../api/newsService.js');
@@ -198,8 +198,12 @@ test('all list services return demo records when demo mode is on', async () => {
   assert.ok(events.items.every((i) => i.isDemo === true));
 
   const achievements = await getAchievementsList();
-  assert.equal(achievements.items.length, 7, 'achievement service must return all 7 demo items');
-  assert.ok(achievements.items.every((i) => i.isDemo === true));
+  assert.deepEqual(
+    achievements.items,
+    [],
+    'fictional achievements must not be presented as verified'
+  );
+  assert.deepEqual(achievements.summary, { total: 0, gold: 0, silver: 0, bronze: 0 });
 
   const recognitions = await getRecognitionsList();
   assert.equal(recognitions.items.length, 7, 'recognition service must return all 7 demo items');
@@ -292,21 +296,15 @@ test('event filters and sorting operate on demo records', async () => {
   }
 });
 
-test('achievement filters operate on demo records', async () => {
+test('verified achievement filters exclude demo records', async () => {
   setDemoMode(true);
   const { getAchievementsList } = await import('../api/achievementsService.js');
 
   const taolu = await getAchievementsList({ discipline: 'Taolu' });
-  assert.ok(
-    taolu.items.every((a) => a.discipline === 'Taolu'),
-    'all filtered achievements must be Taolu discipline'
-  );
+  assert.deepEqual(taolu.items, []);
 
   const district = await getAchievementsList({ level: 'District' });
-  assert.ok(
-    district.items.every((a) => a.competitionLevel === 'District'),
-    'all filtered achievements must be District level'
-  );
+  assert.deepEqual(district.items, []);
 });
 
 test('recognition service renders all demo examples with explicit demo attribution', async () => {

@@ -145,7 +145,7 @@ export function normalizeAchievementRecord(raw) {
  * - Rejects invalid provisional enum values rather than silently converting them.
  */
 export function isValidPublicAchievement(record) {
-  if (!record || record.hasKoraputContext !== true) return false;
+  if (!record || record.isDemo === true || record.hasKoraputContext !== true) return false;
   if (!record.competitionName || !record.resultOrMedal) return false;
   if (!PROVISIONAL_VERIFICATION_STATUSES.includes(record.verificationStatus)) return false;
   if (record.verificationStatus !== 'Verified') return false;
@@ -202,6 +202,7 @@ export function filterAchievementItems(
 export function computeVerifiedSummary(items = []) {
   return items.reduce(
     (acc, item) => {
+      if (item?.isDemo === true) return acc;
       acc.total += 1;
       if (item.resultOrMedal === 'Gold') acc.gold += 1;
       else if (item.resultOrMedal === 'Silver') acc.silver += 1;
