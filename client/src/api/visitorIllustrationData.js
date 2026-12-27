@@ -21,27 +21,28 @@ export const VISITOR_ILLUSTRATIONS = Object.freeze({
     [1671, 941]
   ),
   taoluForms: createIllustration(
-    'taolu-forms.svg',
+    'taolu-forms-illustration.jpg',
     'A Wushu athlete performing a Taolu sword form at sunset',
     'A Wushu athlete performing a Taolu sword form at sunset.',
-    [1200, 800]
+    [1536, 1024]
   ),
   sandaPractice: createIllustration(
-    'sanda-training.svg',
+    'sanda-practice-illustration.jpg',
     'Two athletes practising Sanda with protective equipment',
     'Two athletes practising Sanda with protective equipment.',
-    [1200, 800]
+    [1536, 1024]
   ),
   news: createIllustration(
-    'news-editorial.svg',
-    'Editorial illustration combining a news sheet with a stylized Wushu training scene',
-    'Editorial illustration of a news sheet beside Wushu training.'
-  ),
-  events: createIllustration(
-    'event-arena.svg',
+    'event-platform-illustration.jpg',
     'A generic indoor Wushu competition platform under event lighting',
     'A generic indoor Wushu competition platform under event lighting.',
-    [1200, 800]
+    [1672, 941]
+  ),
+  events: createIllustration(
+    'event-platform-illustration.jpg',
+    'A generic indoor Wushu competition platform under event lighting',
+    'A generic indoor Wushu competition platform under event lighting.',
+    [1672, 941]
   ),
   achievements: createIllustration(
     'achievement-trophy.svg',
@@ -49,25 +50,28 @@ export const VISITOR_ILLUSTRATIONS = Object.freeze({
     'Decorative trophy and award illustration.'
   ),
   dojos: createIllustration(
-    'dojo-training-hall.svg',
+    'dojo-hall-illustration.jpg',
     'An unoccupied generic Wushu training hall with mats and wall-mounted equipment',
     'An unoccupied generic Wushu training hall with mats and wall-mounted equipment.',
-    [1200, 800]
+    [1672, 941]
   ),
   galleryTaolu: createIllustration(
-    'gallery-taolu-practice.svg',
+    'taolu-forms-illustration.jpg',
     'Illustration of an athlete practising a Taolu movement on a training floor',
-    'Illustration of a Taolu practice concept.'
+    'Photographic illustration of a Taolu practice concept.',
+    [1536, 1024]
   ),
   gallerySanda: createIllustration(
-    'gallery-sanda-drill.svg',
+    'sanda-practice-illustration.jpg',
     'Illustration of a supervised-looking Sanda practice drill with protective equipment',
-    'Illustration of a Sanda practice concept.'
+    'Photographic illustration of a Sanda practice concept.',
+    [1536, 1024]
   ),
   galleryTraining: createIllustration(
-    'gallery-training-equipment.svg',
+    'dojo-hall-illustration.jpg',
     'Illustration of an unoccupied martial arts training hall with mats and generic equipment',
-    'Illustration of an unoccupied martial arts training space.'
+    'Photographic illustration of an unoccupied martial arts training space.',
+    [1672, 941]
   ),
   recognitions: createIllustration(
     'recognition-certificate.svg',
@@ -75,16 +79,16 @@ export const VISITOR_ILLUSTRATIONS = Object.freeze({
     'Neutral illustration of a certificate and medallion.'
   ),
   koraputHills: createIllustration(
-    'koraput-hills-illustration.svg',
+    'koraput-hills-landscape.jpg',
     'Green hill ridges and forest canopies inspired by the Koraput region',
     'Green hill ridges and forest canopies inspired by the Koraput region.',
-    [1200, 800]
+    [1672, 941]
   ),
   koraputWaterfall: createIllustration(
-    'koraput-waterfall-illustration.svg',
+    'koraput-waterfall-illustration.jpg',
     'A waterfall among green hills inspired by the Koraput region',
     'A waterfall among green hills inspired by the Koraput region.',
-    [1200, 800]
+    [1672, 941]
   ),
   demoProfile: {
     src: '/images/demo-profile-placeholder.svg',

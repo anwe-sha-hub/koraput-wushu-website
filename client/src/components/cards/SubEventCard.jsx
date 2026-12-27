@@ -1,8 +1,12 @@
 import { formatDateTime } from '../../utils/formatters.js';
 import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
+import { getIllustrationMetadataForSource } from '../../api/visitorIllustrationData.js';
 
 export function SubEventCard({ subEvent }) {
   const { subEventId, title, description, dateTime, venueOrLocation, posterOrImage } = subEvent;
+  const imageAlt = subEvent.isDemo
+    ? getIllustrationMetadataForSource(posterOrImage).altText
+    : title;
 
   const displayDate = formatDateTime(dateTime);
   const displayVenue = venueOrLocation?.trim() || '';
@@ -15,7 +19,7 @@ export function SubEventCard({ subEvent }) {
       {posterOrImage && (
         <MediaPlaceholder
           src={posterOrImage}
-          alt={title}
+          alt={imageAlt}
           label="Sub-event"
           caption={subEvent.isDemo ? '' : 'Sub-event visual'}
           icon="event_note"

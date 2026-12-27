@@ -10,6 +10,7 @@ import { LoadingState } from '../components/common/LoadingState.jsx';
 import { MediaPlaceholder } from '../components/common/MediaPlaceholder.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { formatDisplayDate, isSafeHttpUrl } from '../utils/formatters.js';
+import { getIllustrationMetadataForSource } from '../api/visitorIllustrationData.js';
 
 export function NewsDetailPage() {
   const { slug } = useParams();
@@ -138,7 +139,15 @@ export function NewsDetailPage() {
             )}
 
             {article.coverImage && (
-              <MediaPlaceholder src={article.coverImage} alt={article.title} icon="newspaper" />
+              <MediaPlaceholder
+                src={article.coverImage}
+                alt={
+                  article.isDemo
+                    ? getIllustrationMetadataForSource(article.coverImage).altText
+                    : article.title
+                }
+                icon="newspaper"
+              />
             )}
 
             <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">

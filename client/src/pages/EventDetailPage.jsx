@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { getEventDetailByKey } from '../api/eventsService.js';
-import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
+import {
+  getVisitorIllustration,
+  getIllustrationMetadataForSource,
+} from '../api/visitorIllustrationData.js';
 import { SubEventCard } from '../components/cards/SubEventCard.jsx';
 import { Badge } from '../components/common/Badge.jsx';
 import { Button } from '../components/common/Button.jsx';
@@ -184,7 +187,11 @@ export function EventDetailPage() {
               {imageSrc && (
                 <MediaPlaceholder
                   src={imageSrc}
-                  alt={event.eventTitle}
+                  alt={
+                    event.isDemo
+                      ? getIllustrationMetadataForSource(imageSrc).altText
+                      : event.eventTitle
+                  }
                   label={event.eventType || event.status}
                   caption={
                     event.isDemo

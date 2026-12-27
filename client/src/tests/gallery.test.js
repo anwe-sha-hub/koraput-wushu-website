@@ -28,6 +28,18 @@ test('gallery demo service returns seven usable albums with varied media', async
   assert.ok(result.items.some((album) => album.mediaType === 'photo'));
   assert.ok(result.items.some((album) => album.mediaType === 'video'));
   assert.equal(new Set(result.items.map((album) => album.coverImage)).size, 7);
+  assert.deepEqual(
+    result.items.map((album) => path.basename(album.coverImage)),
+    [
+      'taolu-forms-illustration.jpg',
+      'sanda-practice-illustration.jpg',
+      'koraput-hills-landscape.jpg',
+      'event-platform-illustration.jpg',
+      'dojo-hall-illustration.jpg',
+      'koraput-waterfall-illustration.jpg',
+      'wushu-hero-practice.jpg',
+    ]
+  );
 
   for (const album of result.items) {
     const assetPath = path.join(clientRoot, 'public', album.coverImage.slice(1));

@@ -93,6 +93,40 @@ test('visitor artwork resolves to local assets with accurate metadata', () => {
   }
 });
 
+test('literal local image paths used by frontend source resolve to public assets', () => {
+  const sourceRoot = path.join(clientRoot, 'src');
+  const sourceFiles = [];
+  const visit = (directory) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory() && entry.name !== 'tests') visit(entryPath);
+      else if (/\.(?:js|jsx|css|html)$/i.test(entry.name)) sourceFiles.push(entryPath);
+    }
+  };
+  visit(sourceRoot);
+
+  const referencedPaths = new Set();
+  for (const sourcePath of sourceFiles) {
+    const source = fs.readFileSync(sourcePath, 'utf8');
+    for (const match of source.matchAll(/(?<!\.)\/images\/([\w.-]+\.(?:jpe?g|png|svg|webp))/gi)) {
+      referencedPaths.add(match[1]);
+    }
+    for (const match of source.matchAll(
+      /from\s+['"](\.\/images\/[^'"]+\.(?:jpe?g|png|svg|webp))['"]/gi
+    )) {
+      const importedPath = path.resolve(path.dirname(sourcePath), match[1]);
+      assert.ok(fs.existsSync(importedPath), `Missing imported image: ${match[1]}`);
+    }
+  }
+
+  for (const filename of referencedPaths) {
+    assert.ok(
+      fs.existsSync(path.join(clientRoot, 'public', 'images', filename)),
+      `Missing public image referenced by frontend source: ${filename}`
+    );
+  }
+});
+
 test('JPG placements use one site-wide illustrative notice with no filename labels', () => {
   const sourceFor = (relativePath) => fs.readFileSync(path.join(clientRoot, relativePath), 'utf8');
   const mediaFrame = sourceFor('src/components/media/MediaFrame.jsx');
@@ -176,9 +210,12 @@ test('hero lookup returns the approved right-weighted photograph asset', () => {
   assert.equal(media.height, 941);
 });
 
-test('Taolu and Sanda homepage cards resolve clean artwork without filename overlays', () => {
-  assert.equal(getVisitorIllustration('taoluForms').src, '/images/taolu-forms.svg');
-  assert.equal(getVisitorIllustration('sandaPractice').src, '/images/sanda-training.svg');
+test('Taolu and Sanda homepage cards use the supplied photographic artwork', () => {
+  assert.equal(getVisitorIllustration('taoluForms').src, '/images/taolu-forms-illustration.jpg');
+  assert.equal(
+    getVisitorIllustration('sandaPractice').src,
+    '/images/sanda-practice-illustration.jpg'
+  );
 
   const section = fs.readFileSync(
     path.join(clientRoot, 'src/components/home/AboutWushuSection.jsx'),

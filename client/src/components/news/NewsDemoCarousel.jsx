@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getVisitorIllustration } from '../../api/visitorIllustrationData.js';
+import { getIllustrationMetadataForSource } from '../../api/visitorIllustrationData.js';
 import { isDemoModeEnabled, getDemoNews } from '../../api/demo/index.js';
 import { MediaFrame } from '../media/MediaFrame.jsx';
 
@@ -68,7 +68,7 @@ export function NewsDemoCarousel() {
         tabIndex={0}
       >
         {demoArticles.map((article) => {
-          const media = getVisitorIllustration('news');
+          const media = getIllustrationMetadataForSource(article.coverImage);
 
           return (
             <article
