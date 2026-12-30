@@ -108,7 +108,9 @@ test('literal local image paths used by frontend source resolve to public assets
   const referencedPaths = new Set();
   for (const sourcePath of sourceFiles) {
     const source = fs.readFileSync(sourcePath, 'utf8');
-    for (const match of source.matchAll(/(?<!\.)\/images\/([\w.-]+\.(?:jpe?g|png|svg|webp))/gi)) {
+    for (const match of source.matchAll(
+      /(?<![\w.])\/images\/([\w.-]+\.(?:jpe?g|png|svg|webp))/gi
+    )) {
       referencedPaths.add(match[1]);
     }
     for (const match of source.matchAll(

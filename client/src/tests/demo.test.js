@@ -45,6 +45,12 @@ test('demo mode is off by default', () => {
   assert.equal(isDemoModeEnabled(), false);
 });
 
+test('client env example keeps demo mode disabled', () => {
+  const envExample = fs.readFileSync(path.join(clientRoot, '.env.example'), 'utf8');
+  assert.match(envExample, /^VITE_DEMO_DATA=false$/m);
+  assert.doesNotMatch(envExample, /^VITE_DEMO_DATA=true$/m);
+});
+
 test('demo accessor returns empty records when demo mode is off', () => {
   setDemoMode(false);
 
@@ -174,6 +180,29 @@ test('demo set includes varied images, a long headline and a two-day event', () 
   // One two-day event (startDate differs from endDate).
   const twoDayEvent = DEMO_EVENTS.some((e) => e.startDate !== e.endDate);
   assert.equal(twoDayEvent, true, 'demo must include one two-day event');
+});
+
+test('fictional unpublished and hidden demo records remain excluded from public services', async () => {
+  setDemoMode(true);
+
+  assert.ok(DEMO_NEWS.some((item) => item.isPublished === false));
+  assert.ok(DEMO_EVENTS.some((item) => item.isPublished === false));
+  assert.ok(DEMO_GALLERY.some((album) => album.isVisible === false));
+
+  const { getNewsList, getNewsBySlug } = await import('../api/newsService.js');
+  const { getEventsList, getEventDetailByKey } = await import('../api/eventsService.js');
+  const { getGalleryAlbumsList } = await import('../api/galleryService.js');
+
+  const news = await getNewsList();
+  assert.ok(news.items.every((item) => item.isPublished === true));
+  assert.equal(await getNewsBySlug('demo-only-hidden-fictional-news-draft'), null);
+
+  const events = await getEventsList();
+  assert.ok(events.items.every((item) => item.isPublished === true));
+  assert.equal(await getEventDetailByKey('DEMO-EVENT-008-HIDDEN'), null);
+
+  const gallery = await getGalleryAlbumsList();
+  assert.ok(gallery.items.every((album) => album.isVisible === true));
 });
 
 test('list services return permitted demo records when demo mode is on', async () => {

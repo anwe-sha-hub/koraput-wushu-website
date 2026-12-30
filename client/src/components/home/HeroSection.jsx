@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative -mt-20 flex min-h-[100svh] items-end overflow-hidden bg-dark-background pt-32 pb-12 text-white md:pb-16 lg:min-h-screen"
+      className="relative flex min-h-[100svh] items-end overflow-hidden bg-dark-background pt-32 pb-12 text-white md:pb-16 lg:min-h-screen"
     >
       {/* Atmospheric Eastern Ghats backdrop with subtle desktop zoom */}
       <div className="hero-zoom-slow pointer-events-none absolute inset-0">

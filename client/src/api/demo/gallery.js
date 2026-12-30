@@ -70,4 +70,14 @@ export const DEMO_GALLERY = [
     isVisible: true,
     isDemo: true,
   },
+  {
+    albumId: 'DEMO-GAL-008-HIDDEN',
+    title: 'Hidden Fictional Gallery Album',
+    mediaType: 'photo',
+    coverImage: '',
+    description: 'This fictional hidden album must never appear in public gallery listings.',
+    mediaCount: 0,
+    isVisible: false,
+    isDemo: true,
+  },
 ];

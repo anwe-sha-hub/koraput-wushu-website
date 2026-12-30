@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { groupMembersByHierarchy } from '../utils/memberHierarchy.js';
+import { DEMO_MEMBERS } from '../api/demo/members.js';
 
 test('member hierarchy groups existing designations and retains multiple members per role', () => {
   const people = [
@@ -40,5 +41,29 @@ test('member hierarchy groups existing designations and retains multiple members
   assert.deepEqual(
     groups.otherMembers.map(({ fullName }) => fullName),
     ['X']
+  );
+});
+
+test('demo member designations group into correct hierarchy categories', () => {
+  const groups = groupMembersByHierarchy(DEMO_MEMBERS);
+
+  const president = groups.president.map(({ fullName }) => fullName);
+  const leadership = groups.leadership.map(({ fullName }) => fullName);
+  const jointSecretaries = groups.jointSecretaries.map(({ fullName }) => fullName);
+  const executives = groups.executives.map(({ fullName }) => fullName);
+  const coachesAndOfficials = groups.coachesAndOfficials.map(({ fullName }) => fullName);
+  const otherMembers = groups.otherMembers.map(({ fullName }) => fullName);
+
+  assert.deepEqual(president, []);
+  assert.deepEqual(leadership, ['Ms. Sita Fictionala']);
+  assert.deepEqual(jointSecretaries, []);
+  assert.deepEqual(executives, []);
+  assert.deepEqual(
+    coachesAndOfficials.sort(),
+    ['Dr. Aarav Fictionalson', 'Mr. Rohan Fictionalkar'].sort()
+  );
+  assert.deepEqual(
+    otherMembers.sort(),
+    ['Kiran Imaginary', 'Dev Example', 'Mira Fictional', 'Ms. Neha Fictionalme'].sort()
   );
 });

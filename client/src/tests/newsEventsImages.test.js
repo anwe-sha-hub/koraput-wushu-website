@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { getDemoNews } from '../api/demo/index.js';
 import { DEMO_NEWS } from '../api/demo/news.js';
 import { DEMO_EVENTS, DEMO_SUBEVENTS } from '../api/demo/events.js';
+import { filterNewsItems, getNewsBySlug } from '../api/newsService.js';
 import { getIllustrationMetadataForSource } from '../api/visitorIllustrationData.js';
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -42,7 +44,10 @@ test('demo News images match their subject and adjacent published cards vary', (
 
   assert.match(bySlug['demo-only-fictionalville-taolu-showcase'].coverImage, /taolu-forms/);
   assert.match(bySlug['demo-only-beginner-batches-fictionalhill'].coverImage, /dojo-hall/);
-  assert.match(bySlug['demo-only-fictionalriver-summer-camp-schedule'].coverImage, /dojo-hall/);
+  assert.match(
+    bySlug['demo-only-fictionalriver-summer-camp-schedule'].coverImage,
+    /sanda-practice/
+  );
   assert.match(bySlug['demo-only-fictionaltown-open-concludes'].coverImage, /event-platform/);
   assert.match(bySlug['demo-only-fictionalhill-visitor-notice'].coverImage, /sanda-practice/);
   assert.match(bySlug['demo-only-fictitious-registration-window'].coverImage, /dojo-hall/);
@@ -111,6 +116,29 @@ test('News previews, listings, and details render record-specific images with ac
     newsDetailSource,
     /getIllustrationMetadataForSource\(article\.coverImage\)\.altText/
   );
+});
+
+test('News carousel uses published demo records only', async () => {
+  const originalDemoMode = process.env.VITE_DEMO_DATA;
+  process.env.VITE_DEMO_DATA = 'true';
+
+  try {
+    const carouselArticles = filterNewsItems(getDemoNews());
+
+    assert.equal(carouselArticles.length, 10);
+    assert.ok(carouselArticles.every((article) => article.isPublished === true));
+    assert.ok(
+      carouselArticles.every((article) => article.slug !== 'demo-only-hidden-fictional-news-draft')
+    );
+    assert.match(newsCarouselSource, /filterNewsItems\(getDemoNews\(\)\)/);
+    assert.equal(await getNewsBySlug('demo-only-hidden-fictional-news-draft'), null);
+  } finally {
+    if (originalDemoMode === undefined) {
+      delete process.env.VITE_DEMO_DATA;
+    } else {
+      process.env.VITE_DEMO_DATA = originalDemoMode;
+    }
+  }
 });
 
 test('Event listings, details, and sub-event cards use image-specific accessible alt text', () => {

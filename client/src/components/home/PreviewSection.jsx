@@ -52,9 +52,9 @@ export function PreviewSection({
             <LoadingState message="Loading..." />
           ) : items.length > 0 && renderItems ? (
             renderItems(items)
-          ) : (
+          ) : emptyTitle ? (
             <EmptyState title={emptyTitle} description={emptyDescription} icon={emptyIcon} />
-          )}
+          ) : null}
         </Reveal>
       </Container>
     </section>

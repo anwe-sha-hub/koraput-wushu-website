@@ -42,7 +42,7 @@ export const DEMO_ACHIEVEMENTS = [
     discipline: 'Taolu',
     ageOrWeightCategory: 'Under 14',
     resultOrMedal: 'Bronze',
-    photo: '',
+    photo: '/images/taolu-forms-illustration.jpg',
     description: 'A third-place finish in the junior forms division.',
     verificationStatus: 'Pending',
     district: 'Koraput',

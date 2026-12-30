@@ -94,6 +94,19 @@ test('failed image loading selects an accessible fallback state', () => {
   assert.ok(fallbackSource.includes('altText || message'));
 });
 
+test('responsive image contains missing-image fallbacks within its media frame', () => {
+  const componentSource = fs.readFileSync(
+    path.join(clientRoot, 'src/components/media/ResponsiveImage.jsx'),
+    'utf8'
+  );
+
+  assert.match(
+    componentSource,
+    /className=\{`relative \$\{className \|\| 'w-full overflow-hidden'\}`\}/
+  );
+  assert.match(componentSource, /className="absolute inset-0"/);
+});
+
 test('responsive image provides alt text, intrinsic dimensions, and responsive sizing', () => {
   const media = normalizeMediaAsset('/assets/image.jpg', {
     altText: 'A verified athlete portrait',

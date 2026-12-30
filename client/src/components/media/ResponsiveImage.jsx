@@ -18,7 +18,7 @@ export function ResponsiveImage({
 
   return (
     <div
-      className={className || 'relative w-full overflow-hidden'}
+      className={`relative ${className || 'w-full overflow-hidden'}`}
       style={{ aspectRatio: media?.aspectRatio || '4 / 3' }}
       aria-busy={!fallbackReason && !isLoaded}
     >

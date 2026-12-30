@@ -52,6 +52,7 @@ export function AchievementsPage() {
   const [state, setState] = useState({
     loadedKey: '',
     items: [],
+    demoItems: [],
     summary: { total: 0, gold: 0, silver: 0, bronze: 0 },
     error: '',
   });
@@ -60,9 +61,15 @@ export function AchievementsPage() {
     let cancelled = false;
 
     getAchievementsList({ discipline: activeDiscipline, level: activeLevel }).then(
-      ({ items, summary }) => {
+      ({ items, demoItems, summary }) => {
         if (!cancelled) {
-          setState({ loadedKey: requestKey, items, summary, error: '' });
+          setState({
+            loadedKey: requestKey,
+            items,
+            demoItems: demoItems ?? [],
+            summary,
+            error: '',
+          });
         }
       },
       () => {
@@ -70,6 +77,7 @@ export function AchievementsPage() {
           setState({
             loadedKey: requestKey,
             items: [],
+            demoItems: [],
             summary: { total: 0, gold: 0, silver: 0, bronze: 0 },
             error: 'Unable to load verified achievements right now. Please try again.',
           });
@@ -91,6 +99,7 @@ export function AchievementsPage() {
 
   const isLoading = state.loadedKey !== requestKey;
   const items = !isLoading && !state.error ? state.items : [];
+  const demoItems = !isLoading && !state.error ? (state.demoItems ?? []) : [];
   const hasFilters = activeDiscipline !== 'All' || activeLevel !== 'All';
   const emptyCopy = getEmptyCopy(activeDiscipline, activeLevel);
 
@@ -189,7 +198,7 @@ export function AchievementsPage() {
             />
           )}
 
-          {!isLoading && !state.error && items.length === 0 && (
+          {!isLoading && !state.error && items.length === 0 && demoItems.length === 0 && (
             <EmptyState
               title={emptyCopy.title}
               description={emptyCopy.description}
@@ -257,6 +266,28 @@ export function AchievementsPage() {
           )}
         </Container>
       </section>
+
+      {demoItems.length > 0 && (
+        <section className="bg-surface-container py-10 md:py-12">
+          <Container>
+            <Reveal>
+              <SectionHeader
+                eyebrow="Demo preview"
+                title="Demo Achievements — Preview"
+                subtitle="Fictional demonstration records — not verified association results."
+              />
+            </Reveal>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mt-10">
+              {demoItems.map((item) => (
+                <AchievementCard
+                  key={item.achievementId || `${item.competitionName}-${item.resultOrMedal}`}
+                  achievement={item}
+                />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       <section className="bg-surface py-12 md:py-16">
         <Container>

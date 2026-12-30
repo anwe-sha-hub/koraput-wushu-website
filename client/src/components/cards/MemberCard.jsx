@@ -2,7 +2,8 @@ import { normalizeMediaAsset } from '../../api/mediaService.js';
 import { ResponsiveImage } from '../media/ResponsiveImage.jsx';
 
 export function MemberCard({ member, featured = false }) {
-  const { fullName, designation, profilePhoto, shortBio, publicEmail, publicPhone } = member;
+  const { fullName, designation, profilePhoto, shortBio, publicEmail, publicPhone, isDemo } =
+    member;
   const profileMedia = normalizeMediaAsset(profilePhoto, {
     altText: fullName,
     width: 1200,
@@ -44,6 +45,11 @@ export function MemberCard({ member, featured = false }) {
         className={`flex flex-1 flex-col gap-3 p-6 ${featured ? 'justify-center p-8 md:p-10' : ''}`}
       >
         <div>
+          {isDemo && (
+            <span className="inline-block rounded-full bg-border-subtle px-3 py-1 text-xs font-semibold tracking-wider text-on-surface-muted uppercase dark:text-on-surface/60">
+              Demo
+            </span>
+          )}
           <span className="inline-block rounded-full bg-terracotta/15 px-3 py-1 text-xs font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/15 dark:text-turmeric-yellow">
             {designation}
           </span>

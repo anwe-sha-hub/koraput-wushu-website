@@ -214,28 +214,43 @@ export function computeVerifiedSummary(items = []) {
 }
 
 /**
+ * Returns demo achievement records normalized for display, without filtering through
+ * isValidPublicAchievement. Demo records are never included in verified counts,
+ * medal totals, or filter results for verified records.
+ */
+export function getDemoAchievementItems({ discipline = 'All', level = 'All' } = {}) {
+  if (!isDemoModeEnabled()) return [];
+  const { value: activeDiscipline } = normalizeDisciplineFilter(discipline);
+  const { value: activeLevel } = normalizeLevelFilter(level);
+  return getDemoAchievements()
+    .map(normalizeAchievementRecord)
+    .filter((item) => {
+      if (activeDiscipline !== 'All' && item.discipline !== activeDiscipline) return false;
+      if (activeLevel !== 'All' && item.competitionLevel !== activeLevel) return false;
+      return true;
+    });
+}
+
+/**
  * Centralized Achievements loader.
  * Will connect to MongoDB-backed GET /api/achievements in the backend integration milestone.
  */
 export async function getAchievementsList({ discipline = 'All', level = 'All' } = {}) {
   const disciplineQuery = normalizeDisciplineFilter(discipline);
   const levelQuery = normalizeLevelFilter(level);
-  const realItems = filterAchievementItems(ACHIEVEMENTS_PLACEHOLDER_ITEMS, {
+  const items = filterAchievementItems(ACHIEVEMENTS_PLACEHOLDER_ITEMS, {
     discipline: disciplineQuery.value,
     level: levelQuery.value,
   });
 
-  const demoItems = isDemoModeEnabled()
-    ? filterAchievementItems(getDemoAchievements(), {
-        discipline: disciplineQuery.value,
-        level: levelQuery.value,
-      })
-    : [];
-
-  const items = [...realItems, ...demoItems];
+  const demoItems = getDemoAchievementItems({
+    discipline: disciplineQuery.value,
+    level: levelQuery.value,
+  });
 
   return {
     items,
+    demoItems,
     summary: computeVerifiedSummary(items),
     activeDiscipline: disciplineQuery.value,
     activeLevel: levelQuery.value,

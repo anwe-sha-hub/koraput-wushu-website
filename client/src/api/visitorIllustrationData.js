@@ -104,3 +104,9 @@ export const VISITOR_ILLUSTRATIONS = Object.freeze({
 export function getVisitorIllustration(key) {
   return normalizeMediaAsset(VISITOR_ILLUSTRATIONS[key]);
 }
+
+export function getIllustrationMetadataForSource(src) {
+  if (typeof src !== 'string' || !src.trim()) return normalizeMediaAsset(null);
+  const asset = Object.values(VISITOR_ILLUSTRATIONS).find((item) => item.src === src.trim());
+  return normalizeMediaAsset(asset);
+}

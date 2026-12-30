@@ -92,7 +92,31 @@ test('getHomePageData returns every preview section as an array capped at HOME_P
   assert.equal(data.siteFlags.showPartners, false);
 });
 
-test('home preview services and card renderers accept gated demo records', async () => {
+test('getHomePageData returns demoAchievements when demo mode is enabled', async () => {
+  const previousDemoSetting = process.env.VITE_DEMO_DATA;
+  process.env.VITE_DEMO_DATA = 'true';
+
+  try {
+    const data = await getHomePageData();
+    assert.ok(Array.isArray(data.demoAchievements));
+    assert.ok(
+      data.demoAchievements.length > 0,
+      'demo achievements must be returned when demo mode is on'
+    );
+    assert.ok(
+      data.demoAchievements.every((a) => a.isDemo === true),
+      'all demo achievements must be marked isDemo'
+    );
+  } finally {
+    if (previousDemoSetting === undefined) {
+      delete process.env.VITE_DEMO_DATA;
+    } else {
+      process.env.VITE_DEMO_DATA = previousDemoSetting;
+    }
+  }
+});
+
+test('home previews accept gated demo records but exclude fictional achievements', async () => {
   const previousDemoSetting = process.env.VITE_DEMO_DATA;
   process.env.VITE_DEMO_DATA = 'true';
 
@@ -102,11 +126,16 @@ test('home preview services and card renderers accept gated demo records', async
     const previewSections = [
       ['news', 'newsId'],
       ['events', 'eventId'],
-      ['achievements', 'achievementId'],
       ['dojos', 'dojoId'],
       ['galleryAlbums', 'albumId'],
       ['recognitions', 'recordId'],
     ];
+
+    assert.deepEqual(
+      data.achievements,
+      [],
+      'fictional achievements must not enter the verified homepage preview'
+    );
 
     for (const [section, key] of previewSections) {
       assert.ok(data[section].length > 0, `${section} preview should receive demo records`);
@@ -117,6 +146,12 @@ test('home preview services and card renderers accept gated demo records', async
       );
     }
     assert.ok(data.events.every((event) => event.status === 'Upcoming'));
+    assert.equal(
+      data.newsBulletin.length,
+      10,
+      'bulletin must receive the full published news list'
+    );
+    assert.ok(data.newsBulletin.every((article) => article.isPublished === true));
 
     const cardRenderers = [
       ['NewsCard', 'article.slug || article.newsId', 'article={article}'],
@@ -169,6 +204,7 @@ test('all list services return empty items so no unverified records are rendered
   for (const section of sections) {
     assert.equal(homeData[section].length, 0);
   }
+  assert.deepEqual(homeData.newsBulletin, []);
 });
 
 test('homePlaceholderData defines no duplicate placeholder arrays for news/events/dojos/gallery/recognitions/achievements', () => {

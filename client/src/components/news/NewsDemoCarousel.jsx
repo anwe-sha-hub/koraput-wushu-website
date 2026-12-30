@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { filterNewsItems } from '../../api/newsService.js';
 import { getIllustrationMetadataForSource } from '../../api/visitorIllustrationData.js';
 import { isDemoModeEnabled, getDemoNews } from '../../api/demo/index.js';
 import { MediaFrame } from '../media/MediaFrame.jsx';
@@ -12,7 +13,7 @@ export function NewsDemoCarousel() {
     return null;
   }
 
-  const demoArticles = getDemoNews();
+  const demoArticles = filterNewsItems(getDemoNews());
 
   function scrollTrack(direction) {
     const track = trackRef.current;

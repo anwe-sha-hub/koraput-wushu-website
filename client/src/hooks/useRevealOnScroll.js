@@ -7,7 +7,7 @@ function shouldSkipRevealAnimation() {
   return !('IntersectionObserver' in window);
 }
 
-export function useRevealOnScroll(options = { threshold: 0.12 }) {
+export function useRevealOnScroll() {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(shouldSkipRevealAnimation);
 
@@ -16,18 +16,21 @@ export function useRevealOnScroll(options = { threshold: 0.12 }) {
     const node = ref.current;
     if (!node) return undefined;
 
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
         }
-      }
-    }, options);
+      },
+      { threshold: 0.12 }
+    );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [isVisible, options]);
+  }, [isVisible]);
 
   return { ref, isVisible };
 }

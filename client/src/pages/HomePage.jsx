@@ -14,10 +14,12 @@ import { DojoCard } from '../components/cards/DojoCard.jsx';
 import { GalleryAlbumCard } from '../components/cards/GalleryAlbumCard.jsx';
 import { PreviewSection } from '../components/home/PreviewSection.jsx';
 import { VisitorDirectorySection } from '../components/home/VisitorDirectorySection.jsx';
+import { NewsBulletin } from '../components/home/NewsBulletin.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const EMPTY_SECTIONS = {
   news: [],
+  newsBulletin: [],
   events: [],
   achievements: [],
   dojos: [],
@@ -65,8 +67,10 @@ export function HomePage() {
   const {
     disciplines = [],
     news = [],
+    newsBulletin = [],
     events = [],
     achievements = [],
+    demoAchievements = [],
     dojos = [],
     galleryAlbums = [],
     recognitions = [],
@@ -74,6 +78,8 @@ export function HomePage() {
 
   return (
     <>
+      <NewsBulletin items={newsBulletin} isLoading={isLoading} hasError={hasError} />
+
       {/* 1. Cinematic Hero */}
       <HeroSection />
 
@@ -128,24 +134,50 @@ export function HomePage() {
             )}
           />
 
-          <PreviewSection
-            id="achievements"
-            surface="default"
-            eyebrow="Competition records"
-            title="Achievements"
-            subtitle="Competition results and milestones."
-            viewAllLabel="View Achievements"
-            viewAllTo="/achievements"
-            isLoading={isLoading}
-            items={achievements}
-            renderItems={(items) => (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {items.map((achievement) => (
-                  <AchievementCard key={achievement.achievementId} achievement={achievement} />
-                ))}
-              </div>
-            )}
-          />
+          {achievements.length > 0 || demoAchievements.length === 0 ? (
+            <PreviewSection
+              id="achievements"
+              surface="default"
+              eyebrow="Competition records"
+              title="Achievements"
+              subtitle="Competition results and milestones."
+              viewAllLabel="View Achievements"
+              viewAllTo="/achievements"
+              isLoading={isLoading}
+              items={achievements}
+              renderItems={(items) => (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((achievement) => (
+                    <AchievementCard key={achievement.achievementId} achievement={achievement} />
+                  ))}
+                </div>
+              )}
+            />
+          ) : null}
+
+          {demoAchievements.length > 0 && (
+            <PreviewSection
+              id="demo-achievements"
+              surface="default"
+              eyebrow="Demo preview"
+              title="Demo Achievements"
+              subtitle="Fictional demonstration records — not verified association results."
+              viewAllLabel="View Achievements"
+              viewAllTo="/achievements"
+              isLoading={isLoading}
+              items={demoAchievements}
+              emptyTitle=""
+              emptyDescription=""
+              emptyIcon=""
+              renderItems={(items) => (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((achievement) => (
+                    <AchievementCard key={achievement.achievementId} achievement={achievement} />
+                  ))}
+                </div>
+              )}
+            />
+          )}
 
           <PreviewSection
             id="dojos"

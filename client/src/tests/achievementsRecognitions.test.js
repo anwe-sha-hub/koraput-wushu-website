@@ -364,3 +364,35 @@ test('AchievementCard, RecognitionCard, and RecognitionsPage keep proofDocument,
   assert.ok(!recPage.toLowerCase().includes('sponsor'));
   assert.ok(!recPage.toLowerCase().includes('partner'));
 });
+
+test('all demo achievements have non-empty photo fields', () => {
+  assert.ok(DEMO_ACHIEVEMENTS.length > 0);
+  assert.ok(
+    DEMO_ACHIEVEMENTS.every(
+      (achievement) => typeof achievement.photo === 'string' && achievement.photo.trim() !== ''
+    )
+  );
+});
+
+test('demo achievement photos use discipline-appropriate existing assets', () => {
+  const taoluAchievements = DEMO_ACHIEVEMENTS.filter(
+    (achievement) => achievement.discipline === 'Taolu' && achievement.photo
+  );
+  const sandaAchievements = DEMO_ACHIEVEMENTS.filter(
+    (achievement) => achievement.discipline === 'Sanda' && achievement.photo
+  );
+
+  assert.ok(taoluAchievements.length > 0);
+  assert.ok(sandaAchievements.length > 0);
+
+  assert.ok(
+    taoluAchievements.every((achievement) =>
+      achievement.photo.endsWith('/images/taolu-forms-illustration.jpg')
+    )
+  );
+  assert.ok(
+    sandaAchievements.every((achievement) =>
+      achievement.photo.endsWith('/images/sanda-practice-illustration.jpg')
+    )
+  );
+});

@@ -162,6 +162,15 @@ test('theme persistence uses kdwa-theme storage key', () => {
   assert.ok(themeSource.includes("'kdwa-theme'"));
 });
 
+test('useRevealOnScroll does not recreate observer on every render', () => {
+  const hookSource = fs.readFileSync(
+    path.join(clientRoot, 'src/hooks/useRevealOnScroll.js'),
+    'utf8'
+  );
+  assert.ok(!hookSource.includes('}, [isVisible, options])'));
+  assert.ok(hookSource.includes('}, [isVisible])'));
+});
+
 test('homepage keeps hero copy, hides partners, and invents no unverified records', async () => {
   const heroSource = fs.readFileSync(
     path.join(clientRoot, 'src/components/home/HeroSection.jsx'),
