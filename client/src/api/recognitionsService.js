@@ -4,6 +4,7 @@ import {
   RECOGNITIONS_PLACEHOLDER_ITEMS,
   RECOGNITION_TYPE_FILTERS,
 } from './recognitionsPlaceholderData.js';
+import { isDemoModeEnabled, getDemoRecognitions } from './demo/index.js';
 
 /**
  * Normalizes camelCase and snake_case Recognition records.
@@ -23,6 +24,7 @@ export function normalizeRecognitionRecord(raw) {
     publicDescription: raw.publicDescription ?? raw.public_description ?? '',
     verificationStatus: raw.verificationStatus ?? raw.verification_status ?? '',
     isPublished: raw.isPublished ?? raw.is_published ?? false,
+    isDemo: raw.isDemo === true,
   };
 }
 
@@ -70,9 +72,17 @@ export function filterRecognitionItems(sourceItems = [], { recordType = 'All' } 
  */
 export async function getRecognitionsList({ recordType = 'All' } = {}) {
   const typeQuery = normalizeRecordTypeFilter(recordType);
-  const items = filterRecognitionItems(RECOGNITIONS_PLACEHOLDER_ITEMS, {
+  const realItems = filterRecognitionItems(RECOGNITIONS_PLACEHOLDER_ITEMS, {
     recordType: typeQuery.value,
   });
+
+  const demoItems = isDemoModeEnabled()
+    ? filterRecognitionItems(getDemoRecognitions(), {
+        recordType: typeQuery.value,
+      })
+    : [];
+
+  const items = [...realItems, ...demoItems];
 
   return {
     items,

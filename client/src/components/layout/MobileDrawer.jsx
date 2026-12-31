@@ -51,6 +51,7 @@ export function MobileDrawer({ isOpen, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
+              tabIndex={isOpen ? 0 : -1}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-mineral-ivory transition-colors hover:border-turmeric-yellow hover:text-turmeric-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow"
             >
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">

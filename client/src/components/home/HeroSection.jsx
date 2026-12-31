@@ -1,17 +1,33 @@
+import { normalizeMediaAsset } from '../../api/mediaService.js';
+import { VISITOR_ILLUSTRATIONS } from '../../api/visitorIllustrationData.js';
 import { Button } from '../common/Button.jsx';
 import { Container } from '../common/Container.jsx';
+import { ResponsiveImage } from '../media/ResponsiveImage.jsx';
+
+const heroMedia = normalizeMediaAsset(VISITOR_ILLUSTRATIONS.homeHero);
 
 export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative -mt-20 flex min-h-[760px] items-end overflow-hidden bg-dark-background pt-32 pb-12 text-white md:pb-16 lg:min-h-screen"
+      className="relative flex min-h-[100svh] items-end overflow-hidden bg-dark-background pt-32 pb-12 text-white md:pb-16 lg:min-h-screen"
     >
       {/* Atmospheric Eastern Ghats backdrop with subtle desktop zoom */}
-      <div className="hero-zoom-slow pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(227,185,91,0.18),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(198,106,74,0.22),_transparent_50%),linear-gradient(160deg,_#101F22_0%,_#123F43_52%,_#101F22_100%)]" />
+      <div className="hero-zoom-slow pointer-events-none absolute inset-0">
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(227,185,91,0.18),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(198,106,74,0.22),_transparent_50%),linear-gradient(160deg,_#101F22_0%,_#123F43_52%,_#101F22_100%)]"
+          aria-hidden="true"
+        />
+        <ResponsiveImage
+          media={heroMedia}
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0"
+          imageClassName="object-[68%_center] opacity-65 lg:object-center"
+        />
         <svg
           className="absolute inset-x-0 bottom-0 h-64 w-full text-dark-background/60 md:h-80"
+          aria-hidden="true"
           viewBox="0 0 1440 320"
           preserveAspectRatio="none"
           fill="currentColor"
@@ -35,7 +51,7 @@ export function HeroSection() {
       />
 
       <Container className="relative z-10">
-        <div className="flex max-w-4xl flex-col gap-6">
+        <div className="flex max-w-2xl flex-col gap-6">
           <h1 className="hero-stagger hero-stagger-1 font-display text-4xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
             <span className="block">THE SPIRIT OF KORAPUT.</span>
             <span className="mt-1 block text-turmeric-tint">THE STRENGTH OF WUSHU.</span>

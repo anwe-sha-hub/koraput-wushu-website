@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getVisibleMediaText } from '../../api/mediaService.js';
 
 export function MediaPlaceholder({
   src,
@@ -12,6 +13,8 @@ export function MediaPlaceholder({
 }) {
   const [failedSrc, setFailedSrc] = useState(null);
   const normalizedSrc = typeof src === 'string' ? src.trim() : '';
+  const visibleLabel = getVisibleMediaText(label);
+  const visibleCaption = getVisibleMediaText(caption);
   if (!normalizedSrc) return null;
 
   const showImage = failedSrc !== normalizedSrc;
@@ -46,19 +49,19 @@ export function MediaPlaceholder({
             >
               <span className="material-symbols-outlined text-[32px]">{icon}</span>
             </span>
-            {label && (
+            {visibleLabel && (
               <div className="max-w-xs space-y-1">
                 <p className="text-xs font-semibold tracking-widest text-turmeric-tint uppercase">
-                  {label}
+                  {visibleLabel}
                 </p>
               </div>
             )}
           </div>
         )}
       </div>
-      {caption && (
+      {visibleCaption && (
         <figcaption className="border-t border-border-subtle px-5 py-3 text-xs text-on-surface-muted">
-          {caption}
+          {visibleCaption}
         </figcaption>
       )}
     </figure>

@@ -2,8 +2,15 @@ import { formatDisplayDate } from '../../utils/formatters.js';
 import { Badge } from '../common/Badge.jsx';
 
 export function RecognitionCard({ recognition }) {
-  const { recordType, title, issuingOrganisation, issueDate, validUntil, publicDescription } =
-    recognition;
+  const {
+    recordType,
+    title,
+    issuingOrganisation,
+    issueDate,
+    validUntil,
+    publicDescription,
+    isDemo,
+  } = recognition;
 
   const issueDateLabel = formatDisplayDate(issueDate);
   const validUntilLabel = validUntil ? formatDisplayDate(validUntil) : '';
@@ -13,12 +20,14 @@ export function RecognitionCard({ recognition }) {
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="primary">{recordType}</Badge>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-petrol-teal dark:text-turmeric-yellow">
-            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-              verified
+          {!isDemo && (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-petrol-teal dark:text-turmeric-yellow">
+              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                verified
+              </span>
+              <span>Verified</span>
             </span>
-            <span>Verified</span>
-          </span>
+          )}
         </div>
 
         <h2 className="font-display text-xl break-words text-on-surface">{title}</h2>

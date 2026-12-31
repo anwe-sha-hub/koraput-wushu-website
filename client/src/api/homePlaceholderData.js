@@ -15,7 +15,6 @@ export const ABOUT_WUSHU_DISCIPLINES = [
       'Bare-hand and apparatus form categories',
       'Judged on technical accuracy, posture, and rhythm',
     ],
-    assetKey: 'taoluWeaponsRack',
     anchor: '/about-wushu#taolu',
   },
   {
@@ -33,13 +32,9 @@ export const ABOUT_WUSHU_DISCIPLINES = [
 ];
 
 export const HOME_PLACEHOLDER_DATA = {
-  // Empty arrays ensure no unverified association records are rendered.
-  news: [],
-  events: [],
-  achievements: [],
-  dojos: [],
-  galleryAlbums: [],
-  recognitions: [],
+  // No association records are defined here. Home previews are loaded from the
+  // same async services used by the full list pages (news, events, achievements,
+  // dojos, gallery, recognitions) so no unverified records are invented.
   siteFlags: {
     showPartners: false,
   },

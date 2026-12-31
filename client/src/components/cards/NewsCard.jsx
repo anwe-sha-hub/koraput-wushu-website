@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { formatDisplayDate } from '../../utils/formatters.js';
 import { Badge } from '../common/Badge.jsx';
 import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
+import { getIllustrationMetadataForSource } from '../../api/visitorIllustrationData.js';
 
 export function NewsCard({ article, featured = false }) {
   const { search } = useLocation();
@@ -13,6 +14,8 @@ export function NewsCard({ article, featured = false }) {
   const detailPath = identifier ? `/news/${encodeURIComponent(identifier)}` : '/news';
   const linkState = search ? { fromSearch: search } : undefined;
   const badgeVariant = isAnnouncement ? 'official' : 'primary';
+  const media = coverImage ? getIllustrationMetadataForSource(coverImage) : null;
+  const imageAlt = article.isDemo ? media?.altText : title;
 
   if (featured) {
     return (
@@ -26,9 +29,8 @@ export function NewsCard({ article, featured = false }) {
             <div className="min-w-0 lg:col-span-6">
               <MediaPlaceholder
                 src={coverImage}
-                alt={title}
+                alt={imageAlt}
                 label={category}
-                caption={title}
                 icon="newspaper"
                 className="h-full rounded-none border-0 shadow-none"
               />
@@ -80,9 +82,18 @@ export function NewsCard({ article, featured = false }) {
       <Link
         to={detailPath}
         state={linkState}
-        className="flex h-full flex-col justify-between gap-4 p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow"
+        className="flex h-full flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow"
       >
-        <div className="flex min-w-0 flex-col gap-3">
+        {coverImage && (
+          <MediaPlaceholder
+            src={coverImage}
+            alt={imageAlt}
+            label={category}
+            icon="newspaper"
+            className="rounded-none border-0 border-b shadow-none"
+          />
+        )}
+        <div className="flex min-w-0 flex-col gap-3 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {category && <Badge variant={badgeVariant}>{category}</Badge>}
             {formatDisplayDate(publishedDate) && (

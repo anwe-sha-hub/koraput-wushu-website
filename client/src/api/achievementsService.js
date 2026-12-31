@@ -7,6 +7,7 @@ import {
   PROVISIONAL_RESULTS,
   PROVISIONAL_VERIFICATION_STATUSES,
 } from './achievementsPlaceholderData.js';
+import { isDemoModeEnabled, getDemoAchievements } from './demo/index.js';
 
 const CANONICAL_ASSOCIATION_NAME = 'Koraput District Wushu Association';
 
@@ -132,6 +133,7 @@ export function normalizeAchievementRecord(raw) {
     photo: raw.photo ?? '',
     description: raw.description ?? '',
     verificationStatus: raw.verificationStatus ?? raw.verification_status ?? '',
+    isDemo: raw.isDemo === true,
   };
 }
 
@@ -143,7 +145,7 @@ export function normalizeAchievementRecord(raw) {
  * - Rejects invalid provisional enum values rather than silently converting them.
  */
 export function isValidPublicAchievement(record) {
-  if (!record || record.hasKoraputContext !== true) return false;
+  if (!record || record.isDemo === true || record.hasKoraputContext !== true) return false;
   if (!record.competitionName || !record.resultOrMedal) return false;
   if (!PROVISIONAL_VERIFICATION_STATUSES.includes(record.verificationStatus)) return false;
   if (record.verificationStatus !== 'Verified') return false;
@@ -200,6 +202,7 @@ export function filterAchievementItems(
 export function computeVerifiedSummary(items = []) {
   return items.reduce(
     (acc, item) => {
+      if (item?.isDemo === true) return acc;
       acc.total += 1;
       if (item.resultOrMedal === 'Gold') acc.gold += 1;
       else if (item.resultOrMedal === 'Silver') acc.silver += 1;
@@ -208,6 +211,24 @@ export function computeVerifiedSummary(items = []) {
     },
     { total: 0, gold: 0, silver: 0, bronze: 0 }
   );
+}
+
+/**
+ * Returns demo achievement records normalized for display, without filtering through
+ * isValidPublicAchievement. Demo records are never included in verified counts,
+ * medal totals, or filter results for verified records.
+ */
+export function getDemoAchievementItems({ discipline = 'All', level = 'All' } = {}) {
+  if (!isDemoModeEnabled()) return [];
+  const { value: activeDiscipline } = normalizeDisciplineFilter(discipline);
+  const { value: activeLevel } = normalizeLevelFilter(level);
+  return getDemoAchievements()
+    .map(normalizeAchievementRecord)
+    .filter((item) => {
+      if (activeDiscipline !== 'All' && item.discipline !== activeDiscipline) return false;
+      if (activeLevel !== 'All' && item.competitionLevel !== activeLevel) return false;
+      return true;
+    });
 }
 
 /**
@@ -222,8 +243,14 @@ export async function getAchievementsList({ discipline = 'All', level = 'All' } 
     level: levelQuery.value,
   });
 
+  const demoItems = getDemoAchievementItems({
+    discipline: disciplineQuery.value,
+    level: levelQuery.value,
+  });
+
   return {
     items,
+    demoItems,
     summary: computeVerifiedSummary(items),
     activeDiscipline: disciplineQuery.value,
     activeLevel: levelQuery.value,

@@ -1,54 +1,52 @@
-# Visitor-Facing Implementation Roadmap
+# Visitor Website Roadmap
 
-This roadmap covers **only the visitor-facing website** (Phase 7 milestones per the Software Development SOP). Admin Dashboard, Admin Authentication, RBAC UI, and CMS are deferred to a later round.
+This roadmap covers the public visitor-facing website only. Admin Dashboard, Admin Authentication, RBAC UI, and CMS editors are deferred to a later project phase. The current repository has a React visitor application with local placeholder and gated demo data; production visitor content is not yet connected to MongoDB-backed APIs.
 
----
+## Implemented foundation
 
-## Pending Scope Decisions (Confirm Before Building Gated Items)
-1. **About Wushu**: Include `About Wushu` (Taolu & Sanda) in Milestone 3, or defer?
-2. **Announcements**: Represent as a category in `News` (consolidated baseline) or a separate page?
-3. **Testimonials**: Exclude from Milestone 3 (unapproved in consolidated docs) or include?
-4. **Partners / Sponsors**: Show on Homepage and/or Recognitions page?
-5. **Dojo Public Fields**: Confirm whether training timings and contact person/phone are public.
-6. **Contact Us Options**: Confirm which contact channels (form, email, phone, address, social) are active.
-7. **Confirmed Content & Media**: Supply verified text, logo, and photos/videos; unconfirmed items remain `"To be confirmed"` or empty states.
+### Milestone 1: Design system, routing, and application shell — implemented
 
----
+- Tailwind CSS 4 is installed and configured through the Vite plugin. Theme tokens and class-based dark mode are present.
+- React Router is installed and the visitor routes are wired in `client/src/App.jsx`.
+- The theme context, visitor layout, navigation, mobile drawer, footer, share action, and Vite API proxy are configured.
+- The server exposes the health route. This does not mean visitor content APIs or database-backed pages are complete.
+- `npm run ci` runs lint, format checks, the source-file size check, tests, and the client production build.
 
-## Milestone 1 — Design System, Routing & Application Shell
-**Goal**: Establish the visual foundation and navigation shell without page-level business logic.
-- Configure Tailwind CSS in `client/` with Stitch colour, typography (`DM Serif Display`, `DM Sans`, `Material Symbols Outlined`), spacing, radius, and dark-mode (`class`) tokens.
-- Add `react-router-dom` and route skeleton in `client/src/App.jsx`.
-- Implement `ThemeContext` (`kdwa-theme` persistence), `MainLayout`, `Navbar` (fixed visitor menu), `MobileDrawer`, `Footer`, and `ShareButton` + toast.
-- Configure Vite `/api` proxy to `http://localhost:4000` and enable `cors` (`CLIENT_URI`) + 404/error middleware in `server/`.
-- **Done when**: Theme toggle, mobile drawer, share toast, routing skeleton, and `/api/health` through Vite proxy all work; `npm run ci` passes.
+## Approved scope and genuinely unresolved settings
 
-## Milestone 2 — Visitor Backend Data Models & Public APIs
-**Goal**: Store all visitor content in MongoDB from day one with safe public read/enquiry endpoints.
-- Create Mongoose models (with indexes and `isVisible` flags): `AssociationProfile`, `SiteConfig`, `Member`, `NewsPost`, `Event`, `SubEvent`, `GalleryAlbum`, `GalleryMedia`, `Achievement`, `Dojo`, `Recognition`, `Faq`, `Enquiry`.
-- Implement read-only public controllers/routes (`GET /api/profile`, `/api/config`, `/api/members`, `/api/news`, `/api/events`, `/api/events/:slug`, `/api/gallery/albums`, `/api/gallery/albums/:slug`, `/api/achievements`, `/api/dojos`, `/api/recognitions`, `/api/faqs`).
-- Implement `POST /api/enquiries` with backend validation, consent check, and rate limiting.
-- Add a non-inventive seed script using `"To be confirmed"` placeholders where official data is pending.
-- **Done when**: Automated `server/tests/` cover public `GET` visibility filtering and `POST /api/enquiries` validation; `npm run ci` passes.
+These decisions are settled and should not be reopened as pending scope questions:
 
-## Milestone 3 — Homepage & Core Informational Pages
-**Goal**: Deliver the primary landing experience and core informational pages connected to live APIs.
-- Build `HomePage` sections (Hero, Association Intro, News Highlights, Upcoming Events, Verified Achievements, Dojos Preview, Gallery Preview, Recognitions/Partners controlled by `SiteConfig`, Contact CTA).
-- Build `AboutUsPage`, `MembersPage` (Association Members & Officials), `RecognitionsPage`, `FaqsPage`, and `ContactUsPage` (public contact info + enquiry form).
-- Gate pending sections (`AboutWushu`, `Testimonials`) behind `SiteConfig` flags if needed.
-- **Done when**: All pages render loading, empty/`"To be confirmed"`, and live DB states cleanly with zero invented content; `npm run ci` passes.
+- About Wushu is in scope and uses English descriptions for Taolu and Sanda.
+- Announcements are a category within News.
+- Testimonials are excluded from the current visitor scope.
+- Partners and sponsors remain hidden until approved.
 
-## Milestone 4 — Collection & Nested Detail Pages
-**Goal**: Complete all remaining Core visitor pages with filtering and nested detail views.
-- Build `NewsPage` (with category filtering including `Announcement`).
-- Build `EventsPage` and `EventDetailPage` displaying nested **Sub-events**.
-- Build `GalleryPage` (albums/sub-galleries) and `AlbumDetailPage` with `GalleryLightbox` supporting both **photos and videos** + keyboard navigation.
-- Build `AchievementsPage` and `DojosPage`.
-- **Done when**: Nested sub-events and photo/video sub-galleries work end-to-end; `npm run ci` passes.
+The following public settings still need explicit confirmation before they are exposed:
 
-## Milestone 5 — Accessibility, Performance & Release Readiness
-**Goal**: Final visitor-experience verification across devices and browsers.
-- Responsive QA at `375px`, `768px`, and `1280px+` in both light and dark modes.
-- Accessibility audit (keyboard navigation, ARIA attributes, focus rings, `prefers-reduced-motion`).
-- Production build & live MongoDB smoke verification.
-- **Done when**: All milestone tests pass, fresh-session review has zero Must-fix items, and `npm run ci` passes.
+- Whether dojo training timings and contact person/phone may be shown publicly.
+- Which Contact Us channels are enabled, and what platform-level Share metadata should be used.
+
+Association facts, records, and documentary media also require verification before publication. Unconfirmed content stays empty or clearly marked as unconfirmed; illustrative artwork is not association evidence.
+
+## Remaining milestones
+
+### Milestone 2: Visitor backend data models and public APIs — not implemented
+
+The server currently has database connection and health foundations, but no visitor content models or collection APIs. Implement the approved MongoDB models and public read endpoints, visibility filtering, safe projections, pagination where appropriate, and the validated enquiry endpoint. Add server tests for those contracts before connecting the client.
+
+### Milestone 3: Connect visitor pages to approved content — partially implemented
+
+The Home page and visitor information/list pages, shared cards, loading/error/empty states, and local async services are present. The pages currently use placeholder data and gated demo records. Connect them to the Milestone 2 APIs, retain neutral empty states for unavailable verified content, and expose only approved settings and records.
+
+### Milestone 4: Complete collection and nested media workflows — partially implemented
+
+News and event listing/detail interfaces, event sub-event presentation, achievement and dojo pages, and gallery album cards exist. Complete and connect the remaining nested gallery album detail and photo/video lightbox workflow, then verify all collection filters and detail routes against public API records. Do not treat the current placeholder-backed UI as end-to-end database integration.
+
+### Milestone 5: Release readiness — pending
+
+- Inspect screenshots at 375px, 768px, and 1280px or wider in light and dark themes, including reduced-motion behavior.
+- Complete keyboard and accessibility checks across menus, forms, filters, and media interactions.
+- Run production and live API/database smoke checks after backend integration.
+- Keep `npm run ci` passing and complete a fresh review before release.
+
+Automated tests and a production build currently pass. Those checks do not replace browser screenshots or live database verification.

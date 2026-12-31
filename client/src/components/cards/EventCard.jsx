@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { formatDateRange } from '../../utils/formatters.js';
 import { Badge } from '../common/Badge.jsx';
 import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
+import { getIllustrationMetadataForSource } from '../../api/visitorIllustrationData.js';
 
 function getStatusBadgeVariant(status) {
   if (status === 'Upcoming') return 'official';
@@ -29,6 +30,7 @@ export function EventCard({ event, subEventCount = 0 }) {
   const detailPath = identifier ? `/events/${encodeURIComponent(identifier)}` : '/events';
   const linkState = search ? { fromSearch: search } : undefined;
   const imageSrc = coverPhoto || poster;
+  const imageAlt = event.isDemo ? getIllustrationMetadataForSource(imageSrc).altText : eventTitle;
   const dateLabel = formatDateRange(startDate, endDate);
   const venueLabel = venue?.trim() || '';
 
@@ -43,9 +45,11 @@ export function EventCard({ event, subEventCount = 0 }) {
           {imageSrc && (
             <MediaPlaceholder
               src={imageSrc}
-              alt={eventTitle}
+              alt={imageAlt}
               label={eventType || status}
-              caption={eventType ? `${eventType} visual` : 'Official event visual'}
+              caption={
+                event.isDemo ? '' : eventType ? `${eventType} visual` : 'Official event visual'
+              }
               icon="event"
               className="rounded-none border-0 border-b shadow-none"
             />

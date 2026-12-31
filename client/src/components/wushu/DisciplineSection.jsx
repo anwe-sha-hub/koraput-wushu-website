@@ -1,28 +1,38 @@
 import { ILLUSTRATIVE_MEDIA } from '../../assets/illustrativeMedia.js';
+import { normalizeMediaAsset } from '../../api/mediaService.js';
 import { Container } from '../common/Container.jsx';
-import { MediaPlaceholder } from '../common/MediaPlaceholder.jsx';
 import { Reveal } from '../common/Reveal.jsx';
+import { MediaFrame } from '../media/MediaFrame.jsx';
 
 export function DisciplineSection({
   discipline,
   surface = 'default',
   mediaPosition = 'right',
-  accent = 'teal',
+  mediaOverride,
 }) {
   const bgClass = surface === 'container' ? 'bg-surface-container' : 'bg-surface';
   const isMediaLeft = mediaPosition === 'left';
-  const resolvedMediaSrc =
-    discipline.media?.imageUrl ||
-    discipline.media?.src ||
-    (discipline.media?.assetKey ? ILLUSTRATIVE_MEDIA[discipline.media.assetKey] : '') ||
-    '';
+  const mediaSource = discipline.media?.assetKey
+    ? ILLUSTRATIVE_MEDIA[discipline.media.assetKey]
+    : discipline.media?.imageUrl || discipline.media?.src;
+  const media =
+    mediaOverride ||
+    normalizeMediaAsset(mediaSource, {
+      altText: discipline.media?.altText,
+      caption: discipline.media?.caption,
+      credit: discipline.media?.credit,
+      width: discipline.media?.width,
+      height: discipline.media?.height,
+      aspectRatio: discipline.media?.aspectRatio,
+    });
+  const hasMedia = Boolean(media.src);
 
   return (
     <section id={discipline.id} className={`${bgClass} scroll-mt-24 py-14 md:py-20`}>
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal
-            className={`flex flex-col gap-5 ${resolvedMediaSrc ? 'lg:col-span-7' : 'lg:col-span-12'} ${isMediaLeft && resolvedMediaSrc ? 'lg:order-2' : ''}`}
+            className={`flex flex-col gap-5 ${hasMedia ? 'lg:col-span-7' : 'lg:col-span-12'} ${isMediaLeft && hasMedia ? 'lg:order-2' : ''}`}
           >
             <div>
               <span className="inline-block rounded-full bg-terracotta/15 px-3 py-1 text-xs font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/15 dark:text-turmeric-yellow">
@@ -51,16 +61,9 @@ export function DisciplineSection({
             </div>
           </Reveal>
 
-          {resolvedMediaSrc && (
+          {hasMedia && (
             <Reveal stagger={1} className={`lg:col-span-5 ${isMediaLeft ? 'lg:order-1' : ''}`}>
-              <MediaPlaceholder
-                src={resolvedMediaSrc}
-                alt={discipline.media?.alt || discipline.name}
-                label={discipline.media?.label}
-                caption={discipline.media?.caption}
-                icon={discipline.media?.icon}
-                accent={accent}
-              />
+              <MediaFrame media={media} />
             </Reveal>
           )}
         </div>

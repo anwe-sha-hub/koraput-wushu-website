@@ -35,16 +35,18 @@ export function AchievementsSection({ achievements = [] }) {
         <Reveal stagger={1} className="mt-10">
           {achievements.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {achievements.map((item) => (
+              {achievements.map((achievement) => (
                 <article
-                  key={item.id}
+                  key={achievement.achievementId}
                   className="rounded-2xl border border-white/15 bg-dark-background/35 p-6"
                 >
                   <p className="text-xs font-semibold tracking-wider text-turmeric-yellow uppercase">
-                    {item.level}
+                    {achievement.competitionLevel}
                   </p>
-                  <h3 className="mt-2 font-display text-xl text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm text-mineral-ivory/80">{item.summary}</p>
+                  <h3 className="mt-2 font-display text-xl text-white">
+                    {achievement.achievementTitle}
+                  </h3>
+                  <p className="mt-2 text-sm text-mineral-ivory/80">{achievement.description}</p>
                 </article>
               ))}
             </div>

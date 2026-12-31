@@ -6,6 +6,7 @@ import {
   PROVISIONAL_EVENT_TYPES,
   SUBEVENTS_PLACEHOLDER_ITEMS,
 } from './eventsPlaceholderData.js';
+import { isDemoModeEnabled, getDemoEvents, getDemoSubEvents } from './demo/index.js';
 
 export function normalizeEventRecord(raw) {
   if (!raw || typeof raw !== 'object') return null;
@@ -25,6 +26,7 @@ export function normalizeEventRecord(raw) {
     coverPhoto: raw.coverPhoto ?? raw.cover_photo ?? '',
     status: raw.status ?? '',
     isPublished: raw.isPublished ?? raw.is_published ?? false,
+    isDemo: raw.isDemo === true,
   };
 }
 
@@ -39,6 +41,7 @@ export function normalizeSubEventRecord(raw) {
     dateTime: raw.dateTime ?? raw.date_time ?? '',
     venueOrLocation: raw.venueOrLocation ?? raw.venue_or_location ?? '',
     posterOrImage: raw.posterOrImage ?? raw.poster_or_image ?? '',
+    isDemo: raw.isDemo === true,
   };
 }
 
@@ -124,10 +127,19 @@ export function findEventByKey(sourceEvents = [], eventKey) {
 export async function getEventsList({ status = 'All', eventType = 'All' } = {}) {
   const statusQuery = normalizeStatusFilter(status);
   const typeQuery = normalizeTypeFilter(eventType);
-  const items = filterEventItems(EVENTS_PLACEHOLDER_ITEMS, {
+  const realItems = filterEventItems(EVENTS_PLACEHOLDER_ITEMS, {
     status: statusQuery.value,
     eventType: typeQuery.value,
   });
+
+  const demoItems = isDemoModeEnabled()
+    ? filterEventItems(getDemoEvents(), {
+        status: statusQuery.value,
+        eventType: typeQuery.value,
+      })
+    : [];
+
+  const items = [...realItems, ...demoItems];
 
   return {
     items,
@@ -135,18 +147,31 @@ export async function getEventsList({ status = 'All', eventType = 'All' } = {}) 
     activeType: typeQuery.value,
     hasInvalidFilter: statusQuery.isInvalid || typeQuery.isInvalid,
     subEventCounts: items.reduce((acc, event) => {
-      acc[event.eventId] = getSubEventsForEvent(SUBEVENTS_PLACEHOLDER_ITEMS, event.eventId).length;
+      acc[event.eventId] = getSubEventsForEvent(
+        isDemoModeEnabled() ? getDemoSubEvents() : SUBEVENTS_PLACEHOLDER_ITEMS,
+        event.eventId
+      ).length;
       return acc;
     }, {}),
   };
 }
 
 export async function getEventDetailByKey(eventKey) {
-  const event = findEventByKey(EVENTS_PLACEHOLDER_ITEMS, eventKey);
-  if (!event) return null;
+  const realEvent = findEventByKey(EVENTS_PLACEHOLDER_ITEMS, eventKey);
+  if (realEvent) {
+    const subEvents = getSubEventsForEvent(SUBEVENTS_PLACEHOLDER_ITEMS, realEvent.eventId);
+    return { event: realEvent, subEvents };
+  }
 
-  const subEvents = getSubEventsForEvent(SUBEVENTS_PLACEHOLDER_ITEMS, event.eventId);
-  return { event, subEvents };
+  if (isDemoModeEnabled()) {
+    const demoEvent = findEventByKey(getDemoEvents(), eventKey);
+    if (demoEvent) {
+      const subEvents = getSubEventsForEvent(getDemoSubEvents(), demoEvent.eventId);
+      return { event: demoEvent, subEvents };
+    }
+  }
+
+  return null;
 }
 
 export {

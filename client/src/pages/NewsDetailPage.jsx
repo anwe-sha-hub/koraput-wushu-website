@@ -10,6 +10,7 @@ import { LoadingState } from '../components/common/LoadingState.jsx';
 import { MediaPlaceholder } from '../components/common/MediaPlaceholder.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { formatDisplayDate, isSafeHttpUrl } from '../utils/formatters.js';
+import { getIllustrationMetadataForSource } from '../api/visitorIllustrationData.js';
 
 export function NewsDetailPage() {
   const { slug } = useParams();
@@ -25,7 +26,7 @@ export function NewsDetailPage() {
     getNewsBySlug(slug).then(
       (article) => {
         if (!cancelled) {
-          setState({ loadedKey: requestKey, article, error: '' });
+          setState({ loadedKey: requestKey, article: article || null, error: '' });
         }
       },
       () => {
@@ -83,12 +84,21 @@ export function NewsDetailPage() {
           <EmptyState
             titleAs="h1"
             title="News article unavailable"
-            description="This news or announcement record is not published yet or could not be found."
+            description="This association news record is not available for public viewing. Return to the official news archive or explore other visitor information."
             icon="newspaper"
+            eyebrow="News archive"
             action={
-              <Button to={backToNewsPath} variant="primary" size="sm">
-                Browse News &amp; Announcements
-              </Button>
+              <>
+                <Button to={backToNewsPath} variant="primary" size="sm">
+                  Browse News
+                </Button>
+                <Button to="/events" variant="secondary" size="sm">
+                  Events
+                </Button>
+                <Button to="/about-us" variant="ghost" size="sm">
+                  About Us
+                </Button>
+              </>
             }
           />
         )}
@@ -131,19 +141,19 @@ export function NewsDetailPage() {
             {article.coverImage && (
               <MediaPlaceholder
                 src={article.coverImage}
-                alt={article.title}
-                caption={article.title}
+                alt={
+                  article.isDemo
+                    ? getIllustrationMetadataForSource(article.coverImage).altText
+                    : article.title
+                }
                 icon="newspaper"
               />
             )}
 
-            {paragraphs.length > 0 && (
-              <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
-                {paragraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-            )}
+            <div className="space-y-4 border-t border-border-subtle pt-6 text-base leading-relaxed text-on-surface">
+              {paragraphs.length > 0 &&
+                paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
+            </div>
 
             {article.sourceOrReference && (
               <div className="border-t border-border-subtle pt-4 text-xs text-on-surface-muted">

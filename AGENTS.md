@@ -9,7 +9,7 @@ Read this file at the start of every session. These rules apply to all code, doc
 - **Product**: Public-facing website for the **Koraput District Wushu Association (KDWA)**, Odisha, India.
 - **Purpose**: Provide an official online presence for visitors (parents, athletes, media, sponsors, and the public) to explore the association, news, events (and sub-events), gallery albums (photos and videos), verified achievements, Koraput dojos, association members/officials, recognitions, FAQs, and contact/enquiry channels.
 - **What This Is Not**: Not a training-centre management, student/fee/attendance, or championship-scoring platform.
-- **Current Status**: **Phase 6 foundation is complete.** Next milestone: **Visitor Website Foundation** (Milestone 1 in [docs/ROADMAP.md](docs/ROADMAP.md)).
+- **Current Status**: The visitor-facing React application, routing, reusable page components, and placeholder/demo presentation are implemented. Visitor MongoDB models and public content APIs remain future work; see [docs/ROADMAP.md](docs/ROADMAP.md).
 - **Current Milestone Scope (Visitor-Only)**:
   - Build **only** the public visitor-facing website first.
   - **Do not** build Admin Dashboard, Admin Authentication, RBAC UI, or CMS editors in the visitor milestones.
@@ -28,7 +28,7 @@ Read this file at the start of every session. These rules apply to all code, doc
 
 ## 2. Tech Stack
 
-- **Frontend**: React 19, Vite 8 (`client/`). **Pending setup task (Milestone 1)**: Tailwind CSS and React Router are not yet installed or configured.
+- **Frontend**: React 19, Vite 8, Tailwind CSS 4, and React Router (`client/`).
 - **Backend**: Node.js (ESM), Express 5, Mongoose 9, MongoDB (`server/`).
 - **Tooling**: `oxlint` (linting), `prettier` (formatting), Node.js built-in `node --test` (unit/API tests), GitHub Actions (`.github/workflows/ci.yml`).
 - **Visual Reference**: [design-references/code.html](design-references/code.html) (Stitch export). Use as a design system and layout reference; **never copy raw HTML directly into React**.
@@ -98,6 +98,10 @@ koraput-wushu-website/
 - **Centralized API & Placeholder Separation**: Route all data fetching through `client/src/api/`. Keep temporary placeholder/mock data clearly separated from production content so MongoDB-backed public APIs can be connected cleanly in the backend integration milestone.
 - Support explicit **loading**, **empty** (e.g., `"To be confirmed"` / no records yet), and **error** states on every data-driven view.
 - Design data structures so content is stored in MongoDB (per SOP 5a) rather than hardcoded permanently in JSX, enabling future CMS integration without a rewrite.
+- Each data type must have one service and one source of truth. Home previews and other preview sections must reuse the same async service as the corresponding full page.
+- Every service function must be async and every page using it must handle loading, error/retry, and empty states consistently.
+- Demo records must remain clearly fictional, live in `client/src/api/demo/`, and be used only when `VITE_DEMO_DATA=true`. Demo achievements are never verified records.
+- Partner/sponsor and affiliation logos must remain hidden until explicit approval.
 
 ---
 
@@ -118,6 +122,7 @@ koraput-wushu-website/
 - Respect `prefers-reduced-motion: reduce` for all scroll reveals, parallax, and carousel transitions.
 - Support both Light (`#F1EEE6` surface, `#123F43` primary, `#C66A4A` secondary) and Dark (`#101F22` surface, `#E3B95B` primary) themes via `class="dark"`.
 - Lazy-load gallery/media images and use explicit aspect ratios to avoid layout shift (CLS).
+- Check visitor pages at `375px`, `768px`, and `1280px+` in both light and dark themes before merging UI changes.
 
 ---
 
@@ -167,3 +172,6 @@ koraput-wushu-website/
   - `main` must always remain deployable; never push directly to `main`.
   - Use descriptive feature/fix branches (e.g., `feature/events-subevents`, `fix/contact-validation`).
   - Every change goes through a Pull Request with CI passing and a fresh-session review against these rules.
+  - Use one focused commit per fix with a clear message, and require a passing CI check before merging.
+- Keep source files at 400 lines or fewer; `npm run ci` must continue to enforce the source-file size check.
+- Keep status documentation, the favicon, `.gitignore`, and the curated Material Symbols `icon_names` list current after milestone changes.

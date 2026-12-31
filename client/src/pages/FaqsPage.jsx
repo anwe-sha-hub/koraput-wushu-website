@@ -64,12 +64,11 @@ export function FaqsPage() {
                   as="h1"
                   eyebrow="Visitor information"
                   title="Frequently asked questions"
-                  subtitle="A clear home for approved answers from the Koraput District Wushu Association."
+                  subtitle="Answers to common questions about Wushu and visitor information."
                   className="[&_h1]:!text-mineral-ivory [&_p]:!text-mineral-ivory/80 [&>div>p:first-child]:!text-turmeric-yellow"
                 />
                 <p className="mt-6 max-w-2xl text-sm leading-relaxed text-mineral-ivory/85 md:text-base">
-                  This page shares answers approved for visitors. No FAQs are currently available
-                  for publication.
+                  Answers cover training, events, and visitor information.
                 </p>
               </div>
 
@@ -93,9 +92,9 @@ export function FaqsPage() {
             <Reveal>
               <div className="mb-8">
                 <SectionHeader
-                  eyebrow="Approved answers"
+                  eyebrow="Visitor information"
                   title="Your questions matter"
-                  subtitle="Browse answers approved for public visitors."
+                  subtitle="Browse answers to common visitor questions."
                 />
               </div>
             </Reveal>
@@ -113,8 +112,14 @@ export function FaqsPage() {
             {!isLoading && !state.error && state.items.length === 0 && (
               <EmptyState
                 title="No approved FAQs published"
-                description="There are currently no approved visitor questions and answers published."
+                description="No visitor questions and answers have been approved for publication yet. Check Contact Us for the current status of public contact options."
                 icon="help"
+                eyebrow="Visitor questions"
+                action={
+                  <Button to="/contact-us" variant="secondary" size="sm">
+                    Contact Us
+                  </Button>
+                }
               />
             )}
 

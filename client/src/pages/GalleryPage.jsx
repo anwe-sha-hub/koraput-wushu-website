@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getGalleryAlbumsList } from '../api/galleryService.js';
+import { GalleryAlbumCard } from '../components/cards/GalleryAlbumCard.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
 import { EmptyState } from '../components/common/EmptyState.jsx';
@@ -54,7 +55,7 @@ export function GalleryPage() {
               as="h1"
               eyebrow="Media"
               title="Gallery"
-              subtitle="Browse published photo and video albums from association events and activities."
+              subtitle="Browse photo and video albums from Wushu events and activities."
             />
           </Reveal>
         </Container>
@@ -72,15 +73,29 @@ export function GalleryPage() {
             />
           )}
 
+          {!isLoading && !state.error && state.items.length > 0 && (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {state.items.map((album) => (
+                <GalleryAlbumCard key={album.albumId || album.title} album={album} />
+              ))}
+            </div>
+          )}
+
           {!isLoading && !state.error && state.items.length === 0 && (
             <EmptyState
               title="No approved gallery albums"
-              description="There are currently no approved photo or video albums published."
+              description="No association photos or videos are approved for public display yet. Media will appear here only after publication and usage permission are confirmed."
               icon="photo_library"
+              eyebrow="Approved association media"
               action={
-                <Button to="/contact-us" variant="secondary" size="sm">
-                  Contact Us
-                </Button>
+                <>
+                  <Button to="/about-wushu" variant="secondary" size="sm">
+                    About Wushu
+                  </Button>
+                  <Button to="/contact-us" variant="ghost" size="sm">
+                    Contact Us
+                  </Button>
+                </>
               }
             />
           )}

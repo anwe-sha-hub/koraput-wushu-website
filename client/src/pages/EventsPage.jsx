@@ -7,6 +7,7 @@ import {
   normalizeStatusFilter,
   normalizeTypeFilter,
 } from '../api/eventsService.js';
+import { getVisitorIllustration } from '../api/visitorIllustrationData.js';
 import { EventCard } from '../components/cards/EventCard.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { Container } from '../components/common/Container.jsx';
@@ -24,13 +25,14 @@ function getEmptyCopy(status, eventType) {
       .join(' ');
     return {
       title: `No matching ${parts.toLowerCase()} events`,
-      description: `No published ${parts.toLowerCase()} events match this selection.`,
+      description: `No verified ${parts.toLowerCase()} events match this selection.`,
       icon: 'event',
     };
   }
   return {
     title: 'No published events',
-    description: 'There are currently no public events listed by the association.',
+    description:
+      'No verified association events are published at this time. Official event details and any related sub-events will appear here when available.',
     icon: 'event',
   };
 }
@@ -101,7 +103,7 @@ export function EventsPage() {
               as="h1"
               eyebrow="Calendar"
               title="Events"
-              subtitle="Browse published district competitions, championships, camps, workshops, and related sub-events across Koraput."
+              subtitle="Browse competitions, camps, workshops, and related sub-events."
             />
 
             <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -188,26 +190,37 @@ export function EventsPage() {
           )}
 
           {!isLoading && !state.error && items.length === 0 && (
-            <EmptyState
-              title={emptyCopy.title}
-              description={emptyCopy.description}
-              icon={emptyCopy.icon}
-              action={
-                <div className="flex flex-wrap justify-center gap-3">
-                  {hasFilters && (
-                    <Button variant="primary" size="sm" onClick={() => updateFilters('All', 'All')}>
-                      View All Events
+            <>
+              <EmptyState
+                title={emptyCopy.title}
+                description={emptyCopy.description}
+                icon={emptyCopy.icon}
+                media={getVisitorIllustration('events')}
+                eyebrow="Association calendar"
+                action={
+                  <div className="flex flex-wrap justify-center gap-3">
+                    {hasFilters && (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => updateFilters('All', 'All')}
+                      >
+                        View All Events
+                      </Button>
+                    )}
+                    <Button to="/news" variant="secondary" size="sm">
+                      News &amp; Announcements
                     </Button>
-                  )}
-                  <Button to="/news" variant="secondary" size="sm">
-                    News &amp; Announcements
-                  </Button>
-                  <Button to="/contact-us" variant="ghost" size="sm">
-                    Contact Us
-                  </Button>
-                </div>
-              }
-            />
+                    <Button to="/about-us" variant="ghost" size="sm">
+                      About Us
+                    </Button>
+                    <Button to="/contact-us" variant="ghost" size="sm">
+                      Contact Us
+                    </Button>
+                  </div>
+                }
+              />
+            </>
           )}
 
           {!isLoading && !state.error && items.length > 0 && (

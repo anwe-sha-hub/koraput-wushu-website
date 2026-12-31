@@ -1,9 +1,15 @@
 import { Link } from 'react-router-dom';
-import { ILLUSTRATIVE_MEDIA } from '../../assets/illustrativeMedia.js';
+import { getVisitorIllustration } from '../../api/visitorIllustrationData.js';
 import { Button } from '../common/Button.jsx';
 import { Container } from '../common/Container.jsx';
 import { Reveal } from '../common/Reveal.jsx';
 import { SectionHeader } from '../common/SectionHeader.jsx';
+import { MediaFrame } from '../media/MediaFrame.jsx';
+
+const DISCIPLINE_ILLUSTRATIONS = {
+  taolu: 'taoluForms',
+  sanda: 'sandaPractice',
+};
 
 export function AboutWushuSection({ disciplines = [] }) {
   return (
@@ -27,7 +33,10 @@ export function AboutWushuSection({ disciplines = [] }) {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {disciplines.map((item, idx) => {
-            const illustrativeSrc = item.assetKey ? ILLUSTRATIVE_MEDIA[item.assetKey] || '' : '';
+            const illustrationKey = DISCIPLINE_ILLUSTRATIONS[item.id];
+            const illustrativeMedia = illustrationKey
+              ? getVisitorIllustration(illustrationKey)
+              : null;
 
             return (
               <Reveal key={item.id} stagger={idx + 1}>
@@ -35,19 +44,18 @@ export function AboutWushuSection({ disciplines = [] }) {
                   to={item.anchor}
                   className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-border-subtle bg-petrol-teal p-7 text-mineral-ivory shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-yellow md:p-8"
                 >
-                  {illustrativeSrc && (
-                    <img
-                      src={illustrativeSrc}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      decoding="async"
-                      className="img-zoom-target pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45 transition-transform duration-500"
+                  {illustrativeMedia?.src && (
+                    <MediaFrame
+                      media={illustrativeMedia}
+                      decorative
+                      className="absolute inset-0 rounded-none border-0 shadow-none"
+                      frameClassName="absolute inset-0 h-full w-full"
+                      imageClassName="img-zoom-target pointer-events-none opacity-45 transition-transform duration-500"
                     />
                   )}
                   <div
                     className={`pointer-events-none absolute inset-0 transition-transform duration-500 ${
-                      illustrativeSrc
+                      illustrativeMedia?.src
                         ? 'bg-[radial-gradient(circle_at_top_right,_rgba(227,185,91,0.22),_transparent_55%),linear-gradient(180deg,_rgba(16,31,34,0.35)_0%,_rgba(16,31,34,0.88)_68%,_#101F22_100%)]'
                         : idx === 0
                           ? 'img-zoom-target bg-[radial-gradient(circle_at_top_right,_rgba(227,185,91,0.28),_transparent_55%),linear-gradient(145deg,_#123F43_0%,_#101F22_100%)]'
