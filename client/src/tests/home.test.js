@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import test from 'node:test';
+import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { getHomePageData, HOME_PREVIEW_LIMIT } from '../api/homeService.js';
 import { getNewsList } from '../api/newsService.js';
@@ -13,6 +13,36 @@ import { getDojosList } from '../api/dojosService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(__dirname, '../..');
+const originalFetch = globalThis.fetch;
+
+function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json' },
+  });
+}
+
+before(() => {
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input), 'http://localhost');
+    if (url.pathname === '/api/news') {
+      return jsonResponse({
+        data: {
+          items: [],
+          categories: ['All', 'Announcement', 'Competition', 'Achievement', 'Training', 'General'],
+          activeCategory: 'All',
+          hasInvalidFilter: false,
+        },
+        meta: { total: 0 },
+      });
+    }
+    return jsonResponse({ error: { message: 'Not found' } }, 404);
+  };
+});
+
+after(() => {
+  globalThis.fetch = originalFetch;
+});
 
 const homeServiceSource = fs.readFileSync(path.join(clientRoot, 'src/api/homeService.js'), 'utf8');
 const homePageSource = fs.readFileSync(path.join(clientRoot, 'src/pages/HomePage.jsx'), 'utf8');

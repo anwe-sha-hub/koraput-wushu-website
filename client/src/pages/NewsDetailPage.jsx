@@ -115,6 +115,11 @@ export function NewsDetailPage() {
                   {article.category}
                 </Badge>
               )}
+              {article.isDemo && (
+                <span className="rounded-full bg-terracotta-deep/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/10 dark:text-turmeric-yellow">
+                  Demo
+                </span>
+              )}
               {formatDisplayDate(article.publishedDate) && (
                 <time
                   dateTime={article.publishedDate || undefined}

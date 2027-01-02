@@ -182,15 +182,42 @@ test('homepage keeps hero copy, hides partners, and invents no unverified record
   assert.ok(heroSource.includes('to="/about-wushu"'));
   assert.ok(heroSource.includes('to="/about-us"'));
 
-  const data = await getHomePageData();
-  assert.equal(data.siteFlags.showPartners, false);
-  assert.equal(data.news.length, 0);
-  assert.equal(data.events.length, 0);
-  assert.equal(data.achievements.length, 0);
-  assert.equal(data.dojos.length, 0);
-  assert.equal(data.galleryAlbums.length, 0);
-  assert.equal(data.recognitions.length, 0);
-  assert.equal(data.disciplines.length, 2);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input), 'http://localhost');
+    if (url.pathname === '/api/news') {
+      return new Response(
+        JSON.stringify({
+          data: {
+            items: [],
+            categories: ['All'],
+            activeCategory: 'All',
+            hasInvalidFilter: false,
+          },
+          meta: { total: 0 },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    }
+    return new Response(JSON.stringify({ error: { message: 'Not found' } }), {
+      status: 404,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+
+  try {
+    const data = await getHomePageData();
+    assert.equal(data.siteFlags.showPartners, false);
+    assert.equal(data.news.length, 0);
+    assert.equal(data.events.length, 0);
+    assert.equal(data.achievements.length, 0);
+    assert.equal(data.dojos.length, 0);
+    assert.equal(data.galleryAlbums.length, 0);
+    assert.equal(data.recognitions.length, 0);
+    assert.equal(data.disciplines.length, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('home directory links visitors to published-content routes without adding records', () => {
@@ -290,12 +317,38 @@ test('news service includes Announcement category, detail route, and invents no 
   assert.ok(NEWS_CATEGORIES.includes('Announcement'));
   assert.ok(NEWS_CATEGORIES.includes('All'));
 
-  const { items, activeCategory } = await getNewsList({ category: 'Announcement' });
-  assert.equal(activeCategory, 'Announcement');
-  assert.equal(items.length, 0);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input), 'http://localhost');
+    const body =
+      url.pathname === '/api/news'
+        ? {
+            data: {
+              items: [],
+              categories: ['All', 'Announcement'],
+              activeCategory: 'Announcement',
+              hasInvalidFilter: false,
+            },
+            meta: { total: 0 },
+          }
+        : { error: { message: 'News article not found.' } };
 
-  const missing = await getNewsBySlug('non-existent-slug');
-  assert.equal(missing, null);
+    return new Response(JSON.stringify(body), {
+      status: url.pathname === '/api/news' ? 200 : 404,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+
+  try {
+    const { items, activeCategory } = await getNewsList({ category: 'Announcement' });
+    assert.equal(activeCategory, 'Announcement');
+    assert.equal(items.length, 0);
+
+    const missing = await getNewsBySlug('non-existent-slug');
+    assert.equal(missing, null);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 
   const appSource = fs.readFileSync(path.join(clientRoot, 'src/App.jsx'), 'utf8');
   assert.ok(appSource.includes('path="/news/:slug"'));

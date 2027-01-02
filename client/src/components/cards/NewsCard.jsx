@@ -43,6 +43,11 @@ export function NewsCard({ article, featured = false }) {
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 {category && <Badge variant={badgeVariant}>{category}</Badge>}
+                {article.isDemo && (
+                  <span className="rounded-full bg-terracotta-deep/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/10 dark:text-turmeric-yellow">
+                    Demo
+                  </span>
+                )}
                 {formatDisplayDate(publishedDate) && (
                   <time
                     dateTime={publishedDate || undefined}
@@ -96,6 +101,11 @@ export function NewsCard({ article, featured = false }) {
         <div className="flex min-w-0 flex-col gap-3 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {category && <Badge variant={badgeVariant}>{category}</Badge>}
+            {article.isDemo && (
+              <span className="rounded-full bg-terracotta-deep/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/10 dark:text-turmeric-yellow">
+                Demo
+              </span>
+            )}
             {formatDisplayDate(publishedDate) && (
               <time dateTime={publishedDate || undefined} className="text-xs text-on-surface-muted">
                 {formatDisplayDate(publishedDate)}
