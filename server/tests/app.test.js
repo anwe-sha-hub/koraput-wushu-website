@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import express from 'express';
 import http from 'node:http';
 import test from 'node:test';
+import proxyaddr from 'proxy-addr';
 import { createApp } from '../src/app.js';
-import { getServerConfig } from '../src/config/env.js';
+import { getEnquiryConfig, getServerConfig, getTrustProxy } from '../src/config/env.js';
 import errorHandler from '../src/middleware/errorHandler.js';
 import { startServer } from '../src/startServer.js';
 
@@ -41,6 +43,7 @@ test('getServerConfig validates client origin and port', () => {
     mongodbUri: 'mongodb://localhost/kdwa',
     clientUri: CLIENT_URI,
     port: 4000,
+    trustProxy: false,
   });
   assert.throws(() => getServerConfig({ ...baseEnv, CLIENT_URI: 'https://example.com/path' }), {
     message: 'CLIENT_URI must be an HTTP(S) origin without a path',
@@ -70,6 +73,75 @@ test('getServerConfig rejects malformed client and MongoDB URIs', () => {
     getServerConfig({ ...baseEnv, MONGODB_URI: replicaSetUri }).mongodbUri,
     replicaSetUri
   );
+});
+
+test('TRUST_PROXY accepts disabled mode, bounded hops and Express-compilable proxy IPs', () => {
+  assert.equal(getTrustProxy({}), false);
+  assert.equal(getTrustProxy({ TRUST_PROXY: 'false' }), false);
+  const trustedProxyList = getTrustProxy({
+    TRUST_PROXY: '127.0.0.1, 10.10.0.0/16, 2001:db8:1::/48',
+  });
+  assert.equal(getTrustProxy({ TRUST_PROXY: '1' }), 1);
+  assert.equal(getTrustProxy({ TRUST_PROXY: '5' }), 5);
+  assert.deepEqual(trustedProxyList, ['127.0.0.1', '10.10.0.0/16', '2001:db8:1::/48']);
+
+  assert.doesNotThrow(() => proxyaddr.compile(trustedProxyList));
+  for (const value of [false, 1, 5, trustedProxyList]) {
+    const app = express();
+    assert.doesNotThrow(() => app.set('trust proxy', value));
+    assert.equal(typeof app.get('trust proxy fn'), 'function');
+  }
+});
+
+test('TRUST_PROXY rejects permissive, unsupported and malformed proxy values', () => {
+  for (const TRUST_PROXY of [
+    'true',
+    'yes',
+    '6',
+    'localhost',
+    'proxy.internal',
+    '999.1.1.1',
+    '10.0.0.1/33',
+    '0.0.0.0/0',
+    '0.0.0.0/1',
+    '10.0.0.0/8',
+    '10.0.0.0/15',
+    '::/0',
+    '::/1',
+    '2001:db8::/32',
+    '2001:db8::/47',
+    '2001:db8::1/129',
+    '127.0.0.1,,10.0.0.1',
+  ]) {
+    assert.throws(() => getTrustProxy({ TRUST_PROXY }));
+  }
+
+  assert.throws(
+    () =>
+      getServerConfig({
+        MONGODB_URI: 'mongodb://localhost/kdwa',
+        CLIENT_URI,
+        TRUST_PROXY: 'localhost',
+      }),
+    /TRUST_PROXY/
+  );
+});
+
+test('enquiry SMTP and rate-limit settings are optional and validated', () => {
+  assert.deepEqual(getEnquiryConfig({}), {
+    notificationEmail: null,
+    fromEmail: null,
+    smtp: null,
+    rateLimit: { max: 5, windowMs: 900000 },
+    duplicateWindowMinutes: 10,
+  });
+
+  assert.throws(() => getEnquiryConfig({ ENQUIRY_RATE_LIMIT_MAX: '0' }), {
+    message: 'ENQUIRY_RATE_LIMIT_MAX must be a positive integer',
+  });
+  assert.throws(() => getEnquiryConfig({ ENQUIRY_NOTIFICATION_EMAIL: 'not-an-email' }), {
+    message: 'ENQUIRY_NOTIFICATION_EMAIL must be a valid email address',
+  });
 });
 
 test('CORS allows only the configured client origin', async () => {
