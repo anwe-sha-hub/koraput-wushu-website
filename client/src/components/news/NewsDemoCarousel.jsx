@@ -87,6 +87,9 @@ export function NewsDemoCarousel() {
                   <span className="rounded-full bg-petrol-teal/10 px-3 py-1 text-[10px] font-semibold tracking-wider text-petrol-teal uppercase dark:bg-turmeric-yellow/10 dark:text-turmeric-yellow">
                     {article.category}
                   </span>
+                  <span className="rounded-full bg-terracotta-deep/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-terracotta-deep uppercase dark:bg-turmeric-yellow/10 dark:text-turmeric-yellow">
+                    Demo
+                  </span>
                 </div>
                 <h3 className="mt-3 font-display text-xl leading-snug text-on-surface">
                   {article.title}
