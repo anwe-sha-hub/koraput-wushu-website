@@ -1,6 +1,7 @@
 import { createApp } from './app.js';
-import { getServerConfig } from './config/env.js';
+import { getServerConfig, getTrustProxy } from './config/env.js';
 import { connectDB } from './config/db.js';
+import Enquiry from './models/Enquiry.js';
 
 function listen(app, port) {
   return app.listen(port, () => {
@@ -14,7 +15,12 @@ export async function startServer({
   createApplication = createApp,
   listenApplication = listen,
 } = {}) {
+  const trustProxy = config.trustProxy ?? getTrustProxy();
   await connect(config.mongodbUri);
-  const app = createApplication({ clientUri: config.clientUri });
+  await Enquiry.init();
+  const app = createApplication({
+    clientUri: config.clientUri,
+    trustProxy,
+  });
   return listenApplication(app, config.port);
 }
