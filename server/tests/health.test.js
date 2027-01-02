@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';
-import express from 'express';
+import { createApp } from '../src/app.js';
 import { connectDB } from '../src/config/db.js';
-import healthRouter from '../src/routes/health.js';
 
 test('GET /api/health returns ok status and disconnected db when not connected', async () => {
-  const app = express();
-  app.use('/api/health', healthRouter);
-
+  const app = createApp({ clientUri: 'http://localhost:5173' });
   const server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, resolve));
 
